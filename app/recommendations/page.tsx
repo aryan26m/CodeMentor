@@ -1,8 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import * as React from "react";
 import Link from "next/link";
 import { Compass, Sparkles } from "lucide-react";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+  MotionPage,
+  PageContainer,
+  SectionHeader,
+} from "@/components/ui";
+import { cn } from "@/lib/utils";
 
 interface RecommendationItem {
   type: string;
@@ -21,7 +34,7 @@ const QUIZ_QUESTIONS = [
     ],
   },
   {
-    q: "2. What is the output of `len([1, 2, 3])` in Python?",
+    q: "2. What is the output of len([1, 2, 3]) in Python?",
     options: [
       { label: "3", track: "dsa" },
       { label: "2", track: "python" },
@@ -55,14 +68,14 @@ const QUIZ_QUESTIONS = [
 ];
 
 export default function RecommendationsPage() {
-  const [recs, setRecs] = useState<RecommendationItem[]>([]);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [quizResult, setQuizResult] = useState<{
+  const [recs, setRecs] = React.useState<RecommendationItem[]>([]);
+  const [answers, setAnswers] = React.useState<Record<number, string>>({});
+  const [quizResult, setQuizResult] = React.useState<{
     title: string;
     slug: string;
   } | null>(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     fetch("/api/recommendations")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => setRecs(data?.recommendations ?? []))
@@ -88,99 +101,112 @@ export default function RecommendationsPage() {
   }
 
   return (
-    <main className="max-w-5xl w-full mx-auto px-6 py-10 space-y-10">
-      <div>
-        <h1 className="text-3xl font-bold text-white flex items-center gap-2">
-          <Compass className="h-7 w-7 text-indigo-400" />
-          Recommended Next Steps
-        </h1>
-        <p className="text-sm text-slate-400 mt-1">
-          Transparent rule-based recommendations driven by your mastery, attempts, and mistake patterns.
-        </p>
-      </div>
+    <MotionPage>
+      <PageContainer padding="md" className="space-y-10">
+        <SectionHeader
+          title="Recommended Next Steps"
+          subtitle="Transparent rule-based recommendations driven by your mastery, attempts, and mistake patterns."
+          badge={
+            <Badge variant="primary">
+              <Compass className="h-3.5 w-3.5" />
+              Adaptive Engine
+            </Badge>
+          }
+        />
 
-      {recs.length === 0 ? (
-        <div className="p-6 rounded-xl bg-slate-900/60 border border-slate-800 text-sm text-slate-400">
-          No specific alerts right now — explore any course or take the placement quiz below!
-        </div>
-      ) : (
-        <div className="grid sm:grid-cols-2 gap-4">
-          {recs.map((rec, i) => (
-            <Link
-              key={i}
-              href={rec.href}
-              className="p-5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/50 transition-colors"
-            >
-              <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">
-                {rec.type.replace(/_/g, " ")}
-              </span>
-              <h2 className="font-semibold text-white mt-2">{rec.title}</h2>
-              <p className="text-xs text-slate-400 mt-1.5">
-                <strong className="text-slate-300">Why?</strong> {rec.reasonText}
-              </p>
-            </Link>
-          ))}
-        </div>
-      )}
-
-      <section
-        id="placement-quiz"
-        className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-5"
-      >
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-emerald-400" />
-          <h2 className="text-xl font-semibold text-white">
-            5-Question Placement Quiz
-          </h2>
-        </div>
-
-        <div className="space-y-4">
-          {QUIZ_QUESTIONS.map((item, idx) => (
-            <div key={idx} className="space-y-2">
-              <p className="text-sm font-medium text-slate-200">{item.q}</p>
-              <div className="flex flex-wrap gap-2">
-                {item.options.map((opt, oIdx) => (
-                  <button
-                    key={oIdx}
-                    type="button"
-                    onClick={() => setAnswers({ ...answers, [idx]: opt.track })}
-                    className={`px-3 py-1.5 rounded-lg text-xs border cursor-pointer ${
-                      answers[idx] === opt.track
-                        ? "bg-indigo-500/20 border-indigo-500 text-indigo-200"
-                        : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleQuizSubmit}
-          className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm cursor-pointer"
-        >
-          Get Starting Course
-        </button>
-
-        {quizResult && (
-          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
-            <div>
-              <p className="text-xs text-emerald-300">Recommended Course</p>
-              <p className="text-lg font-bold text-white">{quizResult.title}</p>
-            </div>
-            <Link
-              href={`/courses/${quizResult.slug}`}
-              className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-xs"
-            >
-              Open Course →
-            </Link>
+        {recs.length === 0 ? (
+          <EmptyState
+            icon={<Compass className="h-5 w-5" />}
+            title="No specific alerts right now"
+            description="Explore any course or take the quick placement quiz below to get a personalized track."
+          />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+            {recs.map((rec, i) => (
+              <Link key={i} href={rec.href} className="block h-full">
+                <Card interactive className="h-full">
+                  <CardHeader>
+                    <Badge variant="primary" className="w-fit text-[10px]">
+                      {rec.type.replace(/_/g, " ")}
+                    </Badge>
+                    <CardTitle className="text-base pt-1">{rec.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <p className="text-xs text-muted leading-relaxed">
+                      <strong className="text-secondary">Why?</strong>{" "}
+                      {rec.reasonText}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
           </div>
         )}
-      </section>
-    </main>
+
+        {/* Placement Quiz */}
+        <Card className="p-6 sm:p-8 space-y-6">
+          <div className="space-y-1">
+            <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-indigo-400" />
+              Quick Placement Quiz
+            </h2>
+            <p className="text-sm text-muted">
+              Not sure where to start? Answer 5 quick questions and we&apos;ll
+              recommend your starting track.
+            </p>
+          </div>
+
+          <div className="space-y-5">
+            {QUIZ_QUESTIONS.map((item, idx) => (
+              <div key={idx} className="space-y-2.5">
+                <p className="text-sm font-medium text-foreground">{item.q}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {item.options.map((opt) => {
+                    const selected = answers[idx] === opt.track;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() =>
+                          setAnswers((prev) => ({ ...prev, [idx]: opt.track }))
+                        }
+                        className={cn(
+                          "p-3.5 rounded-xl border text-left text-xs transition-all cursor-pointer",
+                          selected
+                            ? "bg-indigo-500/15 border-indigo-500/50 text-foreground font-medium"
+                            : "bg-subtle/50 border-border-subtle text-secondary hover:border-border-strong"
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <Button variant="primary" onClick={handleQuizSubmit}>
+              Get Recommendation
+            </Button>
+
+            {quizResult && (
+              <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm">
+                <span className="text-emerald-500 font-medium">
+                  Recommended Track: {quizResult.title}
+                </span>
+                <Link
+                  href={`/courses/${quizResult.slug}`}
+                  className="text-xs font-semibold text-indigo-400 hover:underline"
+                >
+                  Open Course →
+                </Link>
+              </div>
+            )}
+          </div>
+        </Card>
+      </PageContainer>
+    </MotionPage>
   );
 }

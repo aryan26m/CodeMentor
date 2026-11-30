@@ -1,10 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import * as React from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { jsPDF } from "jspdf";
-import { Award, Download, ExternalLink } from "lucide-react";
+import { Award, Download, ExternalLink, Share2 } from "lucide-react";
+import { toast } from "sonner";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+  MotionPage,
+  PageContainer,
+  SectionHeader,
+  Select,
+} from "@/components/ui";
 
 interface CertItem {
   id: string;
@@ -16,10 +30,11 @@ interface CertItem {
 
 export default function CertificatesPage() {
   const { data: session } = useSession();
-  const [certs, setCerts] = useState<CertItem[]>([]);
-  const [courses, setCourses] = useState<{ id: string; title: string }[]>([]);
-  const [selectedCourse, setSelectedCourse] = useState("");
-  const [error, setError] = useState("");
+  const [certs, setCerts] = React.useState<CertItem[]>([]);
+  const [courses, setCourses] = React.useState<{ id: string; title: string }[]>([]);
+  const [selectedCourse, setSelectedCourse] = React.useState("");
+  const [error, setError] = React.useState("");
+  const [claiming, setClaiming] = React.useState(false);
 
   async function load() {
     const res = await fetch("/api/certificates");
@@ -31,7 +46,7 @@ export default function CertificatesPage() {
     }
   }
 
-  useEffect(() => {
+  React.useEffect(() => {
     fetch("/api/certificates")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -44,16 +59,19 @@ export default function CertificatesPage() {
 
   async function handleClaim() {
     setError("");
+    setClaiming(true);
     const res = await fetch("/api/certificates", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ courseId: selectedCourse }),
     });
     const data = await res.json().catch(() => null);
+    setClaiming(false);
     if (!res.ok) {
       setError(data?.error?.message || "Could not issue certificate");
       return;
     }
+    toast.success("Certificate issued!");
     load();
   }
 
@@ -94,82 +112,111 @@ export default function CertificatesPage() {
       { align: "center" }
     );
     doc.save(`certificate-${cert.verifyId}.pdf`);
+    toast.success("Downloaded certificate PDF");
+  }
+
+  function shareLinkedIn(cert: CertItem) {
+    const verifyUrl = `${window.location.origin}/verify/${cert.verifyId}`;
+    const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(verifyUrl)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <main className="max-w-4xl w-full mx-auto px-6 py-10 space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-white flex items-center gap-2">
-          <Award className="h-7 w-7 text-amber-400" />
-          Course Certificates
-        </h1>
-        <p className="text-sm text-slate-400 mt-1">
-          Claim verifiable PDF certificates upon completing all exercises in a course (Pro / Institution plan).
-        </p>
-      </div>
+    <MotionPage>
+      <PageContainer padding="md" className="space-y-8">
+        <SectionHeader
+          title="Course Certificates"
+          subtitle="Claim verifiable PDF certificates upon completing all exercises in a course (Pro / Institution plan)."
+          badge={
+            <Badge variant="warning">
+              <Award className="h-3.5 w-3.5" />
+              Verified Credentials
+            </Badge>
+          }
+        />
 
-      <div className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 space-y-4">
-        <h2 className="text-sm font-semibold text-white">Claim a Certificate</h2>
-        {error && <p className="text-xs text-rose-400">{error}</p>}
-        <div className="flex flex-wrap gap-3">
-          <select
-            value={selectedCourse}
-            onChange={(e) => setSelectedCourse(e.target.value)}
-            className="px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white"
-          >
-            {courses.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.title}
-              </option>
-            ))}
-          </select>
-          <button
-            type="button"
-            onClick={handleClaim}
-            className="px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium cursor-pointer"
-          >
-            Issue Certificate
-          </button>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        {certs.length === 0 ? (
-          <p className="text-sm text-slate-500">No certificates issued yet.</p>
-        ) : (
-          certs.map((c) => (
-            <div
-              key={c.id}
-              className="p-5 rounded-xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-4"
-            >
-              <div>
-                <h3 className="font-semibold text-white">{c.courseTitle}</h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Verify ID: <span className="font-mono text-indigo-300">{c.verifyId}</span> · Issued{" "}
-                  {new Date(c.issuedAt).toLocaleDateString()}
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Link
-                  href={`/verify/${c.verifyId}`}
-                  className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  Verify Page
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => downloadPdf(c)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold cursor-pointer"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  Download PDF
-                </button>
-              </div>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Claim a Certificate</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 pt-0">
+            {error && <p className="text-xs text-rose-500">{error}</p>}
+            <div className="flex flex-wrap items-center gap-3">
+              <Select
+                value={selectedCourse}
+                onChange={(e) => setSelectedCourse(e.target.value)}
+                aria-label="Select completed course"
+                className="min-w-[240px]"
+              >
+                {courses.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.title}
+                  </option>
+                ))}
+              </Select>
+              <Button
+                variant="primary"
+                loading={claiming}
+                disabled={!selectedCourse}
+                onClick={handleClaim}
+              >
+                Issue Certificate
+              </Button>
             </div>
-          ))
+          </CardContent>
+        </Card>
+
+        {certs.length === 0 ? (
+          <EmptyState
+            icon={<Award className="h-6 w-6" />}
+            title="No certificates claimed yet"
+            description="Complete all exercises in any course and click Issue Certificate above to generate your verifiable PDF credential."
+          />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
+            {certs.map((cert) => (
+              <Card key={cert.id} interactive className="flex flex-col justify-between">
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant="success">Verified</Badge>
+                    <span className="text-xs font-mono text-muted">
+                      {cert.verifyId}
+                    </span>
+                  </div>
+                  <CardTitle className="pt-1">{cert.courseTitle}</CardTitle>
+                  <p className="text-xs text-muted">
+                    Issued {new Date(cert.issuedAt).toLocaleDateString()}
+                  </p>
+                </CardHeader>
+                <CardContent className="flex flex-wrap items-center gap-2 pt-0">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => downloadPdf(cert)}
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Download PDF
+                  </Button>
+                  <Link href={`/verify/${cert.verifyId}`}>
+                    <Button variant="secondary" size="sm">
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Verify Link
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => shareLinkedIn(cert)}
+                  >
+                    <Share2 className="h-3.5 w-3.5" />
+                    Share
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         )}
-      </div>
-    </main>
+      </PageContainer>
+    </MotionPage>
   );
 }

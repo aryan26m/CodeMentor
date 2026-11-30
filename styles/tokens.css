@@ -1,0 +1,119 @@
+/* CodeMentor AI Design Tokens
+ * 8-pt spacing scale: 4, 8, 12, 16, 24, 32, 48, 64
+ * Radius scale: 8px (sm), 12px (md), 16px (lg), 24px (xl)
+ * Surface hierarchy: base -> surface (raised card) -> elevated (overlay/modal)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+
+  /* Borders */
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --inner-highlight: rgba(255, 255, 255, 0.7);
+
+  /* Typography (WCAG AA >= 4.5:1) */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* Brand Accent Gradient: Indigo -> Violet -> Cyan */
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-from: #6366f1;
+  --accent-via: #8b5cf6;
+  --accent-to: #06b6d4;
+  --accent-glow: rgba(99, 102, 241, 0.14);
+
+  /* Semantic Status */
+  --status-success: #059669;
+  --status-success-bg: rgba(16, 185, 129, 0.12);
+  --status-warning: #d97706;
+  --status-warning-bg: rgba(245, 158, 11, 0.12);
+  --status-error: #e11d48;
+  --status-error-bg: rgba(244, 63, 94, 0.12);
+  --status-info: #0284c7;
+  --status-info-bg: rgba(14, 165, 233, 0.12);
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-elevated: 0 16px 40px -12px rgba(15, 23, 42, 0.16);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces (Deep Navy/Ink, never pure black) */
+  --bg-base: #070b14;
+  --bg-surface: #0d1322;
+  --bg-elevated: #141c31;
+  --bg-subtle: #111827;
+  --bg-glass: rgba(7, 11, 20, 0.8);
+
+  /* Borders & Highlights */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --inner-highlight: rgba(255, 255, 255, 0.04);
+
+  /* Typography (WCAG AA >= 4.5:1 on #070b14 / #0d1322) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Brand Accent Gradient: Indigo -> Violet -> Cyan */
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+  --accent-from: #6366f1;
+  --accent-via: #8b5cf6;
+  --accent-to: #06b6d4;
+  --accent-glow: rgba(99, 102, 241, 0.18);
+
+  /* Semantic Status */
+  --status-success: #34d399;
+  --status-success-bg: rgba(16, 185, 129, 0.15);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.15);
+  --status-error: #fb7185;
+  --status-error-bg: rgba(244, 63, 94, 0.15);
+  --status-info: #38bdf8;
+  --status-info-bg: rgba(14, 165, 233, 0.15);
+
+  /* Shadows */
+  --shadow-card: 0 1px 0 0 var(--inner-highlight) inset, 0 10px 30px -15px rgba(0, 0, 0, 0.6);
+  --shadow-elevated: 0 1px 0 0 var(--inner-highlight) inset, 0 24px 48px -16px rgba(0, 0, 0, 0.75);
+}
+
+/* Subtle ambient radial background glow */
+.bg-ambient-canvas {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, var(--accent-glow), transparent),
+    radial-gradient(ellipse 50% 40% at 85% 10%, rgba(6, 182, 212, 0.06), transparent);
+}
+
+/* Faint technical grid texture for hero/accent sections */
+.bg-grid-faint {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Primary brand gradient text and surface helpers */
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-via), var(--accent-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-via), var(--accent-to));
+}

@@ -1,18 +1,30 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import * as React from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { toast } from "sonner";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  MotionPage,
+  PageContainer,
+} from "@/components/ui";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [error, setError] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -30,80 +42,85 @@ export default function LoginPage() {
       return;
     }
 
+    toast.success("Welcome back!");
     router.push("/dashboard");
     router.refresh();
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md p-8 rounded-2xl bg-slate-900/80 border border-slate-800">
-        <h1 className="text-2xl font-bold text-white mb-2">Welcome back</h1>
-        <p className="text-sm text-slate-400 mb-6">
-          Sign in to continue your programming practice.
-        </p>
+    <MotionPage className="flex-1 flex items-center justify-center">
+      <PageContainer padding="md" className="flex justify-center">
+        <Card elevation="elevated" className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle className="text-2xl">Welcome back</CardTitle>
+            <CardDescription>
+              Sign in to continue your programming practice.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {error && (
+              <div
+                role="alert"
+                className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-sm"
+              >
+                {error}
+              </div>
+            )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
-          >
-            {error}
-          </div>
-        )}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="email"
+                  className="text-sm font-medium text-secondary"
+                >
+                  Email
+                </label>
+                <Input
+                  id="email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                />
+              </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
-            />
-          </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="password"
+                  className="text-sm font-medium text-secondary"
+                >
+                  Password
+                </label>
+                <Input
+                  id="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                />
+              </div>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
-            >
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
-            />
-          </div>
+              <Button
+                type="submit"
+                variant="primary"
+                loading={loading}
+                className="w-full"
+              >
+                {loading ? "Signing in..." : "Sign in"}
+              </Button>
+            </form>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 text-white font-medium transition-colors cursor-pointer"
-          >
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-400">
-          Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-indigo-400 hover:underline">
-            Create one
-          </Link>
-        </p>
-      </div>
-    </main>
+            <p className="text-center text-sm text-muted pt-2">
+              Don&apos;t have an account?{" "}
+              <Link href="/register" className="text-indigo-400 hover:underline">
+                Create one
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </PageContainer>
+    </MotionPage>
   );
 }

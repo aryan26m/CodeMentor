@@ -1,6 +1,15 @@
+import Link from "next/link";
 import { getAuthSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { TutorDrawer } from "@/components/TutorDrawer";
+import {
+  Badge,
+  Button,
+  Card,
+  PageContainer,
+  SectionHeader,
+} from "@/components/ui";
+import { HelpCircle, Sparkles } from "lucide-react";
 
 export default async function StandaloneTutorPage() {
   const session = await getAuthSession();
@@ -9,16 +18,29 @@ export default async function StandaloneTutorPage() {
   }
 
   return (
-    <main className="max-w-4xl w-full mx-auto px-6 py-8 flex-1 flex flex-col">
-      <div className="mb-4">
-        <h1 className="text-2xl font-bold text-white">AI Programming Tutor</h1>
-        <p className="text-sm text-slate-400">
-          Ask general programming questions, debug concepts, or explore algorithms.
-        </p>
-      </div>
-      <div className="flex-1 min-h-[540px] rounded-xl overflow-hidden border border-slate-800">
+    <PageContainer padding="md" className="flex-1 flex flex-col space-y-6">
+      <SectionHeader
+        title="AI Programming Tutor"
+        subtitle="Ask programming questions, debug errors, or explore algorithms with Socratic guidance."
+        badge={
+          <Badge variant="primary">
+            <Sparkles className="h-3 w-3" />
+            {session.user.preferredLanguage || "python"}
+          </Badge>
+        }
+        action={
+          <Link href="/study?tab=quiz">
+            <Button variant="secondary" size="sm">
+              <HelpCircle className="h-4 w-4 text-indigo-400" />
+              Quiz Me in Study Hub
+            </Button>
+          </Link>
+        }
+      />
+
+      <Card className="flex-1 min-h-[560px] overflow-hidden flex flex-col">
         <TutorDrawer language={session.user.preferredLanguage} />
-      </div>
-    </main>
+      </Card>
+    </PageContainer>
   );
 }

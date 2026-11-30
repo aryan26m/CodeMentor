@@ -1,7 +1,16 @@
 import { getAuthSession } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { BookOpen, BarChart3, Users } from "lucide-react";
+import { BookOpen, BarChart3, Shield, Users } from "lucide-react";
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  PageContainer,
+  SectionHeader,
+} from "@/components/ui";
 
 export default async function AdminPage() {
   const session = await getAuthSession();
@@ -9,48 +18,56 @@ export default async function AdminPage() {
   if (session.user.role !== "ADMIN") redirect("/dashboard");
 
   return (
-    <main className="max-w-5xl w-full mx-auto px-6 py-10 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-amber-300">Admin Console</h1>
-        <p className="text-slate-400 text-sm mt-1">
-          Manage courses, topics, lessons, exercises, and platform analytics.
-        </p>
+    <PageContainer padding="md" className="space-y-8">
+      <SectionHeader
+        title="Admin Console"
+        subtitle="Manage courses, topics, lessons, exercises, learners, and platform analytics."
+        badge={
+          <Badge variant="warning">
+            <Shield className="h-3.5 w-3.5" />
+            Admin Only
+          </Badge>
+        }
+      />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr">
+        <Link href="/admin/courses" className="block h-full">
+          <Card interactive className="h-full">
+            <CardHeader>
+              <BookOpen className="h-6 w-6 text-amber-500 mb-2" />
+              <CardTitle>Courses &amp; Curriculum</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted pt-0">
+              Create, edit, publish, and reorder courses, topics, lessons, and
+              exercises.
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/admin/users" className="block h-full">
+          <Card interactive className="h-full">
+            <CardHeader>
+              <Users className="h-6 w-6 text-indigo-400 mb-2" />
+              <CardTitle>Learners &amp; Roles</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted pt-0">
+              Inspect learner activity, streaks, roles, and subscription plans.
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/admin/analytics" className="block h-full">
+          <Card interactive className="h-full">
+            <CardHeader>
+              <BarChart3 className="h-6 w-6 text-emerald-500 mb-2" />
+              <CardTitle>Analytics &amp; CSV</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted pt-0">
+              Submission pass rates, AI tutor ratings, and cohort CSV exports.
+            </CardContent>
+          </Card>
+        </Link>
       </div>
-
-      <div className="grid sm:grid-cols-3 gap-4">
-        <Link
-          href="/admin/courses"
-          className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-amber-400/50 transition-colors"
-        >
-          <BookOpen className="h-6 w-6 text-amber-400 mb-3" />
-          <h2 className="font-semibold text-white">Courses &amp; Curriculum</h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Create, edit, publish, and reorder courses, topics, lessons, and exercises.
-          </p>
-        </Link>
-
-        <Link
-          href="/admin/users"
-          className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-amber-400/50 transition-colors"
-        >
-          <Users className="h-6 w-6 text-indigo-400 mb-3" />
-          <h2 className="font-semibold text-white">Learners &amp; Roles</h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Inspect learner activity and plans (expanded in Phase 6).
-          </p>
-        </Link>
-
-        <Link
-          href="/admin/analytics"
-          className="p-6 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-amber-400/50 transition-colors"
-        >
-          <BarChart3 className="h-6 w-6 text-emerald-400 mb-3" />
-          <h2 className="font-semibold text-white">Analytics &amp; CSV</h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Submission pass rates, AI tutor ratings, and cohort exports (Phase 6).
-          </p>
-        </Link>
-      </div>
-    </main>
+    </PageContainer>
   );
 }

@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import * as React from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import confetti from "canvas-confetti";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/Button";
 
 export function MarkLessonCompleteButton({
   lessonId,
@@ -12,8 +15,8 @@ export function MarkLessonCompleteButton({
   initialCompleted: boolean;
 }) {
   const router = useRouter();
-  const [completed, setCompleted] = useState(initialCompleted);
-  const [saving, setSaving] = useState(false);
+  const [completed, setCompleted] = React.useState(initialCompleted);
+  const [saving, setSaving] = React.useState(false);
 
   async function handleComplete() {
     if (completed) return;
@@ -31,22 +34,31 @@ export function MarkLessonCompleteButton({
     }
     if (res.ok) {
       setCompleted(true);
+      toast.success("Lesson completed!", {
+        description: "Progress saved to your learning dashboard.",
+      });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced) {
+        confetti({
+          particleCount: 45,
+          spread: 55,
+          origin: { y: 0.75 },
+        });
+      }
     }
   }
 
   return (
-    <button
+    <Button
       type="button"
-      onClick={handleComplete}
+      variant={completed ? "secondary" : "primary"}
+      loading={saving}
+      success={completed}
       disabled={completed || saving}
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-        completed
-          ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 cursor-default"
-          : "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
-      }`}
+      onClick={handleComplete}
     >
-      <CheckCircle2 className="h-4 w-4" />
+      {!saving && !completed && <CheckCircle2 className="h-4 w-4" />}
       {completed ? "Lesson Completed" : saving ? "Saving..." : "Mark as Complete"}
-    </button>
+    </Button>
   );
 }

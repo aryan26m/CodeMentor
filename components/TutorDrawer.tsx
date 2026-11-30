@@ -197,20 +197,20 @@ export function TutorDrawer({
   }
 
   return (
-    <div className="flex flex-col h-full bg-slate-950 border-l border-slate-800">
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+    <div className="flex flex-col h-full bg-surface">
+      <div className="px-4 py-3 border-b border-border-subtle flex items-center justify-between bg-subtle/40">
         <div className="flex items-center gap-2">
           <Bot className="h-4 w-4 text-indigo-400" />
-          <span className="text-sm font-semibold text-white">AI Tutor</span>
-          <span className="text-[11px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">
-            Socratic Mode
+          <span className="text-sm font-semibold text-foreground">AI Tutor</span>
+          <span className="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+            Socratic
           </span>
         </div>
         {onClose && (
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-white cursor-pointer"
+            className="text-muted hover:text-foreground cursor-pointer p-1 rounded-lg hover:bg-subtle transition-colors"
             aria-label="Close AI Tutor"
           >
             <X className="h-4 w-4" />
@@ -219,32 +219,44 @@ export function TutorDrawer({
       </div>
 
       {exerciseId && (
-        <div className="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center gap-2 bg-slate-900/50">
-          <Lightbulb className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-          <span className="text-[11px] text-slate-400">Hint Ladder:</span>
-          {([1, 2, 3] as const).map((lvl) => (
-            <button
-              key={lvl}
-              type="button"
-              disabled={loading}
-              onClick={() => requestHint(lvl)}
-              className={`px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer transition-colors ${
-                hintLevel === lvl
-                  ? "bg-amber-500/20 border border-amber-500/40 text-amber-200"
-                  : "bg-slate-900 border border-slate-700 text-slate-300 hover:text-white"
-              }`}
-            >
-              {lvl === 1 ? "L1: Nudge" : lvl === 2 ? "L2: More help" : "L3: Concept"}
-            </button>
-          ))}
+        <div className="px-4 py-2.5 border-b border-border-subtle space-y-2 bg-subtle/20">
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-muted">
+            <span className="px-2 py-0.5 rounded-full bg-subtle border border-border-subtle">
+              Using: {language}
+            </span>
+            {code && (
+              <span className="px-2 py-0.5 rounded-full bg-subtle border border-border-subtle">
+                Your code attached
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Lightbulb className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+            <span className="text-[11px] text-muted">Hints:</span>
+            {([1, 2, 3] as const).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                disabled={loading}
+                onClick={() => requestHint(lvl)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+                  hintLevel === lvl
+                    ? "bg-amber-500/20 border border-amber-500/40 text-amber-500"
+                    : "bg-subtle border border-border-subtle text-secondary hover:text-foreground"
+                }`}
+              >
+                {lvl === 1 ? "L1: Nudge" : lvl === 2 ? "L2: Hint" : "L3: Concept"}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {messages.length === 0 && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted leading-relaxed">
             Ask a question or click a Hint Ladder level. I&apos;ll guide you
-            without giving away the solution.
+            step by step without giving away the solution.
           </p>
         )}
 
@@ -253,13 +265,13 @@ export function TutorDrawer({
             key={idx}
             className={`p-3 rounded-xl text-xs whitespace-pre-wrap leading-relaxed ${
               m.role === "user"
-                ? "bg-indigo-500/15 border border-indigo-500/30 text-indigo-100 ml-6"
-                : "bg-slate-900 border border-slate-800 text-slate-200 mr-4"
+                ? "bg-indigo-500/15 border border-indigo-500/30 text-foreground ml-6"
+                : "bg-subtle border border-border-subtle text-foreground mr-4"
             }`}
           >
             {m.role === "assistant" && m.mistakeCategory && (
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-medium">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30 font-medium">
                   {m.mistakeCategory} {m.hintLevel ? `· L${m.hintLevel}` : ""}
                 </span>
                 {m.interactionId && (
@@ -270,8 +282,8 @@ export function TutorDrawer({
                       aria-label="Thumbs up"
                       className={`cursor-pointer ${
                         m.rated === "UP"
-                          ? "text-emerald-400"
-                          : "text-slate-500 hover:text-emerald-400"
+                          ? "text-emerald-500"
+                          : "text-muted hover:text-emerald-500"
                       }`}
                     >
                       <ThumbsUp className="h-3.5 w-3.5" />
@@ -282,8 +294,8 @@ export function TutorDrawer({
                       aria-label="Thumbs down"
                       className={`cursor-pointer ${
                         m.rated === "DOWN"
-                          ? "text-rose-400"
-                          : "text-slate-500 hover:text-rose-400"
+                          ? "text-rose-500"
+                          : "text-muted hover:text-rose-500"
                       }`}
                     >
                       <ThumbsDown className="h-3.5 w-3.5" />
@@ -292,12 +304,21 @@ export function TutorDrawer({
                 )}
               </div>
             )}
-            {m.content || (loading && m.role === "assistant" ? "Thinking..." : "")}
+            {m.content ||
+              (loading && m.role === "assistant" ? (
+                <span className="inline-flex items-center gap-1 py-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-bounce" />
+                </span>
+              ) : (
+                ""
+              ))}
           </div>
         ))}
 
         {error && (
-          <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+          <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs">
             {error}
           </div>
         )}
@@ -305,19 +326,19 @@ export function TutorDrawer({
 
       <form
         onSubmit={handleSend}
-        className="p-3 border-t border-slate-800 flex items-center gap-2"
+        className="p-3 border-t border-border-subtle flex items-center gap-2 bg-subtle/30"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about an error or concept..."
-          className="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+          className="flex-1 px-3 py-2 rounded-xl bg-surface border border-border-subtle text-xs text-foreground placeholder:text-muted focus:outline-none focus:border-indigo-500"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="p-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 text-white cursor-pointer"
+          className="p-2 rounded-xl bg-brand-gradient hover:brightness-110 disabled:opacity-50 text-white cursor-pointer"
           aria-label="Send message"
         >
           <Send className="h-4 w-4" />

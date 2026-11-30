@@ -1,21 +1,42 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import * as React from "react";
 import { useSession } from "next-auth/react";
+import { useTheme } from "next-themes";
+import { toast } from "sonner";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  MotionPage,
+  PageContainer,
+  SectionHeader,
+  Select,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui";
 
 export default function ProfilePage() {
   const { data: session, update } = useSession();
-  const [name, setName] = useState("");
-  const [preferredLanguage, setPreferredLanguage] = useState("python");
-  const [profileMsg, setProfileMsg] = useState("");
-  const [profileErr, setProfileErr] = useState("");
+  const { resolvedTheme, setTheme } = useTheme();
 
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [pwMsg, setPwMsg] = useState("");
-  const [pwErr, setPwErr] = useState("");
+  const [name, setName] = React.useState("");
+  const [preferredLanguage, setPreferredLanguage] = React.useState("python");
+  const [savingProfile, setSavingProfile] = React.useState(false);
 
-  useEffect(() => {
+  const [currentPassword, setCurrentPassword] = React.useState("");
+  const [newPassword, setNewPassword] = React.useState("");
+  const [savingPw, setSavingPw] = React.useState(false);
+
+  React.useEffect(() => {
     fetch("/api/profile")
       .then((r) => r.json())
       .then((data) => {
@@ -27,169 +48,213 @@ export default function ProfilePage() {
       .catch(() => {});
   }, []);
 
-  async function handleProfileSave(e: FormEvent) {
+  async function handleProfileSave(e: React.FormEvent) {
     e.preventDefault();
-    setProfileMsg("");
-    setProfileErr("");
-
+    setSavingProfile(true);
     const res = await fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, preferredLanguage }),
     });
     const data = await res.json();
+    setSavingProfile(false);
     if (!res.ok) {
-      setProfileErr(data?.error?.message || "Failed to update profile");
+      toast.error(data?.error?.message || "Failed to update profile");
       return;
     }
 
     await update({ name, preferredLanguage });
-    setProfileMsg("Profile updated.");
+    toast.success("Profile updated");
   }
 
-  async function handlePasswordChange(e: FormEvent) {
+  async function handlePasswordChange(e: React.FormEvent) {
     e.preventDefault();
-    setPwMsg("");
-    setPwErr("");
-
+    setSavingPw(true);
     const res = await fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ currentPassword, newPassword }),
     });
     const data = await res.json();
+    setSavingPw(false);
     if (!res.ok) {
-      setPwErr(data?.error?.message || "Failed to change password");
+      toast.error(data?.error?.message || "Failed to change password");
       return;
     }
 
     setCurrentPassword("");
     setNewPassword("");
-    setPwMsg("Password updated successfully.");
+    toast.success("Password updated successfully");
   }
 
   return (
-    <main className="max-w-2xl w-full mx-auto px-6 py-10 space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
-        <p className="text-sm text-slate-400 mt-1">
-          {session?.user?.email} · Role:{" "}
-          <span className="text-indigo-300 font-medium">
-            {session?.user?.role}
-          </span>{" "}
-          · Plan:{" "}
-          <span className="text-emerald-300 font-medium">
-            {session?.user?.plan}
-          </span>
-        </p>
-      </div>
-
-      <section className="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
-        <h2 className="text-lg font-semibold text-white mb-4">
-          Account Details
-        </h2>
-        {profileMsg && (
-          <p className="mb-3 text-sm text-emerald-400">{profileMsg}</p>
-        )}
-        {profileErr && (
-          <p className="mb-3 text-sm text-rose-400">{profileErr}</p>
-        )}
-        <form onSubmit={handleProfileSave} className="space-y-4">
-          <div>
-            <label
-              htmlFor="profile-name"
-              className="block text-sm text-slate-300 mb-1"
-            >
-              Name
-            </label>
-            <input
-              id="profile-name"
-              type="text"
-              required
-              minLength={2}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white"
+    <MotionPage>
+      <PageContainer padding="md" className="max-w-3xl space-y-8">
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar name={name || session?.user?.name} size="lg" />
+          <div className="space-y-1">
+            <SectionHeader
+              title={name || session?.user?.name || "Profile Settings"}
+              subtitle={session?.user?.email || ""}
+              badge={
+                <div className="flex items-center gap-2">
+                  <Badge variant="primary">{session?.user?.role || "LEARNER"}</Badge>
+                  <Badge variant="success">{session?.user?.plan || "FREE"}</Badge>
+                </div>
+              }
             />
           </div>
+        </div>
 
-          <div>
-            <label
-              htmlFor="profile-lang"
-              className="block text-sm text-slate-300 mb-1"
-            >
-              Preferred Language
-            </label>
-            <select
-              id="profile-lang"
-              value={preferredLanguage}
-              onChange={(e) => setPreferredLanguage(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white"
-            >
-              <option value="python">Python 3</option>
-              <option value="javascript">JavaScript (Node)</option>
-              <option value="cpp">C++</option>
-              <option value="java">Java</option>
-            </select>
-          </div>
+        <Tabs defaultValue="account">
+          <TabsList>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="preferences">Preferences</TabsTrigger>
+            <TabsTrigger value="security">Security</TabsTrigger>
+          </TabsList>
 
-          <button
-            type="submit"
-            className="px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium cursor-pointer"
-          >
-            Save Changes
-          </button>
-        </form>
-      </section>
+          <TabsContent value="account">
+            <Card>
+              <CardHeader>
+                <CardTitle>Account Details</CardTitle>
+                <CardDescription>
+                  Update your display name and default coding language.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleProfileSave} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="profile-name"
+                      className="text-sm font-medium text-secondary"
+                    >
+                      Name
+                    </label>
+                    <Input
+                      id="profile-name"
+                      type="text"
+                      required
+                      minLength={2}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </div>
 
-      <section className="p-6 rounded-xl bg-slate-900/70 border border-slate-800">
-        <h2 className="text-lg font-semibold text-white mb-4">
-          Change Password
-        </h2>
-        {pwMsg && <p className="mb-3 text-sm text-emerald-400">{pwMsg}</p>}
-        {pwErr && <p className="mb-3 text-sm text-rose-400">{pwErr}</p>}
-        <form onSubmit={handlePasswordChange} className="space-y-4">
-          <div>
-            <label
-              htmlFor="current-pw"
-              className="block text-sm text-slate-300 mb-1"
-            >
-              Current Password
-            </label>
-            <input
-              id="current-pw"
-              type="password"
-              required
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="new-pw"
-              className="block text-sm text-slate-300 mb-1"
-            >
-              New Password
-            </label>
-            <input
-              id="new-pw"
-              type="password"
-              required
-              minLength={8}
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white"
-            />
-          </div>
-          <button
-            type="submit"
-            className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-sm font-medium cursor-pointer"
-          >
-            Update Password
-          </button>
-        </form>
-      </section>
-    </main>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="profile-lang"
+                      className="text-sm font-medium text-secondary"
+                    >
+                      Default Programming Language
+                    </label>
+                    <Select
+                      id="profile-lang"
+                      value={preferredLanguage}
+                      onChange={(e) => setPreferredLanguage(e.target.value)}
+                      className="w-full"
+                    >
+                      <option value="python">Python 3</option>
+                      <option value="javascript">JavaScript (Node.js)</option>
+                      <option value="cpp">C++ 17</option>
+                      <option value="java">Java 21</option>
+                    </Select>
+                  </div>
+
+                  <Button type="submit" variant="primary" loading={savingProfile}>
+                    Save Changes
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="preferences">
+            <Card>
+              <CardHeader>
+                <CardTitle>Appearance &amp; Workspace</CardTitle>
+                <CardDescription>
+                  Customize your theme and coding workspace defaults.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Color Theme</p>
+                    <p className="text-xs text-muted">
+                      Switch between deep navy dark mode and crisp light mode.
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      variant={resolvedTheme === "dark" ? "primary" : "secondary"}
+                      size="sm"
+                      onClick={() => setTheme("dark")}
+                    >
+                      Dark
+                    </Button>
+                    <Button
+                      variant={resolvedTheme === "light" ? "primary" : "secondary"}
+                      size="sm"
+                      onClick={() => setTheme("light")}
+                    >
+                      Light
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="security">
+            <Card>
+              <CardHeader>
+                <CardTitle>Change Password</CardTitle>
+                <CardDescription>
+                  Keep your account secure with a strong password.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handlePasswordChange} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="current-password"
+                      className="text-sm font-medium text-secondary"
+                    >
+                      Current Password
+                    </label>
+                    <Input
+                      id="current-password"
+                      type="password"
+                      required
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="new-password"
+                      className="text-sm font-medium text-secondary"
+                    >
+                      New Password (min 8 chars)
+                    </label>
+                    <Input
+                      id="new-password"
+                      type="password"
+                      required
+                      minLength={8}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                    />
+                  </div>
+                  <Button type="submit" variant="primary" loading={savingPw}>
+                    Update Password
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </PageContainer>
+    </MotionPage>
   );
 }

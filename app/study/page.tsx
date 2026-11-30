@@ -1,4 +1,5 @@
 import { StudyHubClient } from "@/components/StudyHubClient";
+import { PageContainer } from "@/components/ui/PageContainer";
 
 export default async function StudyPage({
   searchParams,
@@ -12,8 +13,8 @@ export default async function StudyPage({
       : "notes";
 
   return (
-    <main className="max-w-7xl w-full mx-auto px-6 py-10">
+    <PageContainer padding="md">
       <StudyHubClient initialTab={validTab} initialVideoId={videoId} />
-    </main>
+    </PageContainer>
   );
 }
