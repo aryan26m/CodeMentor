@@ -52,6 +52,19 @@ interface LearnerDashboardData {
     currentStreak: number;
     longestStreak: number;
   };
+  mlStrugglePrediction?: {
+    probability: number;
+    riskPercent: number;
+    label: "AT_RISK" | "MODERATE" | "ON_TRACK";
+    topFactors: string[];
+    modelInfo: {
+      algorithm: string;
+      version: string;
+      accuracy: number;
+      f1Score: number;
+      datasetSize: number;
+    };
+  };
   topicStats: {
     topicId: string;
     topic: string;
@@ -259,6 +272,51 @@ export default function LearnerDashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* ML Struggle Risk Predictor Card */}
+        {data.mlStrugglePrediction && (
+          <Card className="p-6 border-border">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge
+                    variant={
+                      data.mlStrugglePrediction.label === "AT_RISK"
+                        ? "error"
+                        : data.mlStrugglePrediction.label === "MODERATE"
+                          ? "warning"
+                          : "success"
+                    }
+                  >
+                    {data.mlStrugglePrediction.label === "AT_RISK"
+                      ? "At-Risk"
+                      : data.mlStrugglePrediction.label === "MODERATE"
+                        ? "Moderate Risk"
+                        : "On-Track"}
+                  </Badge>
+                  <span className="text-sm font-semibold text-foreground">
+                    ML Struggle Risk Predictor: {data.mlStrugglePrediction.riskPercent}%
+                  </span>
+                </div>
+                <p className="text-xs text-muted">
+                  Trained {data.mlStrugglePrediction.modelInfo.algorithm} ·{" "}
+                  {Math.round(data.mlStrugglePrediction.modelInfo.accuracy * 100)}% test
+                  accuracy ({data.mlStrugglePrediction.modelInfo.datasetSize} samples)
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {data.mlStrugglePrediction.topFactors.map((factor, idx) => (
+                  <span
+                    key={idx}
+                    className="rounded-md border border-border bg-surface-muted px-2.5 py-1 text-xs text-secondary"
+                  >
+                    {factor}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Card>
+        )}
 
         {/* AI Study Hub Banner */}
         <Card className="p-6 bg-gradient-to-r from-indigo-500/10 via-surface to-emerald-500/10 border-indigo-500/25 flex flex-wrap items-center justify-between gap-4">

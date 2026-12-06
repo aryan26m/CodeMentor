@@ -11,6 +11,8 @@ import { Topic } from "@/models/Topic";
 import { Exercise } from "@/models/Exercise";
 import { UserBadge } from "@/models/UserBadge";
 import { Badge } from "@/models/Badge";
+import { AIInteraction } from "@/models/AIInteraction";
+import { predictStruggleRisk } from "@/ml/struggle-predictor";
 
 export async function GET() {
   const session = await getAuthSession();
@@ -21,18 +23,26 @@ export async function GET() {
   await connectDB();
   const userId = session.user.id;
 
-  const [user, enrollmentsCount, submissions, sessions, masteries, userBadges] =
-    await Promise.all([
-      User.findById(userId).lean(),
-      Enrollment.countDocuments({ userId }),
-      Submission.find({ userId, mode: "SUBMIT" })
-        .sort({ createdAt: -1 })
-        .limit(200)
-        .lean(),
-      ExerciseSession.find({ userId }).lean(),
-      TopicMastery.find({ userId }).lean(),
-      UserBadge.find({ userId }).lean(),
-    ]);
+  const [
+    user,
+    enrollmentsCount,
+    submissions,
+    sessions,
+    masteries,
+    userBadges,
+    aiInteractionsCount,
+  ] = await Promise.all([
+    User.findById(userId).lean(),
+    Enrollment.countDocuments({ userId }),
+    Submission.find({ userId, mode: "SUBMIT" })
+      .sort({ createdAt: -1 })
+      .limit(200)
+      .lean(),
+    ExerciseSession.find({ userId }).lean(),
+    TopicMastery.find({ userId }).lean(),
+    UserBadge.find({ userId }).lean(),
+    AIInteraction.countDocuments({ userId }),
+  ]);
 
   const totalAttempts = submissions.length;
   const passedSubmissions = submissions.filter((s) => s.verdict === "PASSED");
@@ -134,6 +144,25 @@ export async function GET() {
     })
     .filter(Boolean);
 
+  const mlStrugglePrediction = predictStruggleRisk({
+    passRate: totalAttempts > 0 ? passedSubmissions.length / totalAttempts : 0.75,
+    failedAttempts: Math.max(0, totalAttempts - passedSubmissions.length),
+    masteryScore:
+      masteries.length > 0
+        ? masteries.reduce((sum, m) => sum + m.masteryScore, 0) / masteries.length
+        : 60,
+    hintsUsed: aiInteractionsCount,
+    daysSinceLastActive: user?.lastActiveAt
+      ? Math.max(
+          0,
+          Math.floor(
+            (Date.now() - new Date(user.lastActiveAt).getTime()) /
+              (1000 * 60 * 60 * 24)
+          )
+        )
+      : 0,
+  });
+
   return NextResponse.json({
     summary: {
       coursesEnrolled: enrollmentsCount,
@@ -143,6 +172,7 @@ export async function GET() {
       currentStreak: user?.currentStreak ?? 0,
       longestStreak: user?.longestStreak ?? 0,
     },
+    mlStrugglePrediction,
     topicStats,
     weakTopics,
     difficultyBreakdown: [
