@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeMentor
 
-## Getting Started
+CodeMentor is a programming-learning platform that combines structured lessons, coding practice, and guided AI support.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Structured programming courses and lessons.
+- An in-browser code editor with automated judging for Python, JavaScript, C++, and Java through a configured code executor.
+- A Socratic AI tutor that gives hints instead of simply revealing solutions.
+- A learner dashboard for progress, mastery, streaks, and achievements.
+- Rule-based recommendations for what to practice next.
+- A Study Hub for notes, quizzes, flashcards, and Big-O practice.
+- Classrooms, certificates, and administration pages.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requirements: Node.js and MongoDB. Configure a code-execution service only if you want to run or submit code; AI features also work with deterministic fallbacks when no provider key is configured.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies:
 
-## Learn More
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Create `.env.local` and configure the services you use. For the full app, set `MONGODB_URI` and `NEXTAUTH_SECRET`. AI features use `GEMINI_API_KEY` by default, or `OPENAI_API_KEY` with `LLM_PROVIDER=openai`. Configure `EXECUTOR_URL` and, if required by your executor, `EXECUTOR_SHARED_SECRET` for code execution. Google sign-in credentials are optional.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Start the development server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+   Open [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ML model
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The dashboard includes an experimental, in-process TypeScript logistic-regression model trained on generated synthetic data; its displayed metrics are not evidence of performance on real learners. See [Docs/README.md](./Docs/README.md) for the implementation, how to regenerate and retrain it, and future-scope notes.
+
+## Documentation
+
+Start with the [documentation index](./Docs/README.md) for setup, architecture, database models, API routes, and feature details.
