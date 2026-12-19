@@ -1,0 +1,123 @@
+/* CodeMentor AI Design Tokens — Warm Beige & Espresso Editorial Palette
+ * Color Theory (60-30-10):
+ *   60% Dominant: Warm Alabaster / Beige (Light) | Deep Espresso-Charcoal (Dark)
+ *   30% Secondary: Sand & Walnut Ink (Light) | Cream & Oat Ink (Dark)
+ *   10% Accent: Burnished Bronze / Terracotta (single analogous family)
+ *
+ * 8-pt spacing scale: 4, 8, 12, 16, 24, 32, 48, 64
+ * Radius scale: 8px (sm), 12px (md), 16px (lg), 24px (xl)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 60% Dominant Surfaces — Warm Beige / Linen */
+  --bg-base: #f5efe6;
+  --bg-surface: #fcf9f4;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #ebe2d5;
+  --bg-glass: rgba(245, 239, 230, 0.84);
+
+  /* Warm Borders & Inner Highlight */
+  --border-subtle: rgba(42, 31, 23, 0.11);
+  --border-strong: rgba(42, 31, 23, 0.22);
+  --inner-highlight: rgba(255, 255, 255, 0.72);
+
+  /* 30% Secondary Typography — Espresso / Walnut (WCAG AA >= 4.5:1) */
+  --text-primary: #241c16;
+  --text-secondary: #4a3d33;
+  --text-muted: #6b5b4e;
+
+  /* 10% Brand Accent — Single Warm Terracotta / Bronze Family */
+  --accent-primary: #9e5a36;
+  --accent-primary-hover: #834728;
+  --accent-from: #9e5a36;
+  --accent-via: #b87349;
+  --accent-to: #cf9668;
+  --accent-glow: rgba(158, 90, 54, 0.11);
+
+  /* Muted Semantic Status (harmonized with beige) */
+  --status-success: #3d6b4c;
+  --status-success-bg: rgba(61, 107, 76, 0.12);
+  --status-warning: #9e6823;
+  --status-warning-bg: rgba(158, 104, 35, 0.12);
+  --status-error: #9c3b36;
+  --status-error-bg: rgba(156, 59, 54, 0.11);
+  --status-info: #4b5f6d;
+  --status-info-bg: rgba(75, 95, 109, 0.11);
+
+  /* Soft Warm Shadows */
+  --shadow-card: 0 1px 2px rgba(36, 28, 22, 0.05), 0 8px 24px -14px rgba(36, 28, 22, 0.12);
+  --shadow-elevated: 0 16px 40px -14px rgba(36, 28, 22, 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* 60% Dominant Surfaces — Warm Espresso Charcoal (cohesive with beige) */
+  --bg-base: #16120f;
+  --bg-surface: #201a15;
+  --bg-elevated: #29211b;
+  --bg-subtle: #1c1713;
+  --bg-glass: rgba(22, 18, 15, 0.84);
+
+  /* Warm Borders & Highlights */
+  --border-subtle: rgba(242, 234, 222, 0.12);
+  --border-strong: rgba(242, 234, 222, 0.24);
+  --inner-highlight: rgba(255, 248, 238, 0.04);
+
+  /* 30% Secondary Typography — Cream / Oat / Sand (WCAG AA >= 4.5:1) */
+  --text-primary: #f2eade;
+  --text-secondary: #cfc2b2;
+  --text-muted: #a69582;
+
+  /* 10% Brand Accent — Soft Burnished Sand / Terracotta */
+  --accent-primary: #d19366;
+  --accent-primary-hover: #dfa980;
+  --accent-from: #c27e52;
+  --accent-via: #d19366;
+  --accent-to: #e2b890;
+  --accent-glow: rgba(209, 147, 102, 0.14);
+
+  /* Muted Semantic Status (harmonized with espresso & sand) */
+  --status-success: #82b392;
+  --status-success-bg: rgba(130, 179, 146, 0.14);
+  --status-warning: #e0b06e;
+  --status-warning-bg: rgba(224, 176, 110, 0.14);
+  --status-error: #dd857d;
+  --status-error-bg: rgba(221, 133, 125, 0.14);
+  --status-info: #9fb4c2;
+  --status-info-bg: rgba(159, 180, 194, 0.14);
+
+  /* Warm Depth Shadows */
+  --shadow-card: 0 1px 0 0 var(--inner-highlight) inset, 0 10px 30px -16px rgba(0, 0, 0, 0.58);
+  --shadow-elevated: 0 1px 0 0 var(--inner-highlight) inset, 0 24px 48px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* Subtle warm ambient radial glow */
+.bg-ambient-canvas {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 48% at 50% -14%, var(--accent-glow), transparent),
+    radial-gradient(ellipse 46% 36% at 88% 8%, rgba(207, 150, 104, 0.06), transparent);
+}
+
+/* Faint warm architectural grid texture */
+.bg-grid-faint {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Restrained tonal brand gradient (Bronze -> Sand) */
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-via), var(--accent-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-via));
+}

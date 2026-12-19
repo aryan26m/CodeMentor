@@ -1,0 +1,60 @@
+{
+  "algorithm": "Binary Logistic Regression (L2-Regularized Gradient Descent)",
+  "version": "1.0.0",
+  "trainedAt": "2026-12-06T05:04:28.806Z",
+  "featureNames": [
+    "passRate",
+    "failedAttempts",
+    "masteryScore",
+    "hintsUsed",
+    "daysSinceLastActive"
+  ],
+  "featureMeans": [
+    0.5341,
+    4.0833,
+    55.2344,
+    3.2708,
+    8.4427
+  ],
+  "featureStds": [
+    0.2549,
+    2.7297,
+    22.5945,
+    2.0791,
+    5.7352
+  ],
+  "weights": [
+    -2.3181,
+    1.5187,
+    -1.9656,
+    0.8082,
+    0.7746
+  ],
+  "bias": -1.003,
+  "hyperparameters": {
+    "learningRate": 0.15,
+    "epochs": 1000,
+    "l2Lambda": 0.01,
+    "trainSplitRatio": 0.8
+  },
+  "datasetStats": {
+    "totalSamples": 240,
+    "trainSamples": 192,
+    "testSamples": 48,
+    "positiveClassRatio": 0.4417
+  },
+  "metrics": {
+    "trainLoss": 0.1144,
+    "testLoss": 0.0916,
+    "accuracy": 0.9583,
+    "precision": 0.92,
+    "recall": 1,
+    "f1Score": 0.9583,
+    "confusionMatrix": {
+      "tp": 23,
+      "fp": 2,
+      "tn": 23,
+      "fn": 0
+    }
+  }
+}

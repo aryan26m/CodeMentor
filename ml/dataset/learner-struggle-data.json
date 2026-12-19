@@ -1,0 +1,1922 @@
+[
+  {
+    "passRate": 0.41,
+    "failedAttempts": 5,
+    "masteryScore": 57,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 4,
+    "label": 1
+  },
+  {
+    "passRate": 0.21,
+    "failedAttempts": 7,
+    "masteryScore": 58,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 5,
+    "label": 1
+  },
+  {
+    "passRate": 0.5,
+    "failedAttempts": 4,
+    "masteryScore": 21,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.05,
+    "failedAttempts": 6,
+    "masteryScore": 56,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 13,
+    "label": 1
+  },
+  {
+    "passRate": 0.21,
+    "failedAttempts": 2,
+    "masteryScore": 20,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.15,
+    "failedAttempts": 9,
+    "masteryScore": 37,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 7,
+    "label": 1
+  },
+  {
+    "passRate": 0.07,
+    "failedAttempts": 2,
+    "masteryScore": 41,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 5,
+    "label": 1
+  },
+  {
+    "passRate": 0.18,
+    "failedAttempts": 4,
+    "masteryScore": 51,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.22,
+    "failedAttempts": 4,
+    "masteryScore": 14,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.61,
+    "failedAttempts": 2,
+    "masteryScore": 62,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 21,
+    "label": 0
+  },
+  {
+    "passRate": 0.12,
+    "failedAttempts": 1,
+    "masteryScore": 30,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 13,
+    "label": 1
+  },
+  {
+    "passRate": 0.1,
+    "failedAttempts": 8,
+    "masteryScore": 61,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 16,
+    "label": 1
+  },
+  {
+    "passRate": 0.36,
+    "failedAttempts": 9,
+    "masteryScore": 17,
+    "hintsUsed": 8,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.31,
+    "failedAttempts": 7,
+    "masteryScore": 29,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 7,
+    "label": 1
+  },
+  {
+    "passRate": 0.23,
+    "failedAttempts": 5,
+    "masteryScore": 56,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 22,
+    "label": 1
+  },
+  {
+    "passRate": 0.31,
+    "failedAttempts": 6,
+    "masteryScore": 26,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.52,
+    "failedAttempts": 10,
+    "masteryScore": 15,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 18,
+    "label": 1
+  },
+  {
+    "passRate": 0.63,
+    "failedAttempts": 3,
+    "masteryScore": 49,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.15,
+    "failedAttempts": 8,
+    "masteryScore": 28,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 14,
+    "label": 1
+  },
+  {
+    "passRate": 0.25,
+    "failedAttempts": 9,
+    "masteryScore": 32,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 19,
+    "label": 1
+  },
+  {
+    "passRate": 0.06,
+    "failedAttempts": 8,
+    "masteryScore": 45,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 20,
+    "label": 1
+  },
+  {
+    "passRate": 0.41,
+    "failedAttempts": 6,
+    "masteryScore": 20,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 16,
+    "label": 1
+  },
+  {
+    "passRate": 0.22,
+    "failedAttempts": 4,
+    "masteryScore": 29,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 5,
+    "label": 1
+  },
+  {
+    "passRate": 0.39,
+    "failedAttempts": 11,
+    "masteryScore": 19,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.29,
+    "failedAttempts": 5,
+    "masteryScore": 33,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 9,
+    "label": 1
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 4,
+    "masteryScore": 37,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.19,
+    "failedAttempts": 4,
+    "masteryScore": 26,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.15,
+    "failedAttempts": 8,
+    "masteryScore": 27,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 7,
+    "label": 1
+  },
+  {
+    "passRate": 0.4,
+    "failedAttempts": 3,
+    "masteryScore": 36,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 16,
+    "label": 1
+  },
+  {
+    "passRate": 0.54,
+    "failedAttempts": 5,
+    "masteryScore": 18,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 6,
+    "masteryScore": 18,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 18,
+    "label": 1
+  },
+  {
+    "passRate": 0.28,
+    "failedAttempts": 6,
+    "masteryScore": 64,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 19,
+    "label": 1
+  },
+  {
+    "passRate": 0.5,
+    "failedAttempts": 2,
+    "masteryScore": 14,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 11,
+    "masteryScore": 55,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 18,
+    "label": 1
+  },
+  {
+    "passRate": 0.41,
+    "failedAttempts": 5,
+    "masteryScore": 35,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.61,
+    "failedAttempts": 7,
+    "masteryScore": 28,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 3,
+    "label": 1
+  },
+  {
+    "passRate": 0.06,
+    "failedAttempts": 2,
+    "masteryScore": 46,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 21,
+    "label": 1
+  },
+  {
+    "passRate": 0.33,
+    "failedAttempts": 8,
+    "masteryScore": 18,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 1
+  },
+  {
+    "passRate": 0.22,
+    "failedAttempts": 5,
+    "masteryScore": 41,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 17,
+    "label": 1
+  },
+  {
+    "passRate": 0.17,
+    "failedAttempts": 8,
+    "masteryScore": 38,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 10,
+    "label": 1
+  },
+  {
+    "passRate": 0.31,
+    "failedAttempts": 4,
+    "masteryScore": 27,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.37,
+    "failedAttempts": 6,
+    "masteryScore": 46,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.14,
+    "failedAttempts": 10,
+    "masteryScore": 14,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 9,
+    "label": 1
+  },
+  {
+    "passRate": 0.11,
+    "failedAttempts": 9,
+    "masteryScore": 13,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 5,
+    "label": 1
+  },
+  {
+    "passRate": 0.39,
+    "failedAttempts": 2,
+    "masteryScore": 63,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.38,
+    "failedAttempts": 9,
+    "masteryScore": 39,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 2,
+    "label": 1
+  },
+  {
+    "passRate": 0.09,
+    "failedAttempts": 4,
+    "masteryScore": 47,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.06,
+    "failedAttempts": 5,
+    "masteryScore": 29,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 18,
+    "label": 1
+  },
+  {
+    "passRate": 0.17,
+    "failedAttempts": 10,
+    "masteryScore": 62,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.61,
+    "failedAttempts": 8,
+    "masteryScore": 41,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 7,
+    "label": 1
+  },
+  {
+    "passRate": 0.5,
+    "failedAttempts": 6,
+    "masteryScore": 48,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.64,
+    "failedAttempts": 9,
+    "masteryScore": 27,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.28,
+    "failedAttempts": 10,
+    "masteryScore": 27,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 9,
+    "label": 1
+  },
+  {
+    "passRate": 0.37,
+    "failedAttempts": 9,
+    "masteryScore": 44,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.22,
+    "failedAttempts": 11,
+    "masteryScore": 37,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 14,
+    "label": 1
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 8,
+    "masteryScore": 20,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 20,
+    "label": 1
+  },
+  {
+    "passRate": 0.33,
+    "failedAttempts": 2,
+    "masteryScore": 37,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.32,
+    "failedAttempts": 7,
+    "masteryScore": 49,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 1,
+    "label": 1
+  },
+  {
+    "passRate": 0.11,
+    "failedAttempts": 2,
+    "masteryScore": 31,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 18,
+    "label": 1
+  },
+  {
+    "passRate": 0.1,
+    "failedAttempts": 1,
+    "masteryScore": 25,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 6,
+    "label": 1
+  },
+  {
+    "passRate": 0.43,
+    "failedAttempts": 10,
+    "masteryScore": 59,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 2,
+    "label": 1
+  },
+  {
+    "passRate": 0.19,
+    "failedAttempts": 6,
+    "masteryScore": 25,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 16,
+    "label": 1
+  },
+  {
+    "passRate": 0.34,
+    "failedAttempts": 7,
+    "masteryScore": 16,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.12,
+    "failedAttempts": 2,
+    "masteryScore": 12,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 5,
+    "label": 1
+  },
+  {
+    "passRate": 0.64,
+    "failedAttempts": 7,
+    "masteryScore": 56,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 14,
+    "label": 0
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 9,
+    "masteryScore": 31,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 17,
+    "label": 1
+  },
+  {
+    "passRate": 0.13,
+    "failedAttempts": 2,
+    "masteryScore": 52,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 19,
+    "label": 1
+  },
+  {
+    "passRate": 0.35,
+    "failedAttempts": 11,
+    "masteryScore": 20,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.17,
+    "failedAttempts": 9,
+    "masteryScore": 23,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.38,
+    "failedAttempts": 3,
+    "masteryScore": 61,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 16,
+    "label": 0
+  },
+  {
+    "passRate": 0.62,
+    "failedAttempts": 7,
+    "masteryScore": 26,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 7,
+    "label": 1
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 4,
+    "masteryScore": 57,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.35,
+    "failedAttempts": 3,
+    "masteryScore": 57,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 3,
+    "label": 1
+  },
+  {
+    "passRate": 0.18,
+    "failedAttempts": 6,
+    "masteryScore": 38,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.15,
+    "failedAttempts": 11,
+    "masteryScore": 56,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 5,
+    "label": 1
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 5,
+    "masteryScore": 37,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 11,
+    "label": 0
+  },
+  {
+    "passRate": 0.57,
+    "failedAttempts": 5,
+    "masteryScore": 33,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 11,
+    "label": 0
+  },
+  {
+    "passRate": 0.45,
+    "failedAttempts": 2,
+    "masteryScore": 60,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 14,
+    "label": 1
+  },
+  {
+    "passRate": 0.08,
+    "failedAttempts": 7,
+    "masteryScore": 40,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.32,
+    "failedAttempts": 7,
+    "masteryScore": 11,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 0,
+    "label": 1
+  },
+  {
+    "passRate": 0.16,
+    "failedAttempts": 5,
+    "masteryScore": 50,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 6,
+    "label": 1
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 6,
+    "masteryScore": 13,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.33,
+    "failedAttempts": 9,
+    "masteryScore": 17,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 13,
+    "label": 1
+  },
+  {
+    "passRate": 0.55,
+    "failedAttempts": 6,
+    "masteryScore": 10,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 1,
+    "label": 1
+  },
+  {
+    "passRate": 0.34,
+    "failedAttempts": 8,
+    "masteryScore": 41,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 19,
+    "label": 1
+  },
+  {
+    "passRate": 0.64,
+    "failedAttempts": 11,
+    "masteryScore": 63,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 21,
+    "label": 1
+  },
+  {
+    "passRate": 0.15,
+    "failedAttempts": 2,
+    "masteryScore": 65,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 11,
+    "label": 1
+  },
+  {
+    "passRate": 0.46,
+    "failedAttempts": 9,
+    "masteryScore": 28,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 10,
+    "label": 1
+  },
+  {
+    "passRate": 0.44,
+    "failedAttempts": 4,
+    "masteryScore": 19,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 16,
+    "label": 1
+  },
+  {
+    "passRate": 0.13,
+    "failedAttempts": 3,
+    "masteryScore": 44,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 14,
+    "label": 1
+  },
+  {
+    "passRate": 0.3,
+    "failedAttempts": 9,
+    "masteryScore": 51,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.2,
+    "failedAttempts": 7,
+    "masteryScore": 59,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 8,
+    "label": 1
+  },
+  {
+    "passRate": 0.43,
+    "failedAttempts": 4,
+    "masteryScore": 36,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 22,
+    "label": 1
+  },
+  {
+    "passRate": 0.41,
+    "failedAttempts": 2,
+    "masteryScore": 45,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 10,
+    "label": 1
+  },
+  {
+    "passRate": 0.55,
+    "failedAttempts": 5,
+    "masteryScore": 42,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 21,
+    "label": 1
+  },
+  {
+    "passRate": 0.46,
+    "failedAttempts": 8,
+    "masteryScore": 41,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 14,
+    "label": 1
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 1,
+    "masteryScore": 13,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 20,
+    "label": 0
+  },
+  {
+    "passRate": 0.07,
+    "failedAttempts": 6,
+    "masteryScore": 13,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 14,
+    "label": 1
+  },
+  {
+    "passRate": 0.29,
+    "failedAttempts": 9,
+    "masteryScore": 29,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 16,
+    "label": 1
+  },
+  {
+    "passRate": 0.08,
+    "failedAttempts": 7,
+    "masteryScore": 42,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 13,
+    "label": 1
+  },
+  {
+    "passRate": 0.4,
+    "failedAttempts": 5,
+    "masteryScore": 42,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 1
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 4,
+    "masteryScore": 61,
+    "hintsUsed": 8,
+    "daysSinceLastActive": 9,
+    "label": 1
+  },
+  {
+    "passRate": 0.25,
+    "failedAttempts": 8,
+    "masteryScore": 64,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.6,
+    "failedAttempts": 6,
+    "masteryScore": 60,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.64,
+    "failedAttempts": 6,
+    "masteryScore": 64,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 14,
+    "label": 0
+  },
+  {
+    "passRate": 0.64,
+    "failedAttempts": 4,
+    "masteryScore": 63,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 21,
+    "label": 0
+  },
+  {
+    "passRate": 0.36,
+    "failedAttempts": 5,
+    "masteryScore": 22,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 21,
+    "label": 1
+  },
+  {
+    "passRate": 0.24,
+    "failedAttempts": 6,
+    "masteryScore": 30,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 4,
+    "label": 1
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 8,
+    "masteryScore": 40,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 13,
+    "label": 1
+  },
+  {
+    "passRate": 0.32,
+    "failedAttempts": 7,
+    "masteryScore": 35,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 15,
+    "label": 1
+  },
+  {
+    "passRate": 0.3,
+    "failedAttempts": 3,
+    "masteryScore": 10,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 8,
+    "label": 1
+  },
+  {
+    "passRate": 0.06,
+    "failedAttempts": 2,
+    "masteryScore": 46,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.47,
+    "failedAttempts": 2,
+    "masteryScore": 49,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.25,
+    "failedAttempts": 4,
+    "masteryScore": 44,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 18,
+    "label": 1
+  },
+  {
+    "passRate": 0.17,
+    "failedAttempts": 4,
+    "masteryScore": 59,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 21,
+    "label": 1
+  },
+  {
+    "passRate": 0.15,
+    "failedAttempts": 8,
+    "masteryScore": 44,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 21,
+    "label": 1
+  },
+  {
+    "passRate": 0.28,
+    "failedAttempts": 3,
+    "masteryScore": 60,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.56,
+    "failedAttempts": 2,
+    "masteryScore": 39,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 13,
+    "label": 1
+  },
+  {
+    "passRate": 0.37,
+    "failedAttempts": 8,
+    "masteryScore": 39,
+    "hintsUsed": 7,
+    "daysSinceLastActive": 19,
+    "label": 1
+  },
+  {
+    "passRate": 0.19,
+    "failedAttempts": 10,
+    "masteryScore": 31,
+    "hintsUsed": 6,
+    "daysSinceLastActive": 12,
+    "label": 1
+  },
+  {
+    "passRate": 0.63,
+    "failedAttempts": 2,
+    "masteryScore": 63,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.58,
+    "failedAttempts": 3,
+    "masteryScore": 72,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.67,
+    "failedAttempts": 5,
+    "masteryScore": 57,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 0,
+    "label": 0
+  },
+  {
+    "passRate": 0.48,
+    "failedAttempts": 1,
+    "masteryScore": 64,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.66,
+    "failedAttempts": 5,
+    "masteryScore": 85,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.61,
+    "failedAttempts": 3,
+    "masteryScore": 60,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 5,
+    "masteryScore": 47,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.79,
+    "failedAttempts": 4,
+    "masteryScore": 55,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.7,
+    "failedAttempts": 2,
+    "masteryScore": 46,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.72,
+    "failedAttempts": 2,
+    "masteryScore": 46,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.52,
+    "failedAttempts": 1,
+    "masteryScore": 83,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 10,
+    "label": 0
+  },
+  {
+    "passRate": 0.94,
+    "failedAttempts": 1,
+    "masteryScore": 84,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.45,
+    "failedAttempts": 4,
+    "masteryScore": 95,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.46,
+    "failedAttempts": 5,
+    "masteryScore": 82,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.83,
+    "failedAttempts": 4,
+    "masteryScore": 46,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.65,
+    "failedAttempts": 0,
+    "masteryScore": 60,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 10,
+    "label": 0
+  },
+  {
+    "passRate": 0.56,
+    "failedAttempts": 0,
+    "masteryScore": 90,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.97,
+    "failedAttempts": 5,
+    "masteryScore": 87,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 3,
+    "masteryScore": 75,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 4,
+    "masteryScore": 83,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.57,
+    "failedAttempts": 2,
+    "masteryScore": 51,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.78,
+    "failedAttempts": 3,
+    "masteryScore": 76,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.69,
+    "failedAttempts": 4,
+    "masteryScore": 49,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.93,
+    "failedAttempts": 4,
+    "masteryScore": 72,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.81,
+    "failedAttempts": 2,
+    "masteryScore": 56,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.96,
+    "failedAttempts": 5,
+    "masteryScore": 50,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.72,
+    "failedAttempts": 4,
+    "masteryScore": 64,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.48,
+    "failedAttempts": 5,
+    "masteryScore": 86,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.65,
+    "failedAttempts": 1,
+    "masteryScore": 56,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 0,
+    "masteryScore": 89,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.7,
+    "failedAttempts": 2,
+    "masteryScore": 80,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.93,
+    "failedAttempts": 4,
+    "masteryScore": 82,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.99,
+    "failedAttempts": 1,
+    "masteryScore": 68,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.64,
+    "failedAttempts": 1,
+    "masteryScore": 80,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.93,
+    "failedAttempts": 5,
+    "masteryScore": 78,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 0,
+    "masteryScore": 78,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.54,
+    "failedAttempts": 1,
+    "masteryScore": 54,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 10,
+    "label": 0
+  },
+  {
+    "passRate": 0.84,
+    "failedAttempts": 4,
+    "masteryScore": 90,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 0,
+    "masteryScore": 85,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.59,
+    "failedAttempts": 3,
+    "masteryScore": 80,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.8,
+    "failedAttempts": 3,
+    "masteryScore": 73,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.9,
+    "failedAttempts": 0,
+    "masteryScore": 93,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.52,
+    "failedAttempts": 4,
+    "masteryScore": 67,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.65,
+    "failedAttempts": 3,
+    "masteryScore": 47,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 10,
+    "label": 1
+  },
+  {
+    "passRate": 0.76,
+    "failedAttempts": 3,
+    "masteryScore": 56,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.61,
+    "failedAttempts": 5,
+    "masteryScore": 81,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.57,
+    "failedAttempts": 4,
+    "masteryScore": 99,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.55,
+    "failedAttempts": 3,
+    "masteryScore": 70,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.71,
+    "failedAttempts": 2,
+    "masteryScore": 81,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.79,
+    "failedAttempts": 1,
+    "masteryScore": 63,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.74,
+    "failedAttempts": 4,
+    "masteryScore": 60,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.89,
+    "failedAttempts": 2,
+    "masteryScore": 58,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.91,
+    "failedAttempts": 5,
+    "masteryScore": 54,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.74,
+    "failedAttempts": 0,
+    "masteryScore": 60,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.52,
+    "failedAttempts": 1,
+    "masteryScore": 79,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.72,
+    "failedAttempts": 4,
+    "masteryScore": 95,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.56,
+    "failedAttempts": 0,
+    "masteryScore": 73,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.98,
+    "failedAttempts": 4,
+    "masteryScore": 99,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.62,
+    "failedAttempts": 3,
+    "masteryScore": 80,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.9,
+    "failedAttempts": 5,
+    "masteryScore": 89,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.66,
+    "failedAttempts": 3,
+    "masteryScore": 47,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.57,
+    "failedAttempts": 3,
+    "masteryScore": 57,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.53,
+    "failedAttempts": 1,
+    "masteryScore": 97,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.94,
+    "failedAttempts": 4,
+    "masteryScore": 57,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.94,
+    "failedAttempts": 4,
+    "masteryScore": 89,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.58,
+    "failedAttempts": 1,
+    "masteryScore": 68,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 10,
+    "label": 0
+  },
+  {
+    "passRate": 0.76,
+    "failedAttempts": 4,
+    "masteryScore": 64,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.55,
+    "failedAttempts": 1,
+    "masteryScore": 73,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 0,
+    "masteryScore": 79,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.93,
+    "failedAttempts": 1,
+    "masteryScore": 49,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.97,
+    "failedAttempts": 4,
+    "masteryScore": 67,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.58,
+    "failedAttempts": 1,
+    "masteryScore": 83,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.74,
+    "failedAttempts": 0,
+    "masteryScore": 94,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.53,
+    "failedAttempts": 3,
+    "masteryScore": 99,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.71,
+    "failedAttempts": 2,
+    "masteryScore": 64,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.72,
+    "failedAttempts": 4,
+    "masteryScore": 52,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.69,
+    "failedAttempts": 5,
+    "masteryScore": 93,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.57,
+    "failedAttempts": 5,
+    "masteryScore": 56,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.79,
+    "failedAttempts": 2,
+    "masteryScore": 81,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.57,
+    "failedAttempts": 2,
+    "masteryScore": 70,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.58,
+    "failedAttempts": 2,
+    "masteryScore": 63,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.69,
+    "failedAttempts": 4,
+    "masteryScore": 81,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.52,
+    "failedAttempts": 1,
+    "masteryScore": 90,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.87,
+    "failedAttempts": 3,
+    "masteryScore": 72,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.58,
+    "failedAttempts": 3,
+    "masteryScore": 96,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.8,
+    "failedAttempts": 1,
+    "masteryScore": 55,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.72,
+    "failedAttempts": 3,
+    "masteryScore": 61,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.68,
+    "failedAttempts": 5,
+    "masteryScore": 93,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 0,
+    "label": 0
+  },
+  {
+    "passRate": 0.96,
+    "failedAttempts": 1,
+    "masteryScore": 51,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.91,
+    "failedAttempts": 4,
+    "masteryScore": 78,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.79,
+    "failedAttempts": 2,
+    "masteryScore": 72,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.62,
+    "failedAttempts": 1,
+    "masteryScore": 51,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.75,
+    "failedAttempts": 3,
+    "masteryScore": 96,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.54,
+    "failedAttempts": 0,
+    "masteryScore": 46,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.49,
+    "failedAttempts": 1,
+    "masteryScore": 72,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.98,
+    "failedAttempts": 2,
+    "masteryScore": 71,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.77,
+    "failedAttempts": 0,
+    "masteryScore": 54,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 0,
+    "label": 0
+  },
+  {
+    "passRate": 0.85,
+    "failedAttempts": 4,
+    "masteryScore": 66,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 1,
+    "masteryScore": 69,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.51,
+    "failedAttempts": 5,
+    "masteryScore": 77,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.68,
+    "failedAttempts": 1,
+    "masteryScore": 89,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.97,
+    "failedAttempts": 3,
+    "masteryScore": 69,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.55,
+    "failedAttempts": 3,
+    "masteryScore": 96,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 9,
+    "label": 0
+  },
+  {
+    "passRate": 0.95,
+    "failedAttempts": 2,
+    "masteryScore": 67,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.99,
+    "failedAttempts": 4,
+    "masteryScore": 70,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.89,
+    "failedAttempts": 3,
+    "masteryScore": 47,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 7,
+    "label": 0
+  },
+  {
+    "passRate": 0.71,
+    "failedAttempts": 3,
+    "masteryScore": 85,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.69,
+    "failedAttempts": 3,
+    "masteryScore": 98,
+    "hintsUsed": 4,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.7,
+    "failedAttempts": 1,
+    "masteryScore": 94,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 6,
+    "label": 0
+  },
+  {
+    "passRate": 0.6,
+    "failedAttempts": 1,
+    "masteryScore": 85,
+    "hintsUsed": 3,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.75,
+    "failedAttempts": 1,
+    "masteryScore": 100,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 5,
+    "label": 0
+  },
+  {
+    "passRate": 0.71,
+    "failedAttempts": 2,
+    "masteryScore": 59,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.99,
+    "failedAttempts": 1,
+    "masteryScore": 71,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 0.69,
+    "failedAttempts": 3,
+    "masteryScore": 81,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 4,
+    "label": 0
+  },
+  {
+    "passRate": 0.75,
+    "failedAttempts": 2,
+    "masteryScore": 48,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 1,
+    "label": 0
+  },
+  {
+    "passRate": 0.88,
+    "failedAttempts": 4,
+    "masteryScore": 73,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 3,
+    "label": 0
+  },
+  {
+    "passRate": 0.86,
+    "failedAttempts": 1,
+    "masteryScore": 97,
+    "hintsUsed": 5,
+    "daysSinceLastActive": 0,
+    "label": 0
+  },
+  {
+    "passRate": 0.93,
+    "failedAttempts": 3,
+    "masteryScore": 58,
+    "hintsUsed": 0,
+    "daysSinceLastActive": 8,
+    "label": 0
+  },
+  {
+    "passRate": 0.87,
+    "failedAttempts": 1,
+    "masteryScore": 62,
+    "hintsUsed": 2,
+    "daysSinceLastActive": 2,
+    "label": 0
+  },
+  {
+    "passRate": 1,
+    "failedAttempts": 0,
+    "masteryScore": 65,
+    "hintsUsed": 1,
+    "daysSinceLastActive": 2,
+    "label": 0
+  }
+]

@@ -1,0 +1,623 @@
+{
+  "algorithm": "CART Decision Tree (Gini Impurity)",
+  "version": "1.0.0",
+  "trainedAt": "2026-12-19T04:55:49.819Z",
+  "featureNames": [
+    "skillLevelCode",
+    "modeCode",
+    "trackCode",
+    "languageCode",
+    "topicMasteryScore",
+    "recentPassRate",
+    "sheetProgressRatio",
+    "timeRatio",
+    "gaveUpOrSkipped",
+    "consecutiveFailures",
+    "errorTypeCode",
+    "errorRepeatCount",
+    "hintsUsedOnCurrent",
+    "daysSinceLastSolved",
+    "solvedWithHeavyHints"
+  ],
+  "classes": [
+    "READ_CONCEPT_NOTES",
+    "SOLVE_EASIER_FOUNDATION",
+    "SOLVE_SIMILAR_PATTERN",
+    "PRACTICE_OPTIMIZATION_VARIANT",
+    "SPACED_REVISION_RECALL",
+    "STEP_UP_CHALLENGE"
+  ],
+  "hyperparameters": {
+    "criterion": "gini",
+    "maxDepth": 6,
+    "minSamplesSplit": 8,
+    "trainSplitRatio": 0.8
+  },
+  "datasetStats": {
+    "totalSamples": 1200,
+    "trainSamples": 957,
+    "testSamples": 243,
+    "classDistribution": {
+      "READ_CONCEPT_NOTES": 193,
+      "SOLVE_SIMILAR_PATTERN": 203,
+      "PRACTICE_OPTIMIZATION_VARIANT": 201,
+      "SOLVE_EASIER_FOUNDATION": 203,
+      "SPACED_REVISION_RECALL": 206,
+      "STEP_UP_CHALLENGE": 194
+    }
+  },
+  "metrics": {
+    "accuracy": 0.9342,
+    "macroF1": 0.934,
+    "perClass": {
+      "READ_CONCEPT_NOTES": {
+        "precision": 0.9024,
+        "recall": 0.9487,
+        "f1": 0.925,
+        "support": 39
+      },
+      "SOLVE_EASIER_FOUNDATION": {
+        "precision": 1,
+        "recall": 0.878,
+        "f1": 0.9351,
+        "support": 41
+      },
+      "SOLVE_SIMILAR_PATTERN": {
+        "precision": 0.95,
+        "recall": 0.9268,
+        "f1": 0.9383,
+        "support": 41
+      },
+      "PRACTICE_OPTIMIZATION_VARIANT": {
+        "precision": 0.907,
+        "recall": 0.9512,
+        "f1": 0.9286,
+        "support": 41
+      },
+      "SPACED_REVISION_RECALL": {
+        "precision": 0.9524,
+        "recall": 0.9524,
+        "f1": 0.9524,
+        "support": 42
+      },
+      "STEP_UP_CHALLENGE": {
+        "precision": 0.9024,
+        "recall": 0.9487,
+        "f1": 0.925,
+        "support": 39
+      }
+    },
+    "confusionMatrix": {
+      "READ_CONCEPT_NOTES": {
+        "READ_CONCEPT_NOTES": 37,
+        "SOLVE_EASIER_FOUNDATION": 0,
+        "SOLVE_SIMILAR_PATTERN": 1,
+        "PRACTICE_OPTIMIZATION_VARIANT": 1,
+        "SPACED_REVISION_RECALL": 0,
+        "STEP_UP_CHALLENGE": 0
+      },
+      "SOLVE_EASIER_FOUNDATION": {
+        "READ_CONCEPT_NOTES": 2,
+        "SOLVE_EASIER_FOUNDATION": 36,
+        "SOLVE_SIMILAR_PATTERN": 1,
+        "PRACTICE_OPTIMIZATION_VARIANT": 2,
+        "SPACED_REVISION_RECALL": 0,
+        "STEP_UP_CHALLENGE": 0
+      },
+      "SOLVE_SIMILAR_PATTERN": {
+        "READ_CONCEPT_NOTES": 1,
+        "SOLVE_EASIER_FOUNDATION": 0,
+        "SOLVE_SIMILAR_PATTERN": 38,
+        "PRACTICE_OPTIMIZATION_VARIANT": 0,
+        "SPACED_REVISION_RECALL": 0,
+        "STEP_UP_CHALLENGE": 2
+      },
+      "PRACTICE_OPTIMIZATION_VARIANT": {
+        "READ_CONCEPT_NOTES": 1,
+        "SOLVE_EASIER_FOUNDATION": 0,
+        "SOLVE_SIMILAR_PATTERN": 0,
+        "PRACTICE_OPTIMIZATION_VARIANT": 39,
+        "SPACED_REVISION_RECALL": 1,
+        "STEP_UP_CHALLENGE": 0
+      },
+      "SPACED_REVISION_RECALL": {
+        "READ_CONCEPT_NOTES": 0,
+        "SOLVE_EASIER_FOUNDATION": 0,
+        "SOLVE_SIMILAR_PATTERN": 0,
+        "PRACTICE_OPTIMIZATION_VARIANT": 0,
+        "SPACED_REVISION_RECALL": 40,
+        "STEP_UP_CHALLENGE": 2
+      },
+      "STEP_UP_CHALLENGE": {
+        "READ_CONCEPT_NOTES": 0,
+        "SOLVE_EASIER_FOUNDATION": 0,
+        "SOLVE_SIMILAR_PATTERN": 0,
+        "PRACTICE_OPTIMIZATION_VARIANT": 1,
+        "SPACED_REVISION_RECALL": 1,
+        "STEP_UP_CHALLENGE": 37
+      }
+    }
+  },
+  "tree": {
+    "type": "split",
+    "feature": "errorRepeatCount",
+    "threshold": 0.5,
+    "left": {
+      "type": "split",
+      "feature": "daysSinceLastSolved",
+      "threshold": 5.5,
+      "left": {
+        "type": "split",
+        "feature": "topicMasteryScore",
+        "threshold": 72.5,
+        "left": {
+          "type": "split",
+          "feature": "timeRatio",
+          "threshold": 3.045,
+          "left": {
+            "type": "split",
+            "feature": "topicMasteryScore",
+            "threshold": 36.5,
+            "left": {
+              "type": "leaf",
+              "prediction": "READ_CONCEPT_NOTES",
+              "classCounts": {
+                "READ_CONCEPT_NOTES": 12
+              },
+              "confidence": 1
+            },
+            "right": {
+              "type": "split",
+              "feature": "modeCode",
+              "threshold": 1.5,
+              "left": {
+                "type": "leaf",
+                "prediction": "SPACED_REVISION_RECALL",
+                "classCounts": {
+                  "SPACED_REVISION_RECALL": 14
+                },
+                "confidence": 1
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "STEP_UP_CHALLENGE",
+                "classCounts": {
+                  "STEP_UP_CHALLENGE": 3,
+                  "SOLVE_SIMILAR_PATTERN": 1
+                },
+                "confidence": 0.75
+              }
+            }
+          },
+          "right": {
+            "type": "split",
+            "feature": "sheetProgressRatio",
+            "threshold": 0.185,
+            "left": {
+              "type": "leaf",
+              "prediction": "SOLVE_SIMILAR_PATTERN",
+              "classCounts": {
+                "SOLVE_SIMILAR_PATTERN": 3,
+                "SOLVE_EASIER_FOUNDATION": 1
+              },
+              "confidence": 0.75
+            },
+            "right": {
+              "type": "leaf",
+              "prediction": "SOLVE_SIMILAR_PATTERN",
+              "classCounts": {
+                "SOLVE_SIMILAR_PATTERN": 42
+              },
+              "confidence": 1
+            }
+          }
+        },
+        "right": {
+          "type": "split",
+          "feature": "solvedWithHeavyHints",
+          "threshold": 0.5,
+          "left": {
+            "type": "split",
+            "feature": "topicMasteryScore",
+            "threshold": 98.5,
+            "left": {
+              "type": "split",
+              "feature": "topicMasteryScore",
+              "threshold": 92.5,
+              "left": {
+                "type": "leaf",
+                "prediction": "STEP_UP_CHALLENGE",
+                "classCounts": {
+                  "STEP_UP_CHALLENGE": 105,
+                  "SOLVE_SIMILAR_PATTERN": 1
+                },
+                "confidence": 0.9906
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "STEP_UP_CHALLENGE",
+                "classCounts": {
+                  "STEP_UP_CHALLENGE": 38,
+                  "SOLVE_EASIER_FOUNDATION": 1,
+                  "SPACED_REVISION_RECALL": 1,
+                  "SOLVE_SIMILAR_PATTERN": 1
+                },
+                "confidence": 0.9268
+              }
+            },
+            "right": {
+              "type": "split",
+              "feature": "sheetProgressRatio",
+              "threshold": 0.63,
+              "left": {
+                "type": "leaf",
+                "prediction": "STEP_UP_CHALLENGE",
+                "classCounts": {
+                  "STEP_UP_CHALLENGE": 1,
+                  "SPACED_REVISION_RECALL": 1,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 1,
+                  "SOLVE_EASIER_FOUNDATION": 1
+                },
+                "confidence": 0.25
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "STEP_UP_CHALLENGE",
+                "classCounts": {
+                  "STEP_UP_CHALLENGE": 5
+                },
+                "confidence": 1
+              }
+            }
+          },
+          "right": {
+            "type": "leaf",
+            "prediction": "SPACED_REVISION_RECALL",
+            "classCounts": {
+              "SPACED_REVISION_RECALL": 5
+            },
+            "confidence": 1
+          }
+        }
+      },
+      "right": {
+        "type": "split",
+        "feature": "recentPassRate",
+        "threshold": 0.465,
+        "left": {
+          "type": "leaf",
+          "prediction": "READ_CONCEPT_NOTES",
+          "classCounts": {
+            "READ_CONCEPT_NOTES": 5
+          },
+          "confidence": 1
+        },
+        "right": {
+          "type": "split",
+          "feature": "modeCode",
+          "threshold": 0.5,
+          "left": {
+            "type": "leaf",
+            "prediction": "READ_CONCEPT_NOTES",
+            "classCounts": {
+              "READ_CONCEPT_NOTES": 1
+            },
+            "confidence": 1
+          },
+          "right": {
+            "type": "split",
+            "feature": "recentPassRate",
+            "threshold": 0.915,
+            "left": {
+              "type": "split",
+              "feature": "timeRatio",
+              "threshold": 2.275,
+              "left": {
+                "type": "leaf",
+                "prediction": "SPACED_REVISION_RECALL",
+                "classCounts": {
+                  "SPACED_REVISION_RECALL": 123,
+                  "SOLVE_SIMILAR_PATTERN": 1
+                },
+                "confidence": 0.9919
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "SPACED_REVISION_RECALL",
+                "classCounts": {
+                  "SPACED_REVISION_RECALL": 7,
+                  "STEP_UP_CHALLENGE": 1
+                },
+                "confidence": 0.875
+              }
+            },
+            "right": {
+              "type": "split",
+              "feature": "timeRatio",
+              "threshold": 0.91,
+              "left": {
+                "type": "leaf",
+                "prediction": "SOLVE_SIMILAR_PATTERN",
+                "classCounts": {
+                  "SOLVE_SIMILAR_PATTERN": 1
+                },
+                "confidence": 1
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "SPACED_REVISION_RECALL",
+                "classCounts": {
+                  "SPACED_REVISION_RECALL": 7,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 1
+                },
+                "confidence": 0.875
+              }
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "split",
+      "feature": "consecutiveFailures",
+      "threshold": 1.5,
+      "left": {
+        "type": "split",
+        "feature": "topicMasteryScore",
+        "threshold": 32.5,
+        "left": {
+          "type": "split",
+          "feature": "gaveUpOrSkipped",
+          "threshold": 0.5,
+          "left": {
+            "type": "split",
+            "feature": "consecutiveFailures",
+            "threshold": 0.5,
+            "left": {
+              "type": "leaf",
+              "prediction": "READ_CONCEPT_NOTES",
+              "classCounts": {
+                "READ_CONCEPT_NOTES": 53
+              },
+              "confidence": 1
+            },
+            "right": {
+              "type": "split",
+              "feature": "recentPassRate",
+              "threshold": 0.135,
+              "left": {
+                "type": "leaf",
+                "prediction": "READ_CONCEPT_NOTES",
+                "classCounts": {
+                  "PRACTICE_OPTIMIZATION_VARIANT": 1,
+                  "READ_CONCEPT_NOTES": 2
+                },
+                "confidence": 0.6667
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "READ_CONCEPT_NOTES",
+                "classCounts": {
+                  "READ_CONCEPT_NOTES": 51,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 2,
+                  "SPACED_REVISION_RECALL": 1
+                },
+                "confidence": 0.9444
+              }
+            }
+          },
+          "right": {
+            "type": "leaf",
+            "prediction": "SOLVE_EASIER_FOUNDATION",
+            "classCounts": {
+              "SOLVE_EASIER_FOUNDATION": 9
+            },
+            "confidence": 1
+          }
+        },
+        "right": {
+          "type": "split",
+          "feature": "errorTypeCode",
+          "threshold": 3.5,
+          "left": {
+            "type": "split",
+            "feature": "errorTypeCode",
+            "threshold": 2.5,
+            "left": {
+              "type": "split",
+              "feature": "errorTypeCode",
+              "threshold": 0.5,
+              "left": {
+                "type": "leaf",
+                "prediction": "SOLVE_SIMILAR_PATTERN",
+                "classCounts": {
+                  "SOLVE_SIMILAR_PATTERN": 26,
+                  "SPACED_REVISION_RECALL": 1
+                },
+                "confidence": 0.963
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "READ_CONCEPT_NOTES",
+                "classCounts": {
+                  "READ_CONCEPT_NOTES": 11,
+                  "SOLVE_SIMILAR_PATTERN": 1,
+                  "SOLVE_EASIER_FOUNDATION": 2,
+                  "SPACED_REVISION_RECALL": 1
+                },
+                "confidence": 0.7333
+              }
+            },
+            "right": {
+              "type": "split",
+              "feature": "sheetProgressRatio",
+              "threshold": 0.825,
+              "left": {
+                "type": "leaf",
+                "prediction": "PRACTICE_OPTIMIZATION_VARIANT",
+                "classCounts": {
+                  "PRACTICE_OPTIMIZATION_VARIANT": 89,
+                  "SPACED_REVISION_RECALL": 2,
+                  "SOLVE_SIMILAR_PATTERN": 1,
+                  "SOLVE_EASIER_FOUNDATION": 1
+                },
+                "confidence": 0.957
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "PRACTICE_OPTIMIZATION_VARIANT",
+                "classCounts": {
+                  "READ_CONCEPT_NOTES": 1,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 3
+                },
+                "confidence": 0.75
+              }
+            }
+          },
+          "right": {
+            "type": "split",
+            "feature": "errorTypeCode",
+            "threshold": 4.5,
+            "left": {
+              "type": "split",
+              "feature": "recentPassRate",
+              "threshold": 0.605,
+              "left": {
+                "type": "leaf",
+                "prediction": "SOLVE_SIMILAR_PATTERN",
+                "classCounts": {
+                  "READ_CONCEPT_NOTES": 2,
+                  "SOLVE_SIMILAR_PATTERN": 27,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 2,
+                  "SPACED_REVISION_RECALL": 1
+                },
+                "confidence": 0.8438
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "SOLVE_SIMILAR_PATTERN",
+                "classCounts": {
+                  "SOLVE_SIMILAR_PATTERN": 54
+                },
+                "confidence": 1
+              }
+            },
+            "right": {
+              "type": "split",
+              "feature": "modeCode",
+              "threshold": 1.5,
+              "left": {
+                "type": "leaf",
+                "prediction": "READ_CONCEPT_NOTES",
+                "classCounts": {
+                  "READ_CONCEPT_NOTES": 16,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 2,
+                  "SOLVE_EASIER_FOUNDATION": 1
+                },
+                "confidence": 0.8421
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "SOLVE_EASIER_FOUNDATION",
+                "classCounts": {
+                  "SOLVE_EASIER_FOUNDATION": 2
+                },
+                "confidence": 1
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "split",
+        "feature": "hintsUsedOnCurrent",
+        "threshold": 1.5,
+        "left": {
+          "type": "split",
+          "feature": "topicMasteryScore",
+          "threshold": 41,
+          "left": {
+            "type": "leaf",
+            "prediction": "STEP_UP_CHALLENGE",
+            "classCounts": {
+              "STEP_UP_CHALLENGE": 1
+            },
+            "confidence": 1
+          },
+          "right": {
+            "type": "split",
+            "feature": "timeRatio",
+            "threshold": 2.77,
+            "left": {
+              "type": "leaf",
+              "prediction": "PRACTICE_OPTIMIZATION_VARIANT",
+              "classCounts": {
+                "PRACTICE_OPTIMIZATION_VARIANT": 41
+              },
+              "confidence": 1
+            },
+            "right": {
+              "type": "leaf",
+              "prediction": "PRACTICE_OPTIMIZATION_VARIANT",
+              "classCounts": {
+                "SOLVE_EASIER_FOUNDATION": 1,
+                "PRACTICE_OPTIMIZATION_VARIANT": 2
+              },
+              "confidence": 0.6667
+            }
+          }
+        },
+        "right": {
+          "type": "split",
+          "feature": "recentPassRate",
+          "threshold": 0.475,
+          "left": {
+            "type": "split",
+            "feature": "solvedWithHeavyHints",
+            "threshold": 0.5,
+            "left": {
+              "type": "leaf",
+              "prediction": "PRACTICE_OPTIMIZATION_VARIANT",
+              "classCounts": {
+                "PRACTICE_OPTIMIZATION_VARIANT": 2,
+                "SOLVE_SIMILAR_PATTERN": 1
+              },
+              "confidence": 0.6667
+            },
+            "right": {
+              "type": "split",
+              "feature": "skillLevelCode",
+              "threshold": 1.5,
+              "left": {
+                "type": "leaf",
+                "prediction": "SOLVE_EASIER_FOUNDATION",
+                "classCounts": {
+                  "SOLVE_EASIER_FOUNDATION": 143,
+                  "SOLVE_SIMILAR_PATTERN": 2,
+                  "PRACTICE_OPTIMIZATION_VARIANT": 2
+                },
+                "confidence": 0.9728
+              },
+              "right": {
+                "type": "leaf",
+                "prediction": "STEP_UP_CHALLENGE",
+                "classCounts": {
+                  "STEP_UP_CHALLENGE": 1
+                },
+                "confidence": 1
+              }
+            }
+          },
+          "right": {
+            "type": "leaf",
+            "prediction": "PRACTICE_OPTIMIZATION_VARIANT",
+            "classCounts": {
+              "PRACTICE_OPTIMIZATION_VARIANT": 12
+            },
+            "confidence": 1
+          }
+        }
+      }
+    }
+  }
+}
