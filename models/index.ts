@@ -48,3 +48,8 @@ export {
   DsaSuggestionFeedback,
   type IDsaSuggestionFeedback,
 } from "./DsaSuggestionFeedback";
+export {
+  RoadmapProgress,
+  type IRoadmapProgress,
+  type RoadmapNodeStatus,
+} from "./RoadmapProgress";

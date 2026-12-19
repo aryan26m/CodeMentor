@@ -19,6 +19,7 @@ import {
   Keyboard,
   LayoutDashboard,
   LogOut,
+  Map as MapIcon,
   Menu,
   Moon,
   PlayCircle,
@@ -54,14 +55,15 @@ interface NotificationItem {
 }
 
 const PRIMARY_NAV = [
+  { label: "Dashboard", href: "/dashboard" },
   { label: "Courses", href: "/courses" },
   { label: "DSA Practice", href: "/dsa-practice" },
-  { label: "Study Hub", href: "/study" },
   { label: "AI Tutor", href: "/tutor" },
-  { label: "Dashboard", href: "/dashboard" },
 ];
 
 const MORE_NAV = [
+  { label: "Roadmaps", href: "/roadmap", icon: MapIcon },
+  { label: "Study Hub", href: "/study", icon: PlayCircle },
   { label: "Classrooms", href: "/classrooms", icon: GraduationCap },
   { label: "Certificates", href: "/certificates", icon: Award },
   { label: "Recommendations", href: "/recommendations", icon: Compass },

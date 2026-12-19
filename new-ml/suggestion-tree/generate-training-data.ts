@@ -77,6 +77,9 @@ export function generateTrainingDataset(total = 1200): TreeSample[] {
       hintsUsedOnCurrent: Math.floor(randRange(rng, 1, 5)),
       daysSinceLastSolved: Math.floor(randRange(rng, 0, 12)),
       solvedWithHeavyHints: rng() < 0.5 ? 1 : 0,
+      patternCode: Math.floor(randRange(rng, 0, 4)),
+      stageIndex: isBeginnerLow ? 0 : Math.floor(randRange(rng, 0, 3)),
+      patternMasteryScore: Math.round(randRange(rng, 5, 42)),
       label: "READ_CONCEPT_NOTES",
     });
   }
@@ -100,6 +103,9 @@ export function generateTrainingDataset(total = 1200): TreeSample[] {
       hintsUsedOnCurrent: Math.floor(randRange(rng, 2, 6)),
       daysSinceLastSolved: Math.floor(randRange(rng, 0, 10)),
       solvedWithHeavyHints: 1,
+      patternCode: Math.floor(randRange(rng, 1, 6)),
+      stageIndex: Math.floor(randRange(rng, 0, 3)),
+      patternMasteryScore: Math.round(randRange(rng, 10, 48)),
       label: "SOLVE_EASIER_FOUNDATION",
     });
   }
@@ -125,6 +131,9 @@ export function generateTrainingDataset(total = 1200): TreeSample[] {
       hintsUsedOnCurrent: Math.floor(randRange(rng, 0, 3)),
       daysSinceLastSolved: Math.floor(randRange(rng, 0, 6)),
       solvedWithHeavyHints: rng() < 0.35 ? 1 : 0,
+      patternCode: Math.floor(randRange(rng, 0, 5)),
+      stageIndex: Math.floor(randRange(rng, 0, 3)),
+      patternMasteryScore: Math.round(randRange(rng, 35, 72)),
       label: "SOLVE_SIMILAR_PATTERN",
     });
   }
@@ -147,6 +156,9 @@ export function generateTrainingDataset(total = 1200): TreeSample[] {
       hintsUsedOnCurrent: Math.floor(randRange(rng, 0, 3)),
       daysSinceLastSolved: Math.floor(randRange(rng, 0, 9)),
       solvedWithHeavyHints: rng() < 0.3 ? 1 : 0,
+      patternCode: Math.floor(randRange(rng, 1, 6)),
+      stageIndex: Math.floor(randRange(rng, 1, 4)),
+      patternMasteryScore: Math.round(randRange(rng, 40, 78)),
       label: "PRACTICE_OPTIMIZATION_VARIANT",
     });
   }
@@ -170,6 +182,9 @@ export function generateTrainingDataset(total = 1200): TreeSample[] {
       hintsUsedOnCurrent: Math.floor(randRange(rng, 0, 2)),
       daysSinceLastSolved: overdue ? Math.floor(randRange(rng, 7, 35)) : Math.floor(randRange(rng, 2, 10)),
       solvedWithHeavyHints: overdue ? (rng() < 0.4 ? 1 : 0) : 1,
+      patternCode: Math.floor(randRange(rng, 0, 6)),
+      stageIndex: Math.floor(randRange(rng, 0, 4)),
+      patternMasteryScore: Math.round(randRange(rng, 42, 85)),
       label: "SPACED_REVISION_RECALL",
     });
   }
@@ -192,6 +207,9 @@ export function generateTrainingDataset(total = 1200): TreeSample[] {
       hintsUsedOnCurrent: 0,
       daysSinceLastSolved: Math.floor(randRange(rng, 0, 5)),
       solvedWithHeavyHints: 0,
+      patternCode: Math.floor(randRange(rng, 0, 5)),
+      stageIndex: Math.floor(randRange(rng, 0, 3)),
+      patternMasteryScore: Math.round(randRange(rng, 75, 100)),
       label: "STEP_UP_CHALLENGE",
     });
   }

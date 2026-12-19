@@ -26,6 +26,9 @@ const FEATURE_LABELS: Record<string, string> = {
   hintsUsedOnCurrent: "Hints used",
   daysSinceLastSolved: "Days since solved",
   solvedWithHeavyHints: "Solved with heavy hints",
+  patternCode: "Pattern group",
+  stageIndex: "Learning stage",
+  patternMasteryScore: "Pattern mastery",
 };
 
 export interface SuggestionPrediction {

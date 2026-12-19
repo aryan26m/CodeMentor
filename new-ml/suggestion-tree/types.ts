@@ -1,4 +1,5 @@
 export type SkillLevel = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+export type LearningStage = "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "PROFESSIONAL";
 export type PracticeMode = "PRACTICE" | "REVISION" | "INTERVIEW_PREP";
 export type DsaTrackType = "DSA" | "LANGUAGE";
 export type PracticeLanguage = "PYTHON" | "CPP" | "JAVASCRIPT";
@@ -34,6 +35,10 @@ export interface SuggestionFeatures {
   hintsUsedOnCurrent: number;
   daysSinceLastSolved: number;
   solvedWithHeavyHints: 0 | 1;
+  // Pattern & Stage awareness (v2)
+  patternCode: number; // 0=basics/general, 1=two-pointers/window, 2=hash/prefix, 3=bs/stack/ll, 4=tree/graph/dp, 5=advanced/pro
+  stageIndex: number; // 0=BEGINNER, 1=INTERMEDIATE, 2=ADVANCED, 3=PROFESSIONAL
+  patternMasteryScore: number; // 0 to 100
 }
 
 export interface TreeSample extends SuggestionFeatures {
@@ -110,12 +115,22 @@ export const NUMERIC_FEATURE_NAMES = [
   "hintsUsedOnCurrent",
   "daysSinceLastSolved",
   "solvedWithHeavyHints",
+  "patternCode",
+  "stageIndex",
+  "patternMasteryScore",
 ] as const;
 
 export const SKILL_MAP: Record<SkillLevel, number> = {
   BEGINNER: 0,
   INTERMEDIATE: 1,
   ADVANCED: 2,
+};
+
+export const STAGE_MAP: Record<LearningStage, number> = {
+  BEGINNER: 0,
+  INTERMEDIATE: 1,
+  ADVANCED: 2,
+  PROFESSIONAL: 3,
 };
 
 export const MODE_MAP: Record<PracticeMode, number> = {
@@ -144,6 +159,16 @@ export const ERROR_MAP: Record<ErrorType, number> = {
   WRONG_APPROACH: 5,
 };
 
+export function encodePatternToCode(pattern?: string): number {
+  const p = (pattern ?? "").toLowerCase();
+  if (!p || p.includes("basic") || p.includes("variable") || p.includes("loop") || p.includes("condition") || p.includes("counting")) return 0;
+  if (p.includes("two pointer") || p.includes("sliding window")) return 1;
+  if (p.includes("hash") || p.includes("prefix")) return 2;
+  if (p.includes("binary search") || p.includes("stack") || p.includes("queue") || p.includes("linked") || p.includes("interval") || p.includes("sorting")) return 3;
+  if (p.includes("tree") || p.includes("graph") || p.includes("dfs") || p.includes("bfs") || p.includes("dp") || p.includes("greedy") || p.includes("heap") || p.includes("backtrack")) return 4;
+  return 5;
+}
+
 export function encodeFeatures(f: SuggestionFeatures): number[] {
   return [
     SKILL_MAP[f.skillLevel],
@@ -161,5 +186,8 @@ export function encodeFeatures(f: SuggestionFeatures): number[] {
     f.hintsUsedOnCurrent,
     f.daysSinceLastSolved,
     f.solvedWithHeavyHints,
+    f.patternCode,
+    f.stageIndex,
+    f.patternMasteryScore,
   ];
 }

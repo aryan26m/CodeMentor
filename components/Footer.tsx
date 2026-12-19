@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { Badge } from "@/components/ui/Badge";
 
@@ -33,6 +36,10 @@ const FOOTER_COLUMNS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/dsa-practice")) {
+    return null;
+  }
   return (
     <footer className="mt-auto border-t border-border-subtle bg-surface/60 pb-20 md:pb-0">
       <PageContainer className="py-12">

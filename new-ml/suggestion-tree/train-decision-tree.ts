@@ -179,12 +179,8 @@ function main() {
   const datasetPath = path.join(datasetDir, "suggestion-training-data.json");
 
   let samples: TreeSample[];
-  if (fs.existsSync(datasetPath)) {
-    samples = JSON.parse(fs.readFileSync(datasetPath, "utf8")) as TreeSample[];
-  } else {
-    samples = generateTrainingDataset(1200);
-    fs.writeFileSync(datasetPath, JSON.stringify(samples, null, 2), "utf8");
-  }
+  samples = generateTrainingDataset(1200);
+  fs.writeFileSync(datasetPath, JSON.stringify(samples, null, 2), "utf8");
 
   const encoded: EncodedRow[] = samples.map((s) => ({
     x: encodeFeatures(s),

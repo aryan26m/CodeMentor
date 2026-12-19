@@ -32,4 +32,4 @@
 
 - [01 — User Flows & Paths](./01-User-Flows-and-Paths.md)
 - [Future Scope & Roadmap](../Future-Addons/01-Future-Scope.md)
-- [Struggle Predictor: Complete Training Guide](../ML-Training/Struggle-Predictor/02-Complete-Training-Guide.md)
+- [Suggestion Engine Training & Design](../new-ml/suggestion-engine/02-Suggestion-Engine-Training-and-Design.md)

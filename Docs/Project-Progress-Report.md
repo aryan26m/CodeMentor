@@ -1,56 +1,106 @@
-# CodeMentor AI — Adaptive AI Programming Learning Platform
+<div align="center">
 
-**Project Progress Report**
+**DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING**  
+**KAMLA NEHRU INSTITUTE OF TECHNOLOGY, SULTANPUR**
 
----
+**ACADEMIC SESSION: 2026–27**
 
-## Cover Page
+# PROJECT PROGRESS REPORT
+## ON
+# CODEMENTOR AI: AI PROGRAMMING LEARNING PLATFORM
 
-| Field | Details |
-| :--- | :--- |
-| **Department** | Department of Computer Science & Engineering |
-| **College / Institution** | `[Insert College Name]` |
-| **Academic Session** | 2026 – 2027 |
-| **Project Title** | **CodeMentor AI: Adaptive AI Programming Learning Platform with Decision Tree Suggestion Engine** |
-| **Degree** | Bachelor of Technology (B.Tech) in Computer Science & Engineering |
-| **Submitted By** | Ashutosh Maurya `[Insert Roll No. / Team Members]` |
-| **Guided By** | `[Insert Guide Name & Designation]` |
-| **Submission Date** | December 2026 |
+*Submitted in partial fulfillment of the requirements for the award of the degree of*
 
----
+**BACHELOR OF TECHNOLOGY**  
+*IN*  
+**INFORMATION TECHNOLOGY**
 
-## Abstract
+**Submitted By**  
+1. Ashutosh Maurya (`[Insert Roll No.]`)  
+2. `[Insert Team Member 2 (Roll No.)]`  
+3. `[Insert Team Member 3 (Roll No.)]`  
+4. `[Insert Team Member 4 (Roll No.)]`
 
-Programming learners frequently struggle not due to a lack of online problems, but because static question lists fail to adapt to **individual skill levels, repeated mistake patterns, and solving speed**. Existing platforms display problems in a fixed sequence without explaining *why* a learner should read notes, step down to an easier prerequisite, optimize a slow solution, or revise an older concept.
+**Under the Guidance of**  
+`[Insert Guide Name 1]`  
+`[Insert Guide Name 2]`
 
-**CodeMentor AI** is a full-stack AI Programming Learning Platform built with **Next.js 16 (App Router), TypeScript, React 19, MongoDB Atlas, Monaco Code Editor**, and an interpretable **CART Decision Tree Suggestion Engine** (`new-ml/suggestion-tree/`). The platform unifies **1,607 deduplicated Data Structures & Algorithms (DSA) and programming-language problems** (sourced from curated Striver SDE, Love Babbar, Striver DP, and Striver A2Z sheets alongside open-source repositories) with **60 language-aware concept notes**. Learners solve problems directly inside the platform's in-app coding workspace (`/dsa-practice/[slug]`), which automatically captures real elapsed solving time, hint counts, verdicts, and classified error types (`SYNTAX`, `RUNTIME_ERROR`, `TLE_COMPLEXITY`, `LOGIC_EDGE_CASE`, `WRONG_APPROACH`). A **15-feature CART Decision Tree (Gini Impurity)** trained on **1,200 scenarios** achieves **93.42% test accuracy** and **93.40% Macro F1**, recommending one of six actionable strategies—including a **Dynamic Remedial Detour Pack** when a learner is stuck and **same-type reinforcement** when a learner takes 3×–4× longer than their skill-adjusted expected time. A resilient multi-provider LLM fallback chain (**Gemini 2.5 Flash → Groq → NVIDIA NIM**) powers problem generation, code evaluation, the Socratic AI Tutor, and the AI Study Hub.
-
-**Keywords:** Adaptive Learning, Decision Tree (CART), Gini Impurity, Data Structures & Algorithms, Automated Error Classification, Next.js, MongoDB Atlas, Multi-LLM Fallback, Monaco Editor, Spaced Repetition.
-
----
-
-## Table of Contents
-
-- [Cover Page](#cover-page)
-- [Abstract](#abstract)
-- [List of Abbreviations](#list-of-abbreviations)
-- [List of Symbols](#list-of-symbols)
-- [List of Figures](#list-of-figures)
-- [List of Tables](#list-of-tables)
-- [1. Introduction](#1-introduction)
-- [2. Problem Statement and Objectives](#2-problem-statement-and-objectives)
-- [3. Existing and Proposed System](#3-existing-and-proposed-system)
-- [4. System Requirements and Architecture](#4-system-requirements-and-architecture)
-- [5. Core Feature and AI Workflow](#5-core-feature-and-ai-workflow)
-- [6. Technologies and Tools Used](#6-technologies-and-tools-used)
-- [7. Work Completed So Far](#7-work-completed-so-far)
-- [8. Backend API Functionality and Integration](#8-backend-api-functionality-and-integration)
-- [9. Testing, Challenges, Remaining Work and Gantt Chart](#9-testing-challenges-remaining-work-and-gantt-chart)
-- [10. Conclusion and References](#10-conclusion-and-references)
+</div>
 
 ---
 
-## List of Abbreviations
+## ABSTRACT
+
+The **CodeMentor AI: AI Programming Learning Platform** is a web-based application designed to make learning programming languages and Data Structures and Algorithms (DSA) structured, engaging, and personalized through a unified digital experience. The platform brings together structured courses, curated DSA problem sheets, an integrated in-browser coding workspace, real-time activity and mistake tracking, an explainable Decision Tree suggestion engine, a Socratic AI tutor, an AI study hub, classrooms, certificates, and administrative management.
+
+Conventional programming preparation is often scattered across multiple websites, static problem lists, external coding judges, note-taking tools, and generic chatbots. Because learning activity is spread across disconnected services, learners may find it difficult to choose an appropriate starting point, identify recurring error patterns, understand whether their solving speed matches their experience level, or obtain guided hints without seeing full answers. The proposed platform addresses this fragmentation by providing a single interface that combines practice, progress tracking, study assistance, and adaptive guidance.
+
+The core frontend, backend, database schema, authentication flow, live activity tracing, coding workspace, curated problem bank, rule-based recommendations, and Decision Tree suggestion engine are already developed. The application follows a modular full-stack web architecture powered by Next.js, React, TypeScript, Tailwind CSS, and MongoDB Atlas, with an integrated Monaco code editor and a multi-provider Large Language Model fallback chain. Over 1,600 deduplicated programming and DSA problems alongside 60 language-aware concept notes are integrated directly into the platform. At this mid-term stage, core development is complete, while replacing paid external AI APIs with a custom fine-tuned tutor model, conducting real-user pilot retraining, integrating an isolated Docker code-execution sandbox, completing automated testing, and performing final deployment remain in progress.
+
+**Keywords:** Adaptive Learning, Programming Education, Artificial Intelligence, Decision Tree, Socratic AI Tutor, Error Classification, Data Structures and Algorithms, Personalized Recommendations, Next.js, MongoDB, Web Application.
+
+---
+
+## TABLE OF CONTENTS
+
+| Section / Chapter Title | Page No. |
+| :--- | :---: |
+| Cover Page | i |
+| Abstract | ii |
+| Table of Contents | iii |
+| List of Abbreviations | v |
+| List of Symbols | vi |
+| List of Figures | vii |
+| List of Tables | viii |
+| **1. Introduction** | **1** |
+| 1.1 Introduction | 1 |
+| 1.2 Motivation | 1 |
+| 1.3 Scope of the Project | 1 |
+| **2. Problem Statement and Objectives** | **2** |
+| 2.1 Problem Statement | 2 |
+| 2.2 Objectives | 2 |
+| **3. Existing and Proposed System** | **3** |
+| 3.1 Existing System | 3 |
+| 3.2 Limitations of Existing System | 3 |
+| 3.3 Proposed System | 3 |
+| 3.4 Advantages | 4 |
+| **4. System Requirements and Architecture** | **4** |
+| 4.1 Functional Requirements | 4 |
+| 4.2 Non-Functional Requirements | 5 |
+| 4.3 System Architecture | 5 |
+| **5. Adaptive Suggestion Engine and AI Tutor Workflow** | **6** |
+| 5.1 Decision Tree Suggestion Engine Functionality | 6 |
+| 5.2 Socratic AI Tutor and Study Hub Workflow | 7 |
+| **6. Technologies and Tools Used** | **8** |
+| 6.1 Software Technologies and Tools | 8 |
+| 6.2 Hardware Requirements | 8 |
+| 6.3 Development, Deployment, and Security Considerations | 9 |
+| **7. Work Completed So Far** | **10** |
+| 7.1 Frontend Architecture | 10 |
+| 7.2 Major Frontend Components | 10 |
+| 7.3 Frontend Component Workflow | 11 |
+| 7.4 Frontend Development Progress | 11 |
+| 7.5 Frontend Evidence | 12 |
+| **8. Backend API Functionality and AI Integration** | **14** |
+| 8.1 Backend Architecture | 14 |
+| 8.2 Backend API Functionality | 14 |
+| 8.3 Backend API Specification | 15 |
+| 8.4 AI Tutor and Multi-Provider Service Functionality | 16 |
+| 8.5 Open-Source Question Bank and Notes Integration | 16 |
+| 8.6 Integration Implementation Status | 17 |
+| **9. Testing, Challenges, Remaining Work, and Gantt Chart** | **18** |
+| 9.1 Testing Methodology | 18 |
+| 9.2 Testing Summary | 18 |
+| 9.3 Challenges Faced | 19 |
+| 9.4 Remaining Work | 19 |
+| 9.5 Gantt Chart | 20 |
+| **10. Conclusion and References** | **21** |
+| 10.1 Conclusion | 21 |
+| 10.2 References | 21 |
+
+---
+
+## LIST OF ABBREVIATIONS
 
 | Abbreviation | Full Form |
 | :--- | :--- |
@@ -59,463 +109,535 @@ Programming learners frequently struggle not due to a lack of online problems, b
 | **CART** | Classification and Regression Trees |
 | **CSS** | Cascading Style Sheets |
 | **CSV** | Comma-Separated Values |
-| **DP** | Dynamic Programming |
+| **DBMS** | Database Management System |
 | **DSA** | Data Structures and Algorithms |
 | **F1** | F1-Score (Harmonic Mean of Precision and Recall) |
-| **FR / NFR** | Functional Requirement / Non-Functional Requirement |
+| **HTML** | Hypertext Markup Language |
+| **HTTP** | Hypertext Transfer Protocol |
+| **IDE** | Integrated Development Environment |
 | **JSON** | JavaScript Object Notation |
 | **JWT** | JSON Web Token |
 | **LLM** | Large Language Model |
+| **LoRA / QLoRA** | Low-Rank Adaptation / Quantized Low-Rank Adaptation |
 | **MCQ** | Multiple-Choice Question |
-| **ODM** | Object Data Modeling (Mongoose) |
+| **ML** | Machine Learning |
+| **NLP** | Natural Language Processing |
+| **ODM** | Object Data Modeling |
 | **PDF** | Portable Document Format |
+| **RBAC** | Role-Based Access Control |
 | **REST** | Representational State Transfer |
-| **SDE** | Software Development Engineer |
 | **SSR** | Server-Side Rendering |
 | **TLE** | Time Limit Exceeded |
-| **UI / UX** | User Interface / User Experience |
-| **WCAG** | Web Content Accessibility Guidelines |
+| **UI** | User Interface |
+| **URL** | Uniform Resource Locator |
+| **UX** | User Experience |
 
 ---
 
-## List of Symbols
+## LIST OF SYMBOLS
 
-| Symbol | Meaning |
-| :--- | :--- |
-| $G$ | Gini Impurity of a Decision Tree node ($G = 1 - \sum_{i=1}^{C} p_i^2$) |
-| $C$ | Total number of output action classes ($C = 6$) |
-| $p_i$ | Proportion of samples belonging to action class $i$ in a node |
-| $\text{timeRatio}$ | Ratio of actual solving time to skill-adjusted expected time ($\text{actualMinutes} / \text{expectedMinutes}$) |
-| $O(n), O(\log n), O(n^2)$ | Asymptotic time complexity notation |
-| $TP, TN, FP, FN$ | True Positive, True Negative, False Positive, False Negative |
-
----
-
-## List of Figures
-
-- **Figure 4.1:** Layered System Architecture of CodeMentor AI
-- **Figure 5.1:** Decision Tree Suggestion Engine & In-App Coding Workspace Workflow
-- **Figure 5.2:** Multi-Provider LLM Fallback & Study Hub Workflow
-- **Figure 7.1:** Frontend Component Interaction & Navigation Flow
-- **Figure 9.1:** Project Progress Gantt Chart (September 2026 – April 2027)
+| Symbol | Description |
+| :---: | :--- |
+| `→` | Direction of data flow |
+| `↔` | Bidirectional communication |
+| `+` | Combination or integration |
+| `=` | Represents or denotes |
+| `%` | Percentage |
+| `/` | Separation or alternative |
+| `()` | Additional information or grouping |
+| `[]` | Placeholder or optional element |
+| $G$ | Gini Impurity of a Decision Tree node |
+| $p_i$ | Proportion of samples belonging to class $i$ |
+| $C$ | Total number of output action classes |
 
 ---
 
-## List of Tables
+## LIST OF FIGURES
 
-- **Table 4.1:** Functional Requirements
-- **Table 4.2:** Skill-Adjusted Expected Solving Time Matrix
-- **Table 5.1:** Input Features of the CART Decision Tree (15 Parameters)
-- **Table 5.2:** Decision Tree Output Action Classes
-- **Table 6.1:** Software Technologies and Tools Used
-- **Table 7.1:** Frontend Development Progress
-- **Table 8.1:** Backend API Specification
-- **Table 8.2:** Integration Implementation Status
-- **Table 9.1:** Testing Summary
-- **Table 9.2:** Project Schedule Summary (Sep–Apr)
+| Figure No. | Figure Title | Page No. |
+| :--- | :--- | :---: |
+| **Figure 4.1** | Overall System Architecture of CodeMentor AI | 5 |
+| **Figure 5.1** | Adaptive Decision Tree Suggestion Workflow | 6 |
+| **Figure 5.2** | Socratic AI Tutor and Study Hub Interaction Workflow | 7 |
+| **Figure 7.1** | Frontend Component Interaction Workflow | 11 |
+| **Figure 7.2** | Login and Registration Interfaces | 12 |
+| **Figure 7.3** | First-Login Onboarding Interface | 12 |
+| **Figure 7.4** | Adaptive DSA Practice Explorer and Suggestion Interface | 12 |
+| **Figure 7.5** | In-App Coding Workspace and AI Study Hub Interfaces | 13 |
+| **Figure 8.1** | Backend and External Service Communication Architecture | 14 |
+| **Figure 9.1** | Testing Workflow of CodeMentor AI | 18 |
+| **Figure 9.2** | Project Development Gantt Chart | 20 |
 
 ---
 
-## 1. Introduction
+## LIST OF TABLES
+
+| Table No. | Table Title | Page No. |
+| :--- | :--- | :---: |
+| **Table 4.1** | Functional Requirements | 4 |
+| **Table 4.2** | Skill-Adjusted Expected Solving Time Matrix | 5 |
+| **Table 5.1** | Decision Tree Input Features | 6 |
+| **Table 5.2** | Decision Tree Output Action Classes | 7 |
+| **Table 6.1** | Software Technologies and Tools Used | 8 |
+| **Table 7.1** | Major Frontend Components | 10 |
+| **Table 7.2** | Frontend Development Progress | 11 |
+| **Table 8.1** | Backend API Specification | 15 |
+| **Table 8.2** | Integration Implementation Status | 17 |
+| **Table 9.1** | Testing Summary | 18 |
+
+---
+
+## 1. INTRODUCTION
 
 ### 1.1 Introduction
-Learning programming and Data Structures & Algorithms (DSA) requires continuous practice, timely feedback on errors, structured concept revision, and appropriately paced difficulty progression. **CodeMentor AI** is an integrated web platform that combines curated DSA sheets, language-specific concept notes, an in-app Monaco coding workspace, a multi-provider AI Tutor & Study Hub, and an **explainable Decision Tree Suggestion Engine** (`new-ml/suggestion-tree/`).
+Programming and Data Structures and Algorithms (DSA) are foundational skills for computer science education and software engineering careers. Developing strong problem-solving ability requires consistent practice, timely feedback on errors, structured concept revision, and difficulty progression matched to each learner's experience level. However, learning resources are commonly dispersed across static checklists, separate coding websites, independent blogs, and generic chatbots, making structured progress difficult to maintain.
 
-Rather than redirecting students to external websites where mistakes and solving time cannot be observed, CodeMentor AI keeps the learner **entirely within the platform**, turning every Run, Submit, Hint request, and elapsed minute into actionable pedagogical guidance.
+**CodeMentor AI** is developed as a centralized web platform through which learners can enroll in structured programming courses, practice curated DSA and language problem sheets inside an integrated in-browser code editor, review language-specific concept notes, track their activity and mistakes automatically, receive explainable next-step recommendations from a trained Decision Tree model, and study using a Socratic AI tutor and study hub. The platform serves both learners—including college students, working professionals, and self-learners—and administrators responsible for managing courses, exercises, users, and analytics.
 
 ### 1.2 Motivation
-- **Information overload:** Beginners face thousands of unranked problems without knowing which sheet or topic to start from.
-- **Blind error repetition:** Students repeatedly hit the same mistake (e.g., `SYNTAX`, `TLE_COMPLEXITY`, or `LOGIC_EDGE_CASE`) without being directed to the exact concept note or a targeted reinforcement problem.
-- **Ignored solving speed:** Passing a problem in 4× the expected time signals weak mastery, yet traditional judges simply mark it "Solved" and push the student to a harder problem.
-- **Need for transparent AI:** Black-box recommendations confuse students; an interpretable Decision Tree exposes the exact reasoning path behind every suggestion.
+The primary motivation behind this project is to make programming preparation more structured, transparent, and supportive for individual learners. Many students have access to thousands of online problems, yet struggle to decide what to study next when they repeatedly encounter the same mistake, spend far longer than expected on a problem, or feel overwhelmed by unguided difficulty jumps. A single intelligent platform that observes real in-app practice behavior and explains why it suggests a specific note, easier foundation problem, or revision drill can significantly reduce frustration and improve learning consistency.
 
 ### 1.3 Scope of the Project
-The current scope covers:
-1. Personalized **first-login multi-step onboarding** (`/onboarding`) capturing learner role, skill level, goal, language, and daily target.
-2. Unified **DSA & Language Practice Explorer** (`/dsa-practice`) with Striver SDE, Love Babbar, Striver DP, Striver A2Z, and Language Core sheets.
-3. **In-app Monaco Coding Workspace** (`/dsa-practice/[slug]`) supporting Python 3, C++ 17, and JavaScript with visible/hidden test cases, live timer, reference solutions, and language-aware notes.
-4. **CART Decision Tree Suggestion Engine** (`new-ml/suggestion-tree/`) with automatic error classification and **Dynamic Remedial Detour Packs**.
-5. **AI Study Hub** (`/study`) generating structured lecture notes (Markdown/PDF export), MCQs, flashcards, and code complexity analysis via a resilient **Gemini → Groq → NVIDIA** fallback chain.
-6. Unified **60-30-10 Warm Beige & Espresso Editorial UI** supporting both Light and Dark themes.
+- User registration, login, role-based access control, profile management, and a multi-step first-login onboarding experience.
+- Structured programming courses with lessons, video lectures, exercises, progress tracking, daily streaks, badges, and verifiable certificates.
+- Unified DSA and programming-language practice explorer built from curated open-source problem sheets and repositories, with search, topic, and difficulty filters.
+- Integrated in-app coding workspace supporting Python, C++, and JavaScript with visible and hidden test cases, live timers, draft autosave, and reference notes.
+- Real-time activity and mistake tracing linked to weighted topic mastery, rule-based course recommendations, and an explainable Decision Tree suggestion engine.
+- Socratic AI tutor with solution-leak prevention, alongside an AI study hub for structured notes, quizzes, flashcards, and complexity analysis.
+- Classroom management, assignments, notifications, and administrative dashboards for content and user management.
 
 ---
 
-## 2. Problem Statement and Objectives
+## 2. PROBLEM STATEMENT AND OBJECTIVES
 
 ### 2.1 Problem Statement
-Conventional coding practice platforms present static problem sheets and binary pass/fail verdicts. They do not adapt dynamically when a learner:
-1. Makes the **same category of error** repeatedly across attempts.
-2. Gets stuck on a sheet problem and needs a **structured remedial detour** (easier foundation problems, targeted notes, hints, and course links).
-3. Solves a problem correctly but takes **3×–4× longer** than expected for their skill level.
-4. Switches between **Practice**, **Revision**, and **Interview Prep** modes across multiple programming languages.
+Learners preparing for university coursework, coding assessments, and technical interviews often depend on multiple disconnected services. This creates several difficulties:
+- **Fragmented Learning Resources:** Course notes, problem lists, code editors, test environments, and AI explanations are spread across different platforms.
+- **Limited Mistake-Aware Guidance:** Conventional practice websites return pass or fail verdicts without connecting repeated error categories, hint reliance, or solving time to tailored study guidance.
+- **Uniform Difficulty Pacing:** Static problem sheets do not adjust expected solving time or recommended progression according to whether a learner is a beginner, intermediate, or advanced coder.
+- **Lack of Structured Remedial Support:** When learners get stuck on a problem, static lists offer no automatic detour toward easier prerequisite questions, concise concept notes, or relevant lessons.
+- **Opaque and Fragile AI Assistance:** Generic chatbots may give away full answers directly without encouraging thinking, and single-provider AI integrations can fail during service limits or outages.
+
+Therefore, an integrated adaptive programming platform is required to unify practice, activity tracing, explainable recommendations, Socratic tutoring, and centralized administration.
 
 ### 2.2 Objectives
-1. **Unify curated DSA sheets and open-source problem pools** into a deduplicated MongoDB catalog (`DsaQuestion`, `DsaNote`).
-2. **Build an interpretable CART Decision Tree** (`new-ml/suggestion-tree/`) trained on 15 learner, speed, mastery, and error features to predict the optimal next learning action.
-3. **Implement automatic error classification** (`lib/error-classifier.ts`) mapping verdicts and stderr messages into structured error categories with tie-breaking.
-4. **Keep learners inside the platform** via an in-app Monaco editor workspace (`/dsa-practice/[slug]`) that records real solving time, hints, and attempts.
-5. **Deliver resilient AI assistance** using a multi-provider LLM fallback chain (Gemini 2.5 Flash → Groq → NVIDIA NIM).
-6. **Design a calm, accessible UI/UX** following 60-30-10 color theory in both Light (Warm Beige) and Dark (Espresso & Sand) modes.
+The main objective of this project is to develop a user-friendly, traceable, and adaptive programming learning platform that guides each learner effectively through every stage of preparation.
+- Develop a responsive full-stack web application for learners, educators, and administrators.
+- Provide a clean authentication flow and a first-login onboarding wizard that aligns dashboard goals and pacing with each user's profile.
+- Integrate curated open-source DSA problem sheets and language-aware concept notes into a unified, searchable catalogue.
+- Build an in-app coding workspace with live timers, draft autosave, active-time heartbeats, and automated error classification.
+- Develop an explainable Decision Tree suggestion engine and complementary rule-based recommendations to guide next-step study actions.
+- Provide a Socratic AI tutor with solution-leak safeguards and an AI study hub supporting lecture notes, quizzes, flashcards, and complexity analysis.
+- Design a resilient multi-provider AI layer today, with a planned transition to a self-hosted fine-tuned tutor model to eliminate reliance on paid external APIs.
+- Test and verify all frontend, backend, database, machine learning, and AI integration modules.
 
 ---
 
-## 3. Existing and Proposed System
+## 3. EXISTING AND PROPOSED SYSTEM
 
 ### 3.1 Existing System
-Typical learning workflows rely on static spreadsheets (e.g., PDFs or web checklists of Striver SDE / Love Babbar sheets) paired with external judge sites. Study notes, AI tutoring, and code execution are fragmented across separate tabs and tools.
+Existing programming preparation typically relies on separate websites, static spreadsheets or PDF problem sheets, third-party online judges, independent documentation blogs, and standalone chatbots. While these resources individually provide useful material, learners must switch frequently between tools to read concepts, write code, track mistakes, revise weak topics, and resolve doubts.
 
 ### 3.2 Limitations of Existing System
-- **No real-time mistake tracking** across external problem sites.
-- **No skill-adjusted pacing:** A beginner taking 40 minutes on an Easy problem is judged identically to an advanced learner.
-- **Static ordering:** Stuck learners are forced to either skip problems or hunt manually for prerequisites.
-- **Opaque AI advice:** Generic chatbot prompts lack context on recent failures, time ratio, or sheet progress.
-- **Single-provider fragility:** Apps relying on one LLM API fail whenever quotas or rate limits trigger.
+- Learning material, coding environments, notes, and AI assistance are distributed across multiple platforms.
+- External judge workflows lack unified tracking of active study time, repeated mistake categories, and hint usage connected back to topic mastery.
+- Standard practice lists treat beginners and experienced learners with identical pacing expectations.
+- Stuck learners must manually search for easier prerequisite problems and supporting lessons.
+- Generic AI chatbots often reveal complete solutions instead of guiding learners step by step, and single-provider setups risk downtime under quota limits.
+- Platform content, learner progress, and classroom activities are not managed through one centralized system.
 
 ### 3.3 Proposed System
-CodeMentor AI integrates **curated sheets, an in-app coding workspace, automated error classification, a trained Decision Tree Suggestion Engine, and a multi-LLM Study Hub** into one cohesive Next.js + MongoDB platform.
+The proposed **CodeMentor AI** platform provides a unified interface for learning programming languages and DSA. After registering and completing a brief first-login onboarding wizard, learners access a personalized dashboard, structured courses, a searchable DSA practice catalogue, an integrated coding workspace, and AI-assisted study tools.
+
+As learners write, run, and submit code inside the platform, CodeMentor AI automatically traces active study time, elapsed solving duration, draft code, submission verdicts, hint requests, and categorized mistakes. These signals feed a weighted topic mastery calculator, a transparent rule-based recommendation engine, and an explainable Decision Tree suggestion engine that recommends the most suitable next action—such as reading concept notes, taking a remedial detour, solving a similar-pattern problem, practicing optimization, revising an overdue concept, or stepping up to a harder challenge. A Socratic AI tutor with solution-leak prevention and an AI study hub complement the core learning flow, while administrators manage courses, exercises, users, and analytics centrally.
 
 ### 3.4 Advantages
-- **100% Explainable ML Decisions:** Every suggestion displays the exact Decision Tree path.
-- **Zero Python Runtime in Production:** Trained tree weights export to `trained-tree.json` for `< 0.1 ms` inference inside Next.js.
-- **Real In-App Telemetry:** Timer, hints, verdicts, and repeated errors are captured directly in `/dsa-practice/[slug]`.
-- **High Availability:** Automatic LLM fallback prevents downtime when a single API hits rate limits.
-- **Beginner-First UX:** Onboarding aligns dashboard goals and sorts `EASY` problems first for beginners.
+- Centralized access to courses, curated DSA practice, notes, coding workspaces, and study tools.
+- Built-in, real-time tracing of study time, submission outcomes, hints, and recurring error categories.
+- Explainable machine learning recommendations that clearly show why each action is suggested.
+- Skill-adjusted pacing that adapts expected solving time for beginner, intermediate, and advanced learners.
+- Socratic tutoring safeguards that discourage full-answer leakage and promote independent thinking.
+- High AI reliability via multi-provider fallback, backed by a roadmap toward self-hosted model deployment.
+- Centralized administration, classrooms, and verifiable certificate management.
 
 ---
 
-## 4. System Requirements and Architecture
+## 4. SYSTEM REQUIREMENTS AND ARCHITECTURE
 
 ### 4.1 Functional Requirements
 
-| ID | Requirement | Description |
+The system provides the following core functional capabilities:
+
+*Table 4.1 — Functional Requirements*
+
+| ID | Functional Requirement | Description |
 | :--- | :--- | :--- |
-| **FR-01** | Authentication & First-Login Onboarding | Users register (without upfront language selection) and complete a 4-step `/onboarding` wizard on first login to configure role, skill level, goal, language, and daily target. |
-| **FR-02** | Curated Sheet & Topic Catalog | Deduplicated browsing/filtering of 1,607 questions across Striver SDE, Love Babbar, DP, A2Z, and Language Core tracks, plus topic and difficulty pills. |
-| **FR-03** | In-App Coding Workspace | `/dsa-practice/[slug]` renders problem statements (Markdown), examples, constraints, language notes, reference code, Monaco editor, live timer, and visible/hidden test cases. |
-| **FR-04** | Automated Error Classification | Classifies code evaluation verdicts/stderr into `SYNTAX`, `RUNTIME_ERROR`, `TLE_COMPLEXITY`, `LOGIC_EDGE_CASE`, or `WRONG_APPROACH`. |
-| **FR-05** | Decision Tree Suggestion Engine | Evaluates 15 learner parameters to predict one of 6 next actions and returns the human-readable decision path. |
-| **FR-06** | Dynamic Remedial Detour Pack | Inserts 1–2 easier foundation questions, language notes, targeted hints, and matched existing CodeMentor courses into `RemedialQueue` when stuck. |
-| **FR-07** | Multi-Provider AI Study Hub | Generates structured lecture notes (copy, `.md`, PDF export), MCQs, flashcards, and Big-O code analysis with automatic LLM fallback. |
-| **FR-08** | Feedback Logging for Retraining | Persists suggestion outcomes, `timeRatio`, `hintsUsed`, and `mastered` status to `DsaSuggestionFeedback`. |
+| **FR01** | User Authentication and Onboarding | Register, log in, log out, manage JWT sessions, and complete a 4-step first-login onboarding wizard. |
+| **FR02** | Course and Lesson Management | Browse enrolled courses, view lessons and video lectures, and track completion progress. |
+| **FR03** | Curated DSA Problem Discovery | Search and filter over 1,600 DSA and language problems by sheet, topic, difficulty, and company tag. |
+| **FR04** | In-App Coding and Tracing Workspace | Edit, run, and submit code in Python, C++, or JavaScript with live timers, session heartbeats, drafts, and test cases. |
+| **FR05** | Automated Error Classification | Categorize failed attempts into structured error types such as syntax, runtime, timeout, edge-case, or approach errors. |
+| **FR06** | Adaptive Suggestions and Detours | Predict the best next study action using a Decision Tree model and insert remedial detour packs when learners are stuck. |
+| **FR07** | Mastery, Streaks, and Recommendations | Compute weighted topic mastery, award streaks and badges, and display explainable rule-based recommendations. |
+| **FR08** | Socratic AI Tutor and Study Hub | Deliver leak-checked hints, structured lecture notes with PDF/Markdown export, quizzes, flashcards, and complexity analysis. |
+| **FR09** | Classrooms, Certificates, and Admin | Manage classrooms, assignments, verifiable certificates, user roles, platform content, and analytics. |
 
 ### 4.2 Non-Functional Requirements
-- **Performance:** Local Decision Tree inference in `< 0.1 ms`; MongoDB-backed catalog queries with local JSON fallback.
-- **Reliability:** Multi-LLM failover chain (`Gemini → Groq → NVIDIA`) and cached problem packs.
-- **Usability & Accessibility:** WCAG AA contrast (`≥ 4.5:1`), keyboard-friendly navigation, single-line Navbar, and React 19-safe Light/Dark theme switching.
-- **Security:** `bcryptjs` password hashing, NextAuth JWT sessions with `NEXTAUTH_SECRET`, Zod schema validation, and rate limiting on API routes.
-- **Maintainability:** Modular TypeScript architecture separating `models/`, `lib/`, `services/llm/`, `new-ml/suggestion-tree/`, and `app/`.
+- **Performance:** Pages, catalogue queries, and local Decision Tree predictions should respond rapidly; active-time heartbeats are capped to ignore idle periods.
+- **Security:** Passwords must be securely hashed, protected endpoints must enforce authentication and role-based access, inputs must be validated, and hidden test outputs must be masked.
+- **Scalability:** The modular architecture should accommodate additional courses, problem sheets, languages, and growing learner data.
+- **Reliability:** The application should handle invalid inputs, API quota limits, and external service failures gracefully through multi-provider fallback and offline debugging guidance.
+- **Usability:** Interfaces must be responsive, accessible with strong contrast across light and dark themes, and easy to navigate on desktop and mobile devices.
+- **Maintainability:** Reusable UI components, modular backend services, and strongly typed interfaces should simplify ongoing updates.
 
 ### 4.3 System Architecture
+The platform follows a modular full-stack architecture organized into presentation, API, intelligence, database, and external-service layers. The frontend renders responsive pages and interactive coding views; the backend processes requests, manages authentication, and coordinates tracing and business logic; MongoDB Atlas stores structured application records and telemetry; the Decision Tree and rules engines generate explainable recommendations; and the AI service layer powers tutoring, study generation, and code evaluation.
 
 ```mermaid
 flowchart TB
-  subgraph Client["Presentation Layer (Next.js 16 + React 19)"]
-    UI1["/onboarding & /dashboard"]
-    UI2["/dsa-practice (Explorer + ML Mentor)"]
-    UI3["/dsa-practice/[slug] (Monaco Workspace)"]
-    UI4["/study (Notes, Quiz, Flashcards, Analyzer)"]
-  end
-
-  subgraph API["Application / API Layer (App Router Route Handlers)"]
-    A1["/api/profile/onboarding & /api/dashboard/learner"]
-    A2["/api/dsa/questions, /suggest, /feedback"]
-    A3["/api/dsa/question/[slug] & /evaluate"]
-    A4["/api/study/* & /api/tutor/*"]
-  end
-
-  subgraph Core["Core Logic & ML Engine"]
-    C1["lib/error-classifier.ts"]
-    C2["new-ml/suggestion-tree/ (CART Decision Tree)"]
-    C3["lib/dsa-suggester.ts (Ranker & Detour Pack)"]
-    C4["services/llm/fallback.ts (Gemini -> Groq -> NVIDIA)"]
-  end
-
-  subgraph Data["Data & Knowledge Layer"]
-    D1["MongoDB Atlas (User, DsaQuestion, DsaNote, RemedialQueue, Feedback)"]
-    D2[".agent/DSA-SHEETS (284 files) & .agent/dsa-repos (10 repos)"]
-  end
-
-  Client --> API
-  API --> Core
-  Core --> Data
+  User["Learner / Educator / Admin"] --> UI["Next.js & React Frontend<br/>(Responsive Light & Dark UI)"]
+  UI --> API["Next.js Backend APIs<br/>(REST Route Handlers)"]
+  API --> DB["MongoDB Atlas<br/>(Courses, Problems, Progress & Tracing)"]
+  API --> ML["Decision Tree & Rules Engine<br/>(Adaptive Recommendations)"]
+  API --> AI["Multi-Provider AI Layer<br/>(Tutor, Study Hub & Code Judge)"]
 ```
-*Figure 4.1: Layered System Architecture of CodeMentor AI.*
+*Figure 4.1 — Overall System Architecture of CodeMentor AI.*
 
-#### Skill-Adjusted Expected Solving Time Matrix
+**Architecture Flow:** User → Frontend Interface → Backend APIs → Database / Decision Tree & Rules Engine / AI Services → Response → Interface Update.
 
-| Skill Level | `EASY` | `MEDIUM` | `HARD` |
+*Table 4.2 — Skill-Adjusted Expected Solving Time Matrix*
+
+| Skill Level | Easy | Medium | Hard |
 | :--- | :---: | :---: | :---: |
-| **`BEGINNER`** | 40 min | 65 min | 90 min |
-| **`INTERMEDIATE`** | 25 min | 40 min | 60 min |
-| **`ADVANCED`** | 15 min | 25 min | 45 min |
-
-*Table 4.2: Skill-adjusted `expectedMinutes(skillLevel, difficulty)` baseline used to compute `timeRatio`.*
+| **Beginner** | 40 min | 65 min | 90 min |
+| **Intermediate** | 25 min | 40 min | 60 min |
+| **Advanced** | 15 min | 25 min | 45 min |
 
 ---
 
-## 5. Core Feature and AI Workflow
+## 5. ADAPTIVE SUGGESTION ENGINE AND AI TUTOR WORKFLOW
 
-### 5.1 Decision Tree Suggestion Engine (`new-ml/suggestion-tree/`)
+### 5.1 Decision Tree Suggestion Engine Functionality
+The adaptive Decision Tree suggestion engine is a core intelligent module of CodeMentor AI. Rather than presenting problems in a fixed linear order, it evaluates 15 learner signals—covering profile context, mastery, solving speed, error patterns, and revision history—to predict the most helpful next action.
 
-The core intelligence of CodeMentor AI is a **CART Decision Tree Classifier (Gini Impurity)** trained on **1,200 labeled scenarios** (957 train / 243 test, stratified 80/20 split, `maxDepth = 6`, `minSamplesSplit = 8`, 4% label noise for generalization).
-
-- **Test Accuracy:** **93.42%**
-- **Macro F1-Score:** **93.40%**
-
-| Category | Feature Name | Range / Values |
-| :--- | :--- | :--- |
-| **Profile & Context** | `skillLevel` | `BEGINNER`, `INTERMEDIATE`, `ADVANCED` |
-| | `mode` | `PRACTICE`, `REVISION`, `INTERVIEW_PREP` |
-| | `track` | `DSA`, `LANGUAGE` |
-| | `language` | `PYTHON`, `CPP`, `JAVASCRIPT` |
-| **Mastery & Speed** | `topicMasteryScore` | `0` – `100` |
-| | `recentPassRate` | `0.0` – `1.0` |
-| | `sheetProgressRatio` | `0.0` – `1.0` |
-| | `timeRatio` | `actualMinutes / expectedMinutes(skillLevel, difficulty)` |
-| | `gaveUpOrSkipped` | `0` or `1` |
-| **Error Signals** | `consecutiveFailures` | Integer `≥ 0` |
-| | `repeatedErrorType` | `NONE`, `SYNTAX`, `RUNTIME_ERROR`, `TLE_COMPLEXITY`, `LOGIC_EDGE_CASE`, `WRONG_APPROACH` |
-| | `errorRepeatCount` | Integer `≥ 0` (window of last 5 attempts) |
-| | `hintsUsedOnCurrent` | Integer `≥ 0` |
-| **Revision** | `daysSinceLastSolved` | Integer `≥ 0` |
-| | `solvedWithHeavyHints` | `0` or `1` (`≥ 2` hints used) |
-
-*Table 5.1: Input Features of the CART Decision Tree (15 Parameters).*
-
-| Output Action Class | Trigger Pattern | Recommended Intervention |
-| :--- | :--- | :--- |
-| **`READ_CONCEPT_NOTES`** | Beginner with low mastery, or repeated `SYNTAX` / `WRONG_APPROACH` | Language-specific concept notes before coding |
-| **`SOLVE_EASIER_FOUNDATION`** | Repeated failures or gave up on a sheet item | **Dynamic Remedial Detour Pack** (easier questions + note + hint + existing course) |
-| **`SOLVE_SIMILAR_PATTERN`** | Repeated `LOGIC_EDGE_CASE` or **`timeRatio ≥ 3.0`** | Same-type reinforcement problem to build speed and accuracy |
-| **`PRACTICE_OPTIMIZATION_VARIANT`** | Repeated `TLE_COMPLEXITY` | Optimal-complexity follow-up problem |
-| **`SPACED_REVISION_RECALL`** | Revision mode with overdue solve or heavy hints | Active recall on previously solved problem |
-| **`STEP_UP_CHALLENGE`** | High mastery, strong pass rate, 0 consecutive failures | Next harder problem in the sheet |
-
-*Table 5.2: Decision Tree Output Action Classes.*
+The model uses the **Classification and Regression Trees (CART)** algorithm with **Gini Impurity** as the splitting criterion. It was trained on a balanced dataset of **1,200 labeled learner scenarios** (957 training samples and 243 unseen test samples using a stratified 80/20 split), with pre-pruning limits (`maxDepth = 6` and `minSamplesSplit = 8`) to prevent overfitting and approximately 4% label noise to encourage generalization. On the unseen test set, the model correctly classified **227 out of 243 scenarios**, achieving **93.42% test accuracy** and **93.40% Macro F1-score**. Because every prediction traverses simple threshold rules, the platform displays the exact reasoning path to the learner, and inference runs locally in under a millisecond.
 
 ```mermaid
 flowchart LR
-  Code["Student Runs/Submits Code<br/>(/dsa-practice/[slug])"] --> Judge["Code Judge<br/>(/api/dsa/evaluate)"]
-  Judge --> Err["Error Classifier<br/>(lib/error-classifier.ts)"]
-  Err --> Tree["CART Decision Tree<br/>(trained-tree.json)"]
-  Tree -->|"Action + Decision Path"| Ranker["Question & Note Ranker<br/>(lib/dsa-suggester.ts)"]
-  Ranker --> Out["Next Question + Language Notes +<br/>Remedial Detour Pack"]
+  Attempt["Student Runs or Submits Code"] --> Trace["Live Time, Hints & Attempt Tracing"]
+  Trace --> Classify["Automated Error Classification"]
+  Classify --> Tree["CART Decision Tree Model"]
+  Tree -->|"Predicted Action + Path"| Rank["Problem & Note Selection"]
+  Rank --> Output["Next Problem, Language Notes &<br/>Remedial Detour Pack"]
 ```
-*Figure 5.1: Decision Tree Suggestion Engine & In-App Coding Workspace Workflow.*
+*Figure 5.1 — Adaptive Decision Tree Suggestion Workflow.*
 
-### 5.2 Multi-Provider LLM Fallback & Study Hub Workflow
+*Table 5.1 — Decision Tree Input Features*
+
+| Category | Features | Description |
+| :--- | :--- | :--- |
+| **Profile & Context** | Skill level, practice mode, track, language | Captures learner experience, selected mode (Practice, Revision, Interview Prep), and active language. |
+| **Mastery & Speed** | Topic mastery, recent pass rate, sheet progress, time ratio, gave-up flag | Measures progress, accuracy, and whether solving took longer than the skill-adjusted target. |
+| **Error Signals** | Consecutive failures, repeated error type, error repeat count, hints used | Tracks recurring blockers (syntax, runtime, timeout, edge case, or wrong approach) across recent attempts. |
+| **Revision History** | Days since last solved, solved with heavy hints | Identifies concepts that are overdue for active recall or were solved with heavy assistance. |
+
+*Table 5.2 — Decision Tree Output Action Classes*
+
+| Action Class | Typical Condition | Platform Guidance | Precision | Recall | F1-Score |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **Read Concept Notes** | Beginner with low mastery or repeated syntax/approach errors | Opens concise, language-specific concept notes before coding again. | 90.24% | 94.87% | 92.50% |
+| **Solve Easier Foundation** | Repeated failures or gave up on a problem | Inserts a **Remedial Detour Pack** (easier questions, notes, hint, and course link). | 100.00% | 87.80% | 93.51% |
+| **Solve Similar Pattern** | Repeated edge-case errors or slow solving speed (3×–4× target) | Recommends a similar-pattern problem to build fluency and speed. | 95.00% | 92.68% | 93.83% |
+| **Practice Optimization** | Repeated time-limit errors | Suggests a problem focused on better time and space complexity. | 90.70% | 95.12% | 92.86% |
+| **Spaced Revision Recall** | Revision mode with overdue or heavily hinted solves | Resurfaces a previously solved problem for active recall. | 95.24% | 95.24% | 95.24% |
+| **Step-Up Challenge** | High mastery, strong pass rate, zero recent failures | Advances the learner to a harder or next-pattern problem. | 90.24% | 94.87% | 92.50% |
+
+### 5.2 Socratic AI Tutor and Study Hub Workflow
+Alongside the Decision Tree engine, the **Socratic AI Tutor** helps learners debug their own code through progressive hint levels (1, 2, or 3) rather than giving away complete solutions. When a learner asks a question, the backend combines the problem description, reference solution, latest failed test output, relevant lesson excerpt, and recent chat history before calling the AI layer in structured JSON mode.
+
+To protect academic integrity and encourage learning, every generated reply passes through a **solution-leak check**. Replies containing code blocks exceeding three lines (or 180 characters) or showing high token overlap with the reference solution trigger an automatic stricter retry. Daily free-tier usage limits are also enforced, and a deterministic debugging checklist is returned if external AI services are unavailable.
+
+The **AI Study Hub** extends this pipeline to generate structured lecture notes (with copy, Markdown, and PDF export), adaptive multiple-choice quizzes, active-recall flashcards, and Big-O time and space complexity analysis. All AI requests currently pass through a multi-provider fallback chain—trying Google Gemini first, then Groq, and finally NVIDIA NIM models—to keep services reliable.
 
 ```mermaid
 flowchart LR
-  Req["AI Request<br/>(Notes, Quiz, Evaluate, Tutor)"] --> G["1. Gemini 2.5 Flash"]
-  G -->|"Fail / Quota"| Q["2. Groq (qwen/qwen3.8-27b)"]
-  Q -->|"Fail / Quota"| N["3. NVIDIA NIM Models"]
-  N -->|"Success"| Res["Structured JSON / Markdown Response"]
-  G -->|"Success"| Res
-  Q -->|"Success"| Res
+  Input["Question, Code & Hint Level"] --> Context["Context Builder & Quota Check"]
+  Context --> Chain["Multi-Provider AI Layer<br/>(Gemini → Groq → NVIDIA)"]
+  Chain --> Guard["Solution-Leak Check &<br/>Schema Validation"]
+  Guard --> Reply["Guided Hint + Logged Interaction"]
 ```
-*Figure 5.2: Multi-Provider LLM Fallback & Study Hub Workflow.*
+*Figure 5.2 — Socratic AI Tutor and Study Hub Interaction Workflow.*
 
 ---
 
-## 6. Technologies and Tools Used
+## 6. TECHNOLOGIES AND TOOLS USED
 
 ### 6.1 Software Technologies and Tools
 
-| Technology / Tool | Purpose |
-| :--- | :--- |
-| **Next.js 16 (App Router) & React 19** | Full-stack framework for SSR pages, API routes, and interactive UI |
-| **TypeScript 5** | End-to-end type safety across frontend, APIs, and ML pipeline |
-| **Tailwind CSS v4** | Utility-first styling powered by custom 60-30-10 design tokens |
-| **MongoDB Atlas & Mongoose 9** | Cloud NoSQL database for users, catalog, notes, detours, and feedback |
-| **NextAuth.js v4** | JWT-based authentication and session management |
-| **Monaco Editor (`@monaco-editor/react`)** | In-browser code editor supporting Python, C++, and JavaScript |
-| **Framer Motion & Lucide React** | Subtle UI transitions and crisp iconography |
-| **Zod** | Strict request validation across API endpoints |
-| **Gemini / Groq / NVIDIA APIs** | Primary + fallback LLM providers for Study Hub, Judge, and Tutor |
-| **jsPDF & react-markdown** | Clean Markdown rendering and PDF export for generated notes |
-| **tsx (Node.js)** | Running ingestion (`ingest:dsa`) and Decision Tree training (`train:tree`) |
+The project uses a modern full-stack web and AI development ecosystem. The following table summarizes the primary technologies adopted.
 
-*Table 6.1: Software Technologies and Tools Used.*
+*Table 6.1 — Software Technologies and Tools Used*
+
+| Technology | Purpose |
+| :--- | :--- |
+| **Next.js (App Router) & React** | Full-stack framework for server-rendered pages, API routes, and reusable UI components. |
+| **TypeScript** | End-to-end static typing across frontend, backend, rules, and ML modules. |
+| **Tailwind CSS** | Responsive styling and unified Warm Beige and Espresso design tokens. |
+| **MongoDB Atlas & Mongoose** | Cloud NoSQL database and object data modeling for all application records and tracing logs. |
+| **NextAuth.js** | JWT-based authentication, optional Google sign-in, and protected session handling. |
+| **Monaco Editor** | In-browser code editor supporting Python, C++, and JavaScript with syntax highlighting. |
+| **Framer Motion, Recharts & Lucide** | Smooth interface transitions, dashboard visualizations, and consistent icons. |
+| **Zod & bcryptjs** | Request schema validation and secure password hashing. |
+| **Gemini, Groq & NVIDIA AI APIs** | Primary and fallback LLM providers for tutoring, study tools, and code evaluation. |
+| **jsPDF & react-markdown** | Markdown rendering and downloadable PDF export for generated study notes. |
+| **Node.js / tsx** | Runtime for data ingestion scripts, database seeding, and Decision Tree training. |
+| **Vitest, Playwright & ESLint** | Configured unit testing, browser testing, and code-quality tooling. |
+| **Git, GitHub & VS Code** | Version control, collaboration, and development environment. |
 
 ### 6.2 Hardware Requirements
-- **Development:** Dual-core CPU or better, 8 GB RAM (16 GB recommended), 2 GB free disk space, stable internet connection.
-- **Client / End-User:** Any modern desktop or mobile browser (Chrome, Edge, Firefox, Safari) with JavaScript enabled.
+The platform can be developed and operated on standard modern computing hardware:
+- **Processor:** Intel Core i3/i5 or equivalent AMD processor and above.
+- **Memory:** Minimum 8 GB RAM recommended for development; 16 GB preferable for multitasking.
+- **Storage:** Sufficient SSD storage for source code, dependencies, local datasets, and development tools.
+- **Network:** Stable internet connection for cloud database access and external AI services.
+- **Display:** Standard desktop or laptop display; responsive layouts also support tablets and mobile devices.
 
-### 6.3 Development and Deployment Tools
-- **IDE & Version Control:** Visual Studio Code, Git, GitHub.
-- **Database Hosting:** MongoDB Atlas Cloud (`mongodb+srv://` with DNS SRV resilience).
-- **Testing & Typechecking:** TypeScript compiler (`tsc --noEmit`), Vitest, ESLint.
-
-### 6.4 Security Considerations
-- Passwords hashed with `bcryptjs` (cost factor 12).
-- Session signing enforced with persistent `NEXTAUTH_SECRET` in `.env` (never committed to Git).
-- API payloads sanitized with Zod validation and MongoDB operator stripping.
-- Rate limiting applied to auth and execution endpoints.
+### 6.3 Development, Deployment, and Security Considerations
+Development is carried out locally using VS Code, Node.js scripts, browser developer tools, and static type checking. Sensitive configuration—including database connection strings, authentication secrets, and AI API keys—is stored strictly in environment variables and excluded from version control. The platform applies password hashing, request validation, MongoDB operator sanitization, rate limiting on sensitive endpoints, masked hidden test results, and solution-leak safeguards on AI responses.
 
 ---
 
-## 7. Work Completed So Far
+## 7. WORK COMPLETED SO FAR
 
 ### 7.1 Frontend Architecture
-Built with Next.js 16 App Router, reusable UI primitives (`components/ui/*`), and a React 19-safe `ThemeProvider` (`components/ThemeProvider.tsx`) defaulting to the **Warm Beige + Espresso + Burnished Bronze** palette with seamless Dark Mode support.
+The frontend is constructed using Next.js App Router, React, and Tailwind CSS, supported by a library of 20 reusable interface primitives. A unified **60-30-10 Warm Beige and Espresso** color palette—paired with a React 19-compatible theme provider—delivers comfortable, high-contrast reading across both light and dark modes. Pages communicate with backend APIs to synchronize learner profiles, course progress, code attempts, AI suggestions, and study resources in real time.
 
 ### 7.2 Major Frontend Components
-- **`Navbar.tsx`:** Single-line navigation including `Courses`, `DSA Practice`, `Study Hub`, `AI Tutor`, and `Dashboard`.
-- **`app/onboarding/page.tsx`:** 4-step first-login personalization wizard.
-- **`app/dsa-practice/page.tsx`:** Structured Sheet & Topic Explorer with difficulty/topic quick filters, beginner-first sorting, Decision Tree Suggestion card, Remedial Detour Pack, and Currently Studying panel.
-- **`app/dsa-practice/[slug]/page.tsx`:** Full in-app Monaco coding workspace with live timer, Markdown problem statement, language notes, reference code tab, Run/Submit evaluation, and live ML Mentor banner.
-- **`StudyHubClient.tsx`, `LectureNotesPanel.tsx`, `QuizPanel.tsx`:** Theme-aware study suite.
+
+1. **Navigation and Global Search:** Provides single-line navigation across core sections, a command palette, notifications, streak indicator, and light/dark theme toggle.
+2. **Authentication and Onboarding:** Handles clean registration, login, and a 4-step first-login onboarding wizard capturing learner role, skill level, goal, preferred language, and daily target.
+3. **Learner Dashboard:** Displays personalized goal alignment, progress metrics, topic mastery charts, streaks, earned badges, and quick access to practice.
+4. **Courses and Lesson Viewer:** Presents the course catalogue, syllabus breakdown, video lectures, markdown lessons, and completion tracking.
+5. **DSA Practice Explorer:** Offers searchable browsing across curated problem sheets with topic pills, difficulty filters, beginner-first ordering, and the Decision Tree suggestion card.
+6. **In-App Coding Workspaces:** Provides split-pane Monaco editors for both structured course exercises and open DSA problems, featuring live timers, test cases, language notes, hints, and instant feedback banners.
+7. **AI Study Hub and Socratic Tutor:** Hosts structured lecture notes with PDF/Markdown export, quizzes, flashcards, Big-O complexity analysis, and multi-turn Socratic chat.
+8. **Classrooms, Certificates, and Admin Portal:** Supports group learning, assignments, verifiable digital certificates, and administrative content and user management.
+
+*Table 7.1 — Major Frontend Components*
+
+| Component | Technology | Purpose |
+| :--- | :--- | :--- |
+| Navigation & Search Palette | React / Next.js | Site-wide navigation, quick search, theme toggle, and notifications. |
+| Authentication & Onboarding | React / NextAuth | Account access and 4-step first-login personalization wizard. |
+| Learner Dashboard | React / Recharts | Displays aligned goals, progress stats, mastery charts, streaks, and badges. |
+| Course & Lesson Interface | React / Markdown | Course discovery, video lectures, lesson reading, and progress updates. |
+| DSA Practice Explorer | React / Tailwind | Sheet, topic, and difficulty filtering with explainable ML suggestions. |
+| In-App Coding Workspaces | Monaco Editor | Code editing, live timers, test execution, notes, hints, and verdicts. |
+| AI Study Hub | React / jsPDF | Lecture notes, quizzes, flashcards, and Big-O complexity analyzer. |
+| Socratic AI Tutor | React / AI APIs | Multi-turn guided debugging chat with hint levels and ratings. |
+| Classrooms, Certificates & Admin | React / Recharts | Assignments, public certificate verification, and admin dashboards. |
 
 ### 7.3 Frontend Component Workflow
 
 ```mermaid
 flowchart LR
-  Login["/login (First Login)"] --> OB["/onboarding (4 Steps)"]
-  OB --> Dash["/dashboard (Personalized Hub)"]
-  Dash --> Practice["/dsa-practice (Filter & Explore)"]
-  Practice -->|"Open Workspace / Solve Here"| WS["/dsa-practice/[slug] (Code & Track)"]
-  WS -->|"Next Recommended"| WS
+  Auth["Login / Register"] --> OB["4-Step Onboarding"]
+  OB --> Dash["Personalized Dashboard"]
+  Dash --> Explore["DSA & Course Explorer"]
+  Explore --> IDE["In-App Coding Workspace<br/>(Timer, Tests & Live Tracing)"]
+  IDE --> Next["Adaptive Next Step /<br/>Study Hub / Tutor"]
 ```
-*Figure 7.1: Frontend Component Interaction & Navigation Flow.*
+*Figure 7.1 — Frontend Component Interaction Workflow.*
 
 ### 7.4 Frontend Development Progress
 
-| Module / Page | Key Features | Status |
+*Table 7.2 — Frontend Development Progress*
+
+| Frontend Component | Technology | Progress Status |
 | :--- | :--- | :---: |
-| Landing & Auth (`/login`, `/register`) | Clean signup (language picker removed); first-login redirect to onboarding | **Completed** |
-| Onboarding (`/onboarding`) | 4-step role, skill, goal, language & daily target wizard | **Completed** |
-| Dashboard (`/dashboard`) | Personalized goal alignment card, stats, badges, charts | **Completed** |
-| DSA Explorer (`/dsa-practice`) | Curated sheets, topic/difficulty pills, beginner-first sort, ML suggestion card | **Completed** |
-| Coding Workspace (`/dsa-practice/[slug]`) | Monaco editor, timer, Markdown statement, notes, reference code, test results | **Completed** |
-| Study Hub (`/study`) | Theme-aware Notes, Quiz, Flashcards, Complexity Analyzer | **Completed** |
-| Design System (`styles/tokens.css`) | 60-30-10 Warm Beige / Espresso palette + React 19-safe ThemeProvider | **Completed** |
+| Project structure, routing, and 24 pages | Next.js / React | Completed |
+| Unified Warm Beige and Espresso design system | Tailwind CSS | Completed |
+| Theme provider with light and dark modes | React Context | Completed |
+| Login and clean registration interfaces | NextAuth / React | Completed |
+| First-login 4-step onboarding wizard | React / REST API | Completed |
+| Personalized learner dashboard and charts | React / Recharts | Completed |
+| DSA practice explorer and suggestion card | React / Decision Tree API | Completed |
+| In-app Monaco coding workspaces | Monaco Editor / React | Completed |
+| AI Study Hub (notes, quizzes, flashcards, analyzer) | React / jsPDF | Completed |
+| Socratic AI tutor interface | React / AI APIs | Completed |
+| Theme polish on legacy classroom and admin views | Tailwind CSS | In Progress |
 
-*Table 7.1: Frontend Development Progress.*
-
-### 7.5 Frontend Evidence (Screenshots)
-> *Placeholder for final report submission — attach screenshots of:*
-> 1. `/onboarding` — 4-step first-login personalization wizard.
-> 2. `/dsa-practice` — Sheet & Topic Explorer with Decision Tree Suggestion Card.
-> 3. `/dsa-practice/pascals-triangle` — In-app Monaco Coding Workspace with live timer and test results.
-> 4. `/study` — Theme-aware Study Hub in Light (Warm Beige) and Dark (Espresso & Sand) modes.
+### 7.5 Frontend Evidence
+This section documents the primary user-facing screens built for CodeMentor AI. Screenshots from the running application should be placed in the corresponding figure areas before final submission:
+- **Figure 7.2:** Login and Registration Interfaces.
+- **Figure 7.3:** First-Login 4-Step Onboarding Interface.
+- **Figure 7.4:** Adaptive DSA Practice Explorer and Decision Tree Suggestion Card.
+- **Figure 7.5:** In-App Monaco Coding Workspace and AI Study Hub Interfaces.
 
 ---
 
-## 8. Backend API Functionality and Integration
+## 8. BACKEND API FUNCTIONALITY AND AI INTEGRATION
 
 ### 8.1 Backend Architecture
-All backend routes follow Next.js App Router conventions (`app/api/**/route.ts`) with cached Mongoose connections (`lib/db.ts`), Zod request validation, and clean fallback behavior when external services are unavailable.
+The backend is built with Next.js App Router Route Handlers (48 API endpoints) communicating with MongoDB Atlas through Mongoose (28 data models). It serves as the central coordination layer between the frontend interface, database, rule-based recommendation engine, trained Decision Tree model, and AI services. Connections are cached for efficiency, and DNS resolution safeguards ensure reliable cloud connectivity during local development.
+
+```mermaid
+flowchart LR
+  Frontend["React Frontend"] --> API["Backend REST APIs"]
+  API --> DB["MongoDB Atlas"]
+  API --> Engine["Decision Tree &<br/>Rules Engine"]
+  API --> AI["Multi-Provider<br/>AI Services"]
+```
+*Figure 8.1 — Backend and External Service Communication Architecture.*
 
 ### 8.2 Backend API Functionality
-- **Catalog Sync & Querying:** Parses `.agent/DSA-SHEETS/` (284 files) and `.agent/dsa-repos/` (10 repositories) via `scripts/ingest-dsa-repos.ts` into **1,607 deduplicated questions** and **60 language-aware notes** stored in MongoDB Atlas (`DsaQuestion`, `DsaNote`).
-- **ML Suggestion & Telemetry:** `lib/dsa-suggester.ts` and `lib/error-classifier.ts` combine real attempt telemetry with `new-ml/suggestion-tree/trained-tree.json`.
-- **In-App Evaluation & Problem Packs:** `/api/dsa/question/[slug]` serves curated real statements/tests for 11 classic beginner/core problems and dynamically generates others via the LLM fallback chain.
+1. **Authentication and Onboarding APIs:** Handle user registration, secure password verification, JWT session management, profile updates, and onboarding preferences.
+2. **Activity and Progress Tracing APIs:** Capture active coding seconds via capped heartbeats, autosave code drafts, log submissions, track lesson completion, update weighted topic mastery, and award streaks and badges.
+3. **DSA Catalogue and Suggestion APIs:** Query over 1,600 deduplicated problems and 60 language-aware concept notes, execute the CART Decision Tree model, and persist remedial detour packs.
+4. **In-App Problem and Evaluation APIs:** Deliver curated and dynamically generated problem statements, examples, constraints, starter code, and test cases; evaluate submitted code; classify error types; compute skill-adjusted time ratios; and save suggestion feedback.
+5. **AI Tutor and Study Hub APIs:** Generate leak-checked Socratic hints, collect learner ratings, create and store lecture notes, run adaptive quizzes, build flashcards, and analyze code complexity.
+6. **Classroom, Certificate, and Admin APIs:** Manage classrooms, assignments, notifications, verifiable certificates, global search, and administrative CRUD and analytics.
 
 ### 8.3 Backend API Specification
 
+The following table summarizes representative endpoints implemented in the backend:
+
+*Table 8.1 — Backend API Specification*
+
 | Method | Endpoint | Functionality |
 | :--- | :--- | :--- |
-| `POST` | `/api/register` | Registers a new learner account with `bcryptjs` hashing |
-| `GET / POST / PATCH` | `/api/profile/onboarding` | Reads or updates user role, skill level, goal, language & daily target |
-| `GET` | `/api/dashboard/learner` | Returns learner summary, onboarding profile, topic stats, and badges |
-| `GET` | `/api/dsa/questions` | Queries MongoDB (or local catalog) by track, sheet, topic, difficulty, company |
-| `GET / POST` | `/api/dsa/suggest` | Returns Decision Tree model metadata or predicts next action + Detour Pack |
-| `GET` | `/api/dsa/question/[slug]` | Loads problem statement, examples, constraints, starter code, notes & tests |
-| `POST` | `/api/dsa/evaluate` | Evaluates submitted code, classifies error type, updates ML suggestion & DB logs |
-| `POST` | `/api/dsa/feedback` | Persists real suggestion acceptance, `timeRatio`, and mastery gate outcomes |
+| `POST` | `/api/register` | Create a new learner account with secure password hashing. |
+| `GET / POST / PATCH` | `/api/profile/onboarding` | Retrieve or update onboarding role, level, goal, language, and daily target. |
+| `GET` | `/api/dashboard/learner` | Return dashboard summary, onboarding profile, mastery, streaks, and badges. |
+| `POST` | `/api/sessions/heartbeat` | Record active coding duration for accurate study-time tracing. |
+| `GET / POST` | `/api/drafts` | Load or autosave learner code drafts. |
+| `POST` | `/api/submissions/run` & `/submit` | Execute or submit course exercises and trigger progress updates. |
+| `GET` | `/api/recommendations` | Return transparent rule-based course recommendations. |
+| `GET` | `/api/dsa/questions` | Filter curated DSA and language problems by sheet, topic, and difficulty. |
+| `GET / POST` | `/api/dsa/suggest` | Retrieve Decision Tree metadata or generate next-step suggestions and detours. |
+| `GET` | `/api/dsa/question/[slug]` | Load problem description, examples, constraints, starter code, notes, and tests. |
+| `POST` | `/api/dsa/evaluate` | Evaluate submitted code, classify errors, compute time ratio, and log telemetry. |
+| `POST` | `/api/dsa/feedback` | Save suggestion acceptance and mastery gate outcomes for future retraining. |
+| `POST` | `/api/tutor/chat` & `/rate` | Provide leak-checked Socratic hints and record learner ratings. |
+| `GET / POST / DELETE` | `/api/study/notes` & `/quiz` | Manage AI-generated lecture notes and quiz attempts. |
+| `GET / POST / PUT / DELETE` | `/api/admin/*` | Administrative management of courses, lessons, exercises, topics, and users. |
 
-*Table 8.1: Backend API Specification.*
+### 8.4 AI Tutor and Multi-Provider Service Functionality
+At present, AI generation across tutoring, study tools, dynamic problem packs, and code evaluation operates through a unified provider interface backed by an automatic fallback chain: Google Gemini serves as the primary model, followed by Groq and NVIDIA NIM models when errors or quota limits occur. Response parsers handle markdown-fenced JSON reliably across providers.
 
-### 8.4 AI/Core Service Functionality
-- **Primary LLM:** Google Gemini (`gemini-2.5-flash`).
-- **Fallback 1:** Groq (`qwen/qwen3.8-27b`).
-- **Fallback 2+:** NVIDIA NIM (`nvidia/nemotron-3.5-lightning-30b-a3b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`).
-- **Model constants stored directly in code** (`services/llm/gemini.ts`, `services/llm/fallback.ts`), keeping `.env` clean with only credentials.
+As part of the upcoming project phase, **paid external LLM APIs are planned to be replaced with a self-hosted, fine-tuned open-weights Socratic Tutor model** trained via LoRA/QLoRA on anonymized, high-rated interaction pairs. Because the tutor already communicates through an abstract provider interface, the custom model can be swapped in without altering the surrounding application logic.
 
-### 8.5 External Data Integration
-- **Curated Sheets (`.agent/DSA-SHEETS/`):** Striver SDE Sheet (111 files), Love Babbar DSA Sheet (115 files), Striver DP Sheet (46 files), Striver A2Z Sheet (12 files).
-- **Open-Source Repositories (`.agent/dsa-repos/`):** `dsa-leetcode-questions/leetcode_question.csv`, company-wise interview lists, `leetcode-master`, `C-Plus-Plus`, and `Python` solutions.
+### 8.5 Open-Source Question Bank and Notes Integration
+To populate the adaptive practice module with realistic, industry-relevant material, an automated ingestion pipeline normalizes and deduplicates curated open-source DSA sheets and public problem repositories. The resulting MongoDB catalogue stores **1,607 unique problems** (`1,601` DSA problems and `6` language fundamentals drills; `409` Easy, `895` Medium, and `303` Hard), enriched with topic tags, algorithmic patterns, company frequency tags, sheet memberships (`270` unique items tagged across curated sheets), and links to **60 language-aware concept notes** spanning 15 core topics.
 
 ### 8.6 Integration Implementation Status
 
-| Module | Activity | Status |
-| :--- | :--- | :---: |
-| `.agent` Data Ingestion | Parsed & synced 1,607 questions and 60 notes to MongoDB Atlas | **Completed** |
-| Decision Tree ML (`new-ml/`) | Trained CART tree (`93.42%` accuracy, `93.40%` Macro F1) & integrated API | **Completed** |
-| Multi-LLM Fallback Chain | Configured Gemini → Groq → NVIDIA failover in `services/llm/fallback.ts` | **Completed** |
-| In-App Coding Workspace | Monaco editor + test evaluation + automatic error & timer tracking | **Completed** |
-| First-Login Onboarding | Integrated with MongoDB `User` model & NextAuth JWT sessions | **Completed** |
-| Sandboxed Docker Judge | Connect optional container runner for deterministic multi-language execution | **In Progress** |
+*Table 8.2 — Integration Implementation Status*
 
-*Table 8.2: Integration Implementation Status.*
+| Module | Implementation Activity | Current Status |
+| :--- | :--- | :---: |
+| Frontend & Design System | Core pages, reusable UI primitives, light/dark themes, and onboarding | Completed |
+| Backend & Database | REST APIs, MongoDB Atlas schema, authentication, and RBAC | Completed |
+| Activity & Mistake Tracing | Heartbeat timer, workspace timer, drafts, mistake logs, mastery, and streaks | Completed |
+| Open-Source Question Bank | Normalized and synced 1,607 unique problems and 60 concept notes | Completed |
+| Rule-Based Recommendations | Six transparent rules explaining suggested lessons and exercises | Completed |
+| Decision Tree Engine | Trained 15-feature CART model (93.42% accuracy, 93.40% Macro F1) | Completed |
+| In-App Coding Workspace | Monaco editor, test cases, notes, reference code, and live ML feedback | Completed |
+| Socratic Tutor & Study Hub | Leak-checked hints, notes/PDF export, quizzes, flashcards, and analyzer | Completed |
+| Multi-Provider AI Fallback | Automatic failover across Gemini, Groq, and NVIDIA services | Completed |
+| Custom Fine-Tuned Tutor Model | Replace paid external LLM APIs with self-hosted LoRA/QLoRA model | In Progress |
+| Real-User Pilot & Retraining | Collect live learner feedback and retrain the Decision Tree model | In Progress |
+| Isolated Docker Sandbox | Wire deterministic container runner alongside the AI code judge | In Progress |
+| Automated Testing & UI Polish | Add unit/end-to-end suites and finish legacy admin/classroom theming | In Progress |
+| Deployment | Final cloud deployment and production verification | Pending |
 
 ---
 
-## 9. Testing, Challenges, Remaining Work and Gantt Chart
+## 9. TESTING, CHALLENGES, REMAINING WORK, AND GANTT CHART
 
 ### 9.1 Testing Methodology
-- **Static Type Checking:** Verified entire codebase with `npx tsc --noEmit`.
-- **ML Model Evaluation:** Stratified 80/20 train/test split (957 train / 243 test) measuring Accuracy, Macro F1, per-class Precision/Recall/F1, and Confusion Matrix.
-- **Scenario Smoke Testing:** Automated checks across `buildSuggestion()` verifying expected Decision Tree branches (`SOLVE_EASIER_FOUNDATION`, `SOLVE_SIMILAR_PATTERN` at `timeRatio = 3.5x`, etc.).
-- **Manual End-to-End Verification:** Tested live routes (`/register`, `/login`, `/onboarding`, `/dashboard`, `/dsa-practice`, `/dsa-practice/[slug]`, `/study`) against MongoDB Atlas.
+Verification is carried out across multiple complementary stages:
+1. **Static Type Checking:** Full TypeScript compilation verifies type safety across frontend components, API handlers, models, rules, and ML code.
+2. **ML Split Evaluation:** The CART Decision Tree is evaluated on a stratified 80/20 holdout split using accuracy, Macro F1-score, per-class precision/recall, and a confusion matrix.
+3. **Scenario Smoke Testing:** Representative learner profiles are tested against the suggestion engine to confirm expected actions and remedial detour triggers.
+4. **Data Ingestion and API Verification:** Automated sync checks confirm deduplicated storage of problems and notes in MongoDB Atlas and valid JSON API responses.
+5. **UI and Responsive Verification:** Key routes are manually reviewed in the browser across both light and dark themes for layout, readability, and authentication behavior.
+6. **Automated Regression & Security Testing (Ongoing):** Unit, end-to-end browser, and security checks are being expanded prior to final deployment.
+
+```mermaid
+flowchart LR
+  Design["Test Case Design"] --> Static["Type Check &<br/>Scenario Tests"]
+  Static --> API["API & Database<br/>Verification"]
+  API --> ML["ML Holdout<br/>Evaluation"]
+  ML --> Verify["UI & Final<br/>Verification"]
+```
+*Figure 9.1 — Testing Workflow of CodeMentor AI.*
 
 ### 9.2 Testing Summary
 
-| Test Area | Method | Result |
-| :--- | :--- | :---: |
-| TypeScript Compilation | `npx tsc --noEmit` | **Passed (0 errors)** |
-| Data Ingestion Script | `npx tsx --env-file=.env scripts/ingest-dsa-repos.ts` | **Passed (1,607 Qs + 60 notes synced)** |
-| Decision Tree Training | `npm run train:tree` | **Passed (93.42% Acc, 93.40% Macro F1)** |
-| Beginner Repeated Error | Smoke test (`SYNTAX`, 2 fails) | **Passed (`SOLVE_EASIER_FOUNDATION` + 4-item Detour)** |
-| Slow Solve Trigger | Smoke test (`140m / 40m = 3.5x`) | **Passed (`SOLVE_SIMILAR_PATTERN`)** |
-| Light/Dark UI & Auth | Browser verification on `localhost:3000` | **Passed (Zero React 19 script errors)** |
+*Table 9.1 — Testing Summary*
 
-*Table 9.1: Testing Summary.*
+| Test Area | Purpose / Expected Verification | Status |
+| :--- | :--- | :---: |
+| Static Type Checking | Verify zero TypeScript errors across pages, APIs, models, and ML modules. | Completed |
+| Data Ingestion Verification | Confirm 1,607 unique problems and 60 notes sync cleanly to MongoDB Atlas. | Completed |
+| Decision Tree Evaluation | Evaluate 15-feature CART model on 243 unseen test samples (93.42% accuracy). | Completed |
+| Adaptive Scenario Checks | Confirm repeated syntax errors trigger detours and 3.5× time triggers reinforcement. | Completed |
+| UI & Theme Verification | Verify Warm Beige light mode, Espresso dark mode, and clean console output. | Completed |
+| Automated Unit & E2E Testing | Build comprehensive Vitest and Playwright regression test suites. | In Progress |
+| Real-User Pilot Evaluation | Measure reductions in repeated errors and time ratios on real learners. | In Progress |
+| Security & Production QA | Complete final security audit, load testing, and deployment checks. | In Progress |
 
 ### 9.3 Challenges Faced
-1. **React 19 + `next-themes` Conflict:** `next-themes` emitted an inline `<script>` console error on hydration. **Resolved** by implementing a lightweight React 19-safe `ThemeProvider` exporting `useTheme()`.
-2. **Hardcoded Dark Classes on Light Theme:** Legacy dark-navy classes (`bg-slate-900`, `text-white`) and Tailwind's `bg-muted` token caused contrast issues on the Warm Beige theme. **Resolved** by migrating components to semantic surface/text tokens (`bg-surface`, `bg-subtle`, `text-[var(--text-primary)]`).
-3. **MongoDB Atlas SRV DNS Lookup on Windows:** `querySrv ECONNREFUSED` occurred during ingestion. **Resolved** by configuring `dns.setServers(["8.8.8.8", "1.1.1.1"])` for `mongodb+srv://` URIs.
-4. **LLM Availability & JSON Formatting:** Single-provider failures and fenced JSON outputs broke parsing. **Resolved** via `FallbackLLMProvider` and regex JSON fence extraction.
-5. **Tracking Real Learner Errors:** External LeetCode links prevented automatic mistake detection. **Resolved** by building the in-app `/dsa-practice/[slug]` Monaco workspace.
+- **Theme Library Hydration Conflict:** The third-party theme helper produced inline script warnings under React 19. This was resolved by building a lightweight, React 19-compatible theme provider.
+- **Visual Contrast Consistency:** Legacy dark-toned styling clashed with the newly introduced light Warm Beige theme on certain pages. This was resolved by migrating components to semantic surface and text design tokens.
+- **Cloud Database DNS Resolution:** Local development on Windows experienced SRV DNS lookup failures when connecting to MongoDB Atlas. Adding explicit fallback DNS servers resolved the issue reliably.
+- **AI Availability and Output Formatting:** External LLM rate limits and markdown-fenced JSON responses occasionally interrupted requests. Implementing automatic multi-provider failover and response fence cleaning stabilized these workflows.
+- **Capturing Real Practice Telemetry:** Linking out to external coding platforms prevented automatic mistake tracking. Building the integrated in-app coding workspace resolved this by keeping attempts, timers, and verdicts inside CodeMentor AI.
 
 ### 9.4 Remaining Work
-- Expand `CURATED_PROBLEMS` beyond the initial 11 instant-load problems with pre-verified test suites.
-- Optionally install `scikit-learn` to run `new-ml/suggestion-tree/train_sklearn.py` for Decision Tree vs Random Forest comparison charts in the final viva report.
-- Retrain the Decision Tree on real logged user outcomes collected via `DsaSuggestionFeedback`.
-- Integrate an isolated Docker sandbox executor for deterministic multi-language code execution alongside the AI judge.
-- Prepare final deployment (Vercel / cloud hosting) and user pilot evaluation.
+A substantial portion of the project (approximately 50–60%) is complete. The main remaining activities before final submission are:
+- Replace paid external LLM APIs (Gemini, Groq, NVIDIA) with a self-hosted, LoRA/QLoRA fine-tuned open-weights Socratic Tutor model validated for JSON reliability and low solution leakage.
+- Automatically hydrate the DSA practice explorer with live database history on initial load and conduct a real-user pilot (15–30 students) to retrain the Decision Tree on collected feedback logs.
+- Integrate the optional isolated Docker execution sandbox alongside the AI code judge for deterministic multi-language grading.
+- Complete theme alignment across legacy classroom and administrative screens.
+- Finish automated Vitest/Playwright regression testing, security verification, cloud deployment, and final report documentation.
 
-### 9.5 Gantt Chart (September 2026 – April 2027)
+### 9.5 Gantt Chart
 
-*Legend:* 🟩 **Completed** | 🟨 **In Progress** | ⬜ **Pending**
+The timeline below follows the September–April project schedule. **Completed** items are shown in green, **In Progress** items in yellow, and **Pending** items in white.
 
-| Phase | Sep | Oct | Nov | Dec | Jan | Feb | Mar | Apr |
+| Project Phase | Sep | Oct | Nov | Dec | Jan | Feb | Mar | Apr |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Requirement Analysis & Literature Survey** | 🟩 | 🟩 | | | | | | |
-| **Core Platform, Auth & Study Hub** | | 🟩 | 🟩 | | | | | |
-| **DSA Sheets Ingestion & MongoDB Schema** | | | 🟩 | 🟩 | | | | |
-| **Decision Tree ML (`new-ml/`) & Error Classifier** | | | | 🟩 | | | | |
-| **In-App Monaco Workspace & Multi-LLM Fallback** | | | | 🟩 | | | | |
-| **Onboarding Flow & Warm Beige UI System** | | | | 🟩 | | | | |
-| **Real-User Pilot & Feedback Retraining** | | | | 🟨 | 🟨 | ⬜ | | |
-| **Docker Sandbox & Expanded Test Suites** | | | | | ⬜ | ⬜ | | |
-| **Final Testing, Documentation & Viva Prep** | | | | | | | ⬜ | ⬜ |
+| Wireframing and Requirement Analysis | 🟩 | 🟩 | | | | | | |
+| Core Platform, Auth, Tracing, and Study Hub | | 🟩 | 🟩 | | | | | |
+| Database Design and Question Bank Ingestion | | | 🟩 | 🟩 | | | | |
+| Decision Tree Engine and Error Classification | | | | 🟩 | | | | |
+| In-App Coding Workspace and AI Fallback Layer | | | | 🟩 | | | | |
+| First-Login Onboarding and Unified UI System | | | | 🟩 | | | | |
+| Custom Fine-Tuned Tutor Model (Replace Paid APIs) | | | | 🟨 | 🟨 | ⬜ | | |
+| Real-User Pilot and Decision Tree Retraining | | | | 🟨 | 🟨 | ⬜ | | |
+| Docker Sandbox and Automated Test Suites | | | | | ⬜ | ⬜ | | |
+| Final Deployment and Documentation | | | | | | | ⬜ | ⬜ |
 
-*Figure 9.1 & Table 9.2: Project Progress Gantt Chart (September 2026 – April 2027).*
+*Figure 9.2 — Project Development Gantt Chart (September 2026 – April 2027).*
 
 ---
 
-## 10. Conclusion and References
+## 10. CONCLUSION AND REFERENCES
 
 ### 10.1 Conclusion
-CodeMentor AI successfully demonstrates how an **interpretable Decision Tree Suggestion Engine (`new-ml/suggestion-tree/`)** combined with an **in-app Monaco coding workspace**, **automated error classification**, and **curated DSA sheets** transforms static coding practice into a personalized learning experience. The platform currently hosts **1,607 deduplicated questions**, **60 language-aware notes**, a **93.42%-accurate CART Decision Tree**, first-login onboarding, a resilient **Gemini → Groq → NVIDIA** LLM fallback chain, and a cohesive **Warm Beige & Espresso** interface. The upcoming phase will focus on real-user feedback retraining, expanded curated test suites, and final deployment.
+**CodeMentor AI** is being developed as a unified, adaptive programming learning platform combining structured courses, curated DSA practice sheets, an integrated in-app coding workspace, real-time activity and mistake tracing, rule-based recommendations, an explainable Decision Tree suggestion engine, a leak-checked Socratic AI tutor, an AI study hub, classrooms, certificates, and administrative management.
+
+At the current **50–60% completion stage**, the core frontend, backend, database architecture, open-source problem bank ingestion (over 1,600 unique problems and 60 language-aware notes), live tracing pipelines, trained Decision Tree model (93.42% test accuracy and 93.40% Macro F1), multi-provider AI fallback chain, onboarding flow, and Warm Beige and Espresso design system are complete and verified. The remaining work will focus on replacing paid external LLM APIs with a self-hosted fine-tuned Socratic Tutor model, conducting a real-user pilot to retrain the suggestion engine on authentic learner outcomes, integrating an isolated Docker sandbox executor, completing automated testing and UI finishing, and deploying the platform for final evaluation.
 
 ### 10.2 References
 1. Breiman, L., Friedman, J. H., Olshen, R. A., & Stone, C. J. (1984). *Classification and Regression Trees (CART)*. Wadsworth & Brooks/Cole.
-2. Next.js Documentation (v16 App Router). https://nextjs.org/docs
-3. MongoDB Atlas & Mongoose ODM Documentation. https://mongoosejs.com/docs/
-4. Google Gemini API Documentation. https://ai.google.dev/gemini-api/docs
-5. Monaco Editor for React (`@monaco-editor/react`). https://github.com/suren-atoyan/monaco-react
-6. Open-source curated DSA problem repositories & sheets integrated locally under `.agent/DSA-SHEETS/` and `.agent/dsa-repos/`.
+2. Hu, E. J., et al. (2021). *LoRA: Low-Rank Adaptation of Large Language Models*. arXiv:2106.09685.
+3. Next.js Documentation, “Next.js App Router,” https://nextjs.org/docs.
+4. React Documentation, “React — The Library for Web and Native User Interfaces,” https://react.dev/.
+5. MongoDB Documentation, “MongoDB Manual,” https://www.mongodb.com/docs/.
+6. Google AI for Developers, “Gemini API Documentation,” https://ai.google.dev/gemini-api/docs.
+7. Monaco Editor for React, https://github.com/suren-atoyan/monaco-react.
+8. Tailwind CSS Documentation, https://tailwindcss.com/docs.
+9. OWASP Foundation, “OWASP Top Ten Web Application Security Risks,” https://owasp.org/www-project-top-ten/.

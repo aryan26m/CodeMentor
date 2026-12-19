@@ -3,6 +3,7 @@ import mongoose, { Schema, type Document, type Model } from "mongoose";
 export type DsaDifficulty = "EASY" | "MEDIUM" | "HARD";
 export type DsaTrack = "DSA" | "LANGUAGE";
 export type DsaLanguage = "PYTHON" | "CPP" | "JAVASCRIPT";
+export type LearningStage = "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "PROFESSIONAL";
 
 export interface IDsaQuestion extends Document {
   slug: string;
@@ -12,9 +13,14 @@ export interface IDsaQuestion extends Document {
   track: DsaTrack;
   supportedLanguages: DsaLanguage[];
   difficulty: DsaDifficulty;
+  learningStage: LearningStage;
+  orderRank: number;
   topic: string;
   pattern: string;
+  patterns: string[];
   acceptanceRate?: number;
+  companyFrequency: number;
+  isStarter: boolean;
   sheetTags: string[];
   sheetOrder: Record<string, number>;
   companyTags: string[];
@@ -30,7 +36,7 @@ export interface IDsaQuestion extends Document {
     cpp?: string;
     js?: string;
   };
-  source: "DSA_SHEET" | "LEETCODE_CSV" | "CURATED_LANG";
+  source: "DSA_SHEET" | "LEETCRACK" | "LEETCODE_CSV" | "CURATED_LANG";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -58,9 +64,19 @@ const DsaQuestionSchema = new Schema<IDsaQuestion>(
       default: "MEDIUM",
       index: true,
     },
+    learningStage: {
+      type: String,
+      enum: ["BEGINNER", "INTERMEDIATE", "ADVANCED", "PROFESSIONAL"],
+      default: "INTERMEDIATE",
+      index: true,
+    },
+    orderRank: { type: Number, default: 9999, index: true },
     topic: { type: String, required: true, index: true },
     pattern: { type: String, required: true, index: true },
+    patterns: { type: [String], default: [], index: true },
     acceptanceRate: { type: Number },
+    companyFrequency: { type: Number, default: 0 },
+    isStarter: { type: Boolean, default: false },
     sheetTags: { type: [String], default: [], index: true },
     sheetOrder: { type: Map, of: Number, default: {} },
     companyTags: { type: [String], default: [], index: true },
@@ -78,15 +94,15 @@ const DsaQuestionSchema = new Schema<IDsaQuestion>(
     },
     source: {
       type: String,
-      enum: ["DSA_SHEET", "LEETCODE_CSV", "CURATED_LANG"],
-      default: "LEETCODE_CSV",
+      enum: ["DSA_SHEET", "LEETCRACK", "LEETCODE_CSV", "CURATED_LANG"],
+      default: "LEETCRACK",
     },
   },
   { timestamps: true }
 );
 
-DsaQuestionSchema.index({ topic: 1, difficulty: 1 });
-DsaQuestionSchema.index({ topic: 1, pattern: 1 });
+DsaQuestionSchema.index({ topic: 1, learningStage: 1, orderRank: 1 });
+DsaQuestionSchema.index({ topic: 1, patterns: 1, orderRank: 1 });
 
 export const DsaQuestion: Model<IDsaQuestion> =
   mongoose.models.DsaQuestion ||

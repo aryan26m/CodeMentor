@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
-    "train:ml": "tsx ml/train-struggle-model.ts",
     "ingest:dsa": "tsx scripts/ingest-dsa-repos.ts",
     "train:tree": "tsx new-ml/suggestion-tree/train-decision-tree.ts",
     "test": "vitest run --pool=forks --poolOptions.forks.singleFork"

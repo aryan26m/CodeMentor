@@ -1,10 +1,11 @@
 # Future Scope
 
-This is a **proposed roadmap**, not a list of features currently under development. The current product already has rule-based recommendations, topic mastery, an API-based Socratic tutor, and AI-generated study tools. The struggle-risk model is only a synthetic-data experiment.
+This is a **proposed roadmap** of upcoming work beyond the current build. The current product already includes the Decision Tree Suggestion Engine (`new-ml/suggestion-tree/`), curated DSA sheets with an in-app Monaco workspace, automated error classification, an API-based Socratic tutor (with Gemini → Groq → NVIDIA fallback), and AI-generated study tools.
 
 | Proposed addition | Student value | Suggested scope |
 | :--- | :--- | :--- |
-| Evidence-based learning support | More relevant help without treating an experimental score as a diagnosis | Validate signals on consented learner outcomes; begin with transparent rules and evaluate before adding predictive models |
+| **Custom Fine-Tuned Socratic Tutor Model (Replacing Paid LLM APIs)** | Zero per-token API cost, better privacy, and strict Socratic hints with lower solution leakage | Collect anonymized, high-rated `(code, failedTest, hintLevel, reply)` pairs from `AIInteraction`, fine-tune an open-weights coding model (e.g., Qwen-2.5-Coder / Llama-3.1-8B) using **LoRA / QLoRA**, validate JSON pass rate & leak rate, and serve it behind the existing `LLMProvider` interface (`LocalVllmProvider`) to replace paid Gemini/Groq/NVIDIA APIs |
+| Evidence-based learning support | More relevant help validated on real outcomes | Retrain the Decision Tree (`new-ml/suggestion-tree/`) on consented real learner outcomes from `DsaSuggestionFeedback` |
 | Adaptive tutor hints | Hints better matched to a learner's current need | Use feedback and learning outcomes to evaluate hint-level selection; consider a contextual bandit only after collecting suitable data |
 | Mistake and bug localization | Faster understanding of recurring errors and where they occur | Classify submission errors and highlight likely lines; compare against tutor-only feedback |
 | Classroom code similarity | Fairer review of potentially copied work | Compare code structure and behavior, then provide teacher-facing review signals rather than automatic misconduct decisions |

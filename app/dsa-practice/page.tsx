@@ -1,37 +1,45 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Code2,
-  ExternalLink,
+  FileText,
   GitBranch,
   GraduationCap,
   Lightbulb,
-  RefreshCw,
+  Loader2,
+  Map as MapIcon,
+  PanelLeft,
+  PanelLeftClose,
+  Play,
+  RotateCcw,
   Search,
+  Send,
   Sparkles,
+  XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  MotionPage,
-  PageContainer,
-  SectionHeader,
-  Skeleton,
-} from "@/components/ui";
+import { useTheme } from "@/components/ThemeProvider";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { Badge, Button, Skeleton } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
+const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
+  ssr: false,
+  loading: () => <Skeleton className="h-full min-h-[260px] w-full rounded-none" />,
+});
+
 type SkillLevel = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+type LearningStage = "ALL" | "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "PROFESSIONAL";
 type PracticeMode = "PRACTICE" | "REVISION" | "INTERVIEW_PREP";
 type DsaTrack = "DSA" | "LANGUAGE";
 type PracticeLanguage = "PYTHON" | "CPP" | "JAVASCRIPT";
@@ -48,17 +56,27 @@ interface SheetOption {
   label: string;
 }
 
+interface PatternOption {
+  name: string;
+  count: number;
+}
+
 interface QuestionItem {
   slug: string;
   title: string;
   url?: string;
   track: DsaTrack;
   difficulty: "EASY" | "MEDIUM" | "HARD";
+  learningStage?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "PROFESSIONAL";
+  orderRank?: number;
+  isStarter?: boolean;
   topic: string;
   pattern: string;
+  patterns?: string[];
   acceptanceRate?: number;
   sheetTags: string[];
   companyTags: string[];
+  referenceSolutions?: { python?: string; cpp?: string; js?: string };
 }
 
 interface NoteItem {
@@ -70,6 +88,18 @@ interface NoteItem {
   markdown: string;
 }
 
+interface QuestionDetailPayload {
+  question: QuestionItem;
+  problem: {
+    description: string;
+    constraints: string[];
+    examples: Array<{ input: string; output: string; explanation?: string }>;
+    testCases: Array<{ input: string; expectedOutput: string; isHidden: boolean }>;
+    starterCode: { python: string; cpp: string; javascript: string };
+  };
+  notes: NoteItem[];
+}
+
 interface DetourItem {
   kind: "QUESTION" | "NOTE" | "HINT" | "COURSE";
   refSlug: string;
@@ -78,80 +108,144 @@ interface DetourItem {
   reason: string;
 }
 
-interface SuggestionResponse {
+interface SuggestionData {
   prediction: {
     action: string;
     confidence: number;
     decisionPath: string[];
-    modelInfo: {
-      algorithm: string;
-      version: string;
-      accuracy: number;
-      macroF1: number;
-      datasetSize: number;
-    };
   };
   headline: string;
   explanation: string;
-  expectedMinutes: number;
-  timeRatio: number;
-  masteryGateStatus: "MASTERED" | "NEEDS_REVISION" | "IN_PROGRESS";
   recommendedQuestion: QuestionItem | null;
-  alternativeQuestions: QuestionItem[];
-  recommendedNote: NoteItem | null;
-  languageNote: NoteItem | null;
   targetedHint: string;
   remedialDetourPack: DetourItem[];
 }
 
-const ACTION_BADGE_COLORS: Record<string, string> = {
-  READ_CONCEPT_NOTES: "bg-[var(--status-info-bg)] text-[var(--status-info)] border-[var(--status-info)]/30",
-  SOLVE_EASIER_FOUNDATION: "bg-[var(--status-error-bg)] text-[var(--status-error)] border-[var(--status-error)]/30",
-  SOLVE_SIMILAR_PATTERN: "bg-[var(--status-warning-bg)] text-[var(--status-warning)] border-[var(--status-warning)]/30",
-  PRACTICE_OPTIMIZATION_VARIANT: "bg-[var(--accent-glow)] text-[var(--accent-primary)] border-[var(--accent-primary)]/30",
-  SPACED_REVISION_RECALL: "bg-[var(--status-info-bg)] text-[var(--status-info)] border-[var(--status-info)]/30",
-  STEP_UP_CHALLENGE: "bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success)]/30",
+interface EvaluationResult {
+  verdict: string;
+  stderr: string;
+  feedbackSummary: string;
+  passedTests: number;
+  totalTests: number;
+  testResults: Array<{
+    input: string;
+    expectedOutput: string;
+    actualOutput: string;
+    passed: boolean;
+    isHidden: boolean;
+  }>;
+  telemetry: {
+    detectedErrorType: ErrorType;
+    repeatedErrorType: ErrorType;
+    errorRepeatCount: number;
+    consecutiveFailures: number;
+    actualTimeMinutes: number;
+    expectedMinutes: number;
+    timeRatio: number;
+    nextRecentErrors: ErrorType[];
+  };
+  suggestion: SuggestionData;
+}
+
+const DIFFICULTY_PILL: Record<string, string> = {
+  EASY: "text-[var(--status-success)] bg-[var(--status-success-bg)] border-[var(--status-success)]/25",
+  MEDIUM: "text-[var(--status-warning)] bg-[var(--status-warning-bg)] border-[var(--status-warning)]/25",
+  HARD: "text-[var(--status-error)] bg-[var(--status-error-bg)] border-[var(--status-error)]/25",
 };
 
-const DIFFICULTY_STYLES: Record<string, string> = {
-  EASY: "text-[var(--status-success)] bg-[var(--status-success-bg)]",
-  MEDIUM: "text-[var(--status-warning)] bg-[var(--status-warning-bg)]",
-  HARD: "text-[var(--status-error)] bg-[var(--status-error-bg)]",
+const STAGE_LABELS: Record<string, string> = {
+  BEGINNER: "Beginner",
+  INTERMEDIATE: "Intermediate",
+  ADVANCED: "Advanced",
+  PROFESSIONAL: "Pro",
 };
 
-export default function DsaPracticePage() {
-  const [track, setTrack] = React.useState<DsaTrack>("DSA");
+function formatTimer(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function DsaPracticeInner() {
+  const { resolvedTheme } = useTheme();
+  const searchParams = useSearchParams();
+
+  const [sidebarOpen, setSidebarOpen] = React.useState(true);
+
+  // Filters initialized from URL query params (used by /roadmap links!)
+  const [track, setTrack] = React.useState<DsaTrack>(
+    searchParams.get("track")?.toUpperCase() === "LANGUAGE" ? "LANGUAGE" : "DSA"
+  );
   const [language, setLanguage] = React.useState<PracticeLanguage>("PYTHON");
-  const [mode, setMode] = React.useState<PracticeMode>("PRACTICE");
   const [skillLevel, setSkillLevel] = React.useState<SkillLevel>("BEGINNER");
-  const [sheet, setSheet] = React.useState<string>("ALL");
-  const [topic, setTopic] = React.useState<string>("Arrays");
+  const [stageFilter, setStageFilter] = React.useState<LearningStage>(
+    (searchParams.get("stage")?.toUpperCase() as LearningStage) || "ALL"
+  );
+  const [mode, setMode] = React.useState<PracticeMode>("PRACTICE");
+  const [sheet, setSheet] = React.useState<string>(searchParams.get("sheet")?.toUpperCase() || "ALL");
+  const [topic, setTopic] = React.useState<string>(searchParams.get("topic") || "Arrays");
+  const [patternFilter, setPatternFilter] = React.useState<string>(
+    searchParams.get("pattern") || "all"
+  );
   const [difficultyFilter, setDifficultyFilter] = React.useState<string>("ALL");
   const [searchQuery, setSearchQuery] = React.useState<string>("");
 
   const [questions, setQuestions] = React.useState<QuestionItem[]>([]);
-  const [topics, setTopics] = React.useState<string[]>(["Arrays"]);
+  const [topics, setTopics] = React.useState<string[]>([]);
   const [sheets, setSheets] = React.useState<SheetOption[]>([]);
-  const [source, setSource] = React.useState<string>("local-json");
+  const [availablePatterns, setAvailablePatterns] = React.useState<PatternOption[]>([]);
   const [totalMatched, setTotalMatched] = React.useState<number>(0);
   const [loadingList, setLoadingList] = React.useState<boolean>(true);
-
-  const [selectedQuestion, setSelectedQuestion] = React.useState<QuestionItem | null>(null);
   const [solvedSlugs, setSolvedSlugs] = React.useState<string[]>([]);
 
-  // Live learner-state controls feeding the Decision Tree
-  const [topicMasteryScore, setTopicMasteryScore] = React.useState<number>(40);
-  const [consecutiveFailures, setConsecutiveFailures] = React.useState<number>(0);
-  const [repeatedErrorType, setRepeatedErrorType] = React.useState<ErrorType>("NONE");
-  const [errorRepeatCount, setErrorRepeatCount] = React.useState<number>(0);
-  const [actualTimeMinutes, setActualTimeMinutes] = React.useState<number>(35);
-  const [hintsUsedOnCurrent, setHintsUsedOnCurrent] = React.useState<number>(0);
-  const [daysSinceLastSolved, setDaysSinceLastSolved] = React.useState<number>(0);
-  const [gaveUpOrSkipped, setGaveUpOrSkipped] = React.useState<boolean>(false);
+  const [selectedSlug, setSelectedSlug] = React.useState<string>(
+    searchParams.get("slug") || ""
+  );
+  const [detail, setDetail] = React.useState<QuestionDetailPayload | null>(null);
+  const [loadingDetail, setLoadingDetail] = React.useState<boolean>(false);
 
-  const [suggestion, setSuggestion] = React.useState<SuggestionResponse | null>(null);
-  const [loadingSuggest, setLoadingSuggest] = React.useState<boolean>(false);
-  const [showNoteModal, setShowNoteModal] = React.useState<boolean>(false);
+  const [leftTab, setLeftTab] = React.useState<"description" | "notes" | "reference" | "mentor">(
+    "description"
+  );
+  const [bottomTab, setBottomTab] = React.useState<"testcase" | "result">("testcase");
+  const [activeCaseIdx, setActiveCaseIdx] = React.useState<number>(0);
+
+  const [codeByLang, setCodeByLang] = React.useState<Record<PracticeLanguage, string>>({
+    PYTHON: "",
+    CPP: "",
+    JAVASCRIPT: "",
+  });
+
+  // Live ML telemetry
+  const [elapsedSeconds, setElapsedSeconds] = React.useState<number>(0);
+  const [consecutiveFailures, setConsecutiveFailures] = React.useState<number>(0);
+  const [recentErrors, setRecentErrors] = React.useState<ErrorType[]>([]);
+  const [hintsUsed, setHintsUsed] = React.useState<number>(0);
+  const [showHintBox, setShowHintBox] = React.useState<boolean>(false);
+
+  const [running, setRunning] = React.useState<"RUN" | "SUBMIT" | null>(null);
+  const [result, setResult] = React.useState<EvaluationResult | null>(null);
+  const [mentorData, setMentorData] = React.useState<SuggestionData | null>(null);
+  const [loadingMentor, setLoadingMentor] = React.useState<boolean>(false);
+
+  React.useEffect(() => {
+    fetch("/api/profile/onboarding")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        if (d.skillLevel) setSkillLevel(d.skillLevel as SkillLevel);
+        if (d.preferredLanguage === "cpp") setLanguage("CPP");
+        else if (d.preferredLanguage === "javascript") setLanguage("JAVASCRIPT");
+        else setLanguage("PYTHON");
+      })
+      .catch(() => {});
+  }, []);
+
+  React.useEffect(() => {
+    if (!selectedSlug) return;
+    const id = setInterval(() => setElapsedSeconds((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [selectedSlug]);
 
   const fetchQuestions = React.useCallback(async () => {
     setLoadingList(true);
@@ -160,651 +254,1046 @@ export default function DsaPracticePage() {
         track,
         sheet: track === "LANGUAGE" ? "LANGUAGE_CORE" : sheet,
         topic: track === "LANGUAGE" ? "all" : topic,
-        limit: "100",
+        limit: "200",
       });
+      if (patternFilter !== "all") params.set("pattern", patternFilter);
+      if (stageFilter !== "ALL") params.set("stage", stageFilter);
       if (difficultyFilter !== "ALL") params.set("difficulty", difficultyFilter);
       if (searchQuery.trim()) params.set("q", searchQuery.trim());
+
       const res = await fetch(`/api/dsa/questions?${params.toString()}`);
       const data = await res.json();
-      const rawQuestions = (data.questions ?? []) as QuestionItem[];
-      // Sort EASY first for beginners so learning starts smoothly
-      const rank = (d: string) => (d === "EASY" ? 0 : d === "MEDIUM" ? 1 : 2);
-      const sorted =
-        skillLevel === "BEGINNER"
-          ? [...rawQuestions].sort((a, b) => rank(a.difficulty) - rank(b.difficulty))
-          : rawQuestions;
+      const sorted = (data.questions ?? []) as QuestionItem[];
       setQuestions(sorted);
-      setTopics(data.topics ?? ["Arrays"]);
+      setTopics(data.topics ?? []);
       setSheets(data.sheets ?? []);
-      setSource(data.source ?? "local-json");
-      setTotalMatched(data.totalMatched ?? 0);
+      setAvailablePatterns(data.availablePatterns ?? []);
+      setTotalMatched(data.totalMatched ?? sorted.length);
       if (sorted.length > 0) {
-        setSelectedQuestion((prev) =>
-          prev && sorted.some((q: QuestionItem) => q.slug === prev.slug)
-            ? prev
-            : sorted[0]
+        setSelectedSlug((prev) =>
+          prev && sorted.some((q) => q.slug === prev) ? prev : sorted[0].slug
         );
       }
     } catch {
-      toast.error("Failed to load DSA questions");
+      toast.error("Failed to load question list");
     } finally {
       setLoadingList(false);
     }
-  }, [track, sheet, topic, difficultyFilter, skillLevel, searchQuery]);
+  }, [track, sheet, topic, patternFilter, stageFilter, difficultyFilter, searchQuery]);
 
   React.useEffect(() => {
     fetchQuestions();
   }, [fetchQuestions]);
 
-  const requestSuggestion = React.useCallback(
-    async (overrides?: { gaveUpOrSkipped?: boolean; passedFirstTry?: boolean }) => {
-      setLoadingSuggest(true);
+  React.useEffect(() => {
+    if (!selectedSlug) return;
+    let active = true;
+    setLoadingDetail(true);
+    setResult(null);
+    setMentorData(null);
+    setShowHintBox(false);
+    setElapsedSeconds(0);
+    setActiveCaseIdx(0);
+    setBottomTab("testcase");
+    setLeftTab("description");
+
+    fetch(`/api/dsa/question/${encodeURIComponent(selectedSlug)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: QuestionDetailPayload | null) => {
+        if (!active || !data) return;
+        setDetail(data);
+        setCodeByLang({
+          PYTHON: data.problem.starterCode.python,
+          CPP: data.problem.starterCode.cpp,
+          JAVASCRIPT: data.problem.starterCode.javascript,
+        });
+      })
+      .catch(() => {
+        if (active) toast.error("Failed to load problem details");
+      })
+      .finally(() => {
+        if (active) setLoadingDetail(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedSlug]);
+
+  const requestMentorSuggestion = React.useCallback(
+    async (overrides?: { gaveUpOrSkipped?: boolean; openTab?: boolean }) => {
+      if (!detail) return;
+      setLoadingMentor(true);
+      if (overrides?.openTab) setLeftTab("mentor");
       try {
-        const current = selectedQuestion;
         const res = await fetch("/api/dsa/suggest", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             skillLevel,
             mode,
-            track,
+            track: detail.question.track,
             language,
-            topic: current?.topic ?? topic,
-            sheetTag: track === "LANGUAGE" ? "LANGUAGE_CORE" : sheet,
-            currentQuestionSlug: current?.slug,
-            currentDifficulty: current?.difficulty ?? "MEDIUM",
-            actualTimeMinutes,
-            topicMasteryScore,
-            recentPassRate: consecutiveFailures >= 2 ? 0.3 : 0.72,
-            sheetProgressRatio:
-              questions.length > 0
-                ? Math.min(1, solvedSlugs.length / Math.max(1, questions.length))
-                : 0.1,
-            gaveUpOrSkipped: overrides?.gaveUpOrSkipped ?? gaveUpOrSkipped,
+            topic: detail.question.topic,
+            pattern: detail.question.pattern,
+            learningStage: detail.question.learningStage,
+            sheetTag: detail.question.sheetTags[0],
+            currentQuestionSlug: detail.question.slug,
+            currentDifficulty: detail.question.difficulty,
+            actualTimeMinutes: Math.max(0.5, Number((elapsedSeconds / 60).toFixed(2))),
+            topicMasteryScore: overrides?.gaveUpOrSkipped ? 28 : 48,
+            recentPassRate: consecutiveFailures >= 2 ? 0.3 : 0.7,
+            sheetProgressRatio: Math.min(1, solvedSlugs.length / Math.max(1, questions.length)),
+            gaveUpOrSkipped: Boolean(overrides?.gaveUpOrSkipped),
             consecutiveFailures,
-            repeatedErrorType,
-            errorRepeatCount,
-            hintsUsedOnCurrent,
-            daysSinceLastSolved,
-            solvedWithHeavyHints: hintsUsedOnCurrent >= 2,
-            passedFirstTry: overrides?.passedFirstTry,
+            repeatedErrorType: recentErrors[recentErrors.length - 1] ?? "NONE",
+            errorRepeatCount: recentErrors.filter((e) => e !== "NONE").length,
+            hintsUsedOnCurrent: hintsUsed,
+            daysSinceLastSolved: 0,
+            solvedWithHeavyHints: hintsUsed >= 2,
             solvedSlugs,
           }),
         });
-        const data = (await res.json()) as SuggestionResponse;
-        setSuggestion(data);
+        const data = (await res.json()) as SuggestionData;
+        setMentorData(data);
       } catch {
-        toast.error("Could not generate Decision Tree suggestion");
+        toast.error("Could not load ML mentor guidance");
       } finally {
-        setLoadingSuggest(false);
+        setLoadingMentor(false);
       }
     },
     [
-      selectedQuestion,
+      detail,
       skillLevel,
       mode,
-      track,
       language,
-      topic,
-      sheet,
-      actualTimeMinutes,
-      topicMasteryScore,
+      elapsedSeconds,
       consecutiveFailures,
-      questions.length,
       solvedSlugs,
-      gaveUpOrSkipped,
-      repeatedErrorType,
-      errorRepeatCount,
-      hintsUsedOnCurrent,
-      daysSinceLastSolved,
+      questions.length,
+      recentErrors,
+      hintsUsed,
     ]
   );
 
-  React.useEffect(() => {
-    requestSuggestion();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track, language, mode, skillLevel, sheet, topic, selectedQuestion?.slug]);
-
-  const handleFeedback = async (accepted: boolean, solved: boolean) => {
-    if (!suggestion) return;
-    if (solved && selectedQuestion && !solvedSlugs.includes(selectedQuestion.slug)) {
-      setSolvedSlugs((prev) => [...prev, selectedQuestion.slug]);
-    }
+  async function handleEvaluate(evalMode: "RUN" | "SUBMIT") {
+    if (!detail) return;
+    setRunning(evalMode);
+    setBottomTab("result");
     try {
-      const res = await fetch("/api/dsa/feedback", {
+      const res = await fetch("/api/dsa/evaluate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          questionSlug: selectedQuestion?.slug,
-          recommendedSlug: suggestion.recommendedQuestion?.slug,
-          recommendedAction: suggestion.prediction.action,
-          decisionPath: suggestion.prediction.decisionPath,
-          featuresSnapshot: {
-            skillLevel,
-            mode,
-            track,
-            language,
-            topicMasteryScore,
-            consecutiveFailures,
-            repeatedErrorType,
-            errorRepeatCount,
-            actualTimeMinutes,
-          },
-          accepted,
-          solved,
-          errorType: repeatedErrorType,
-          actualTimeMinutes,
+          slug: detail.question.slug,
+          mode: evalMode,
+          practiceMode: mode,
+          language,
           skillLevel,
-          difficulty: selectedQuestion?.difficulty ?? "MEDIUM",
-          hintsUsed: hintsUsedOnCurrent,
-          passedFirstTry: solved && consecutiveFailures === 0,
+          code: codeByLang[language],
+          elapsedSeconds: Math.max(1, elapsedSeconds),
+          hintsUsed,
+          consecutiveFailures,
+          recentErrors,
+          testCases:
+            evalMode === "RUN"
+              ? detail.problem.testCases.filter((t) => !t.isHidden)
+              : detail.problem.testCases,
+          problemDescription: detail.problem.description,
+          solvedSlugs,
         }),
       });
-      const data = await res.json();
-      if (solved) {
-        toast.success(
-          data.mastered
-            ? "Marked MASTERED! (First try, fast, 0 hints)"
-            : "Solved! Scheduled for revision if slow or hinted."
+      const data = (await res.json()) as EvaluationResult;
+      if (!res.ok) {
+        toast.error("Could not evaluate code");
+        return;
+      }
+      setResult(data);
+      setMentorData(data.suggestion);
+      setConsecutiveFailures(data.telemetry.consecutiveFailures);
+      setRecentErrors(data.telemetry.nextRecentErrors);
+      if (data.verdict === "ACCEPTED") {
+        setSolvedSlugs((prev) =>
+          prev.includes(detail.question.slug) ? prev : [...prev, detail.question.slug]
         );
+        toast.success(`Accepted! ${data.passedTests}/${data.totalTests} passed`);
       } else {
-        toast.info("Feedback recorded for Decision Tree improvement.");
+        toast.warning(`${data.verdict} (${data.telemetry.detectedErrorType})`);
       }
     } catch {
-      toast.error("Failed to record feedback");
+      toast.error("Network error while evaluating code");
+    } finally {
+      setRunning(null);
+    }
+  }
+
+  const currentIdx = questions.findIndex((q) => q.slug === selectedSlug);
+  const handlePrev = () => {
+    if (currentIdx > 0) setSelectedSlug(questions[currentIdx - 1].slug);
+  };
+  const handleNext = () => {
+    if (currentIdx >= 0 && currentIdx < questions.length - 1) {
+      setSelectedSlug(questions[currentIdx + 1].slug);
     }
   };
 
+  const monacoLang =
+    language === "PYTHON" ? "python" : language === "CPP" ? "cpp" : "javascript";
+  const activeNote =
+    detail?.notes.find((n) => n.language === language) ??
+    detail?.notes.find((n) => n.language === "ALL") ??
+    detail?.notes[0];
+  const refSolution =
+    language === "CPP"
+      ? detail?.question.referenceSolutions?.cpp
+      : language === "PYTHON"
+        ? detail?.question.referenceSolutions?.python
+        : detail?.question.referenceSolutions?.js;
+
+  const sampleCases = detail?.problem.testCases.filter((t) => !t.isHidden) ?? [];
+  const activeCase = sampleCases[activeCaseIdx] ?? sampleCases[0];
+
   return (
-    <MotionPage>
-      <PageContainer className="py-8 space-y-6">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <SectionHeader
-            title="DSA & Language Practice"
-            subtitle="Practice Striver SDE, Love Babbar, DP & A2Z sheets with an explainable Decision Tree mentor that reacts to repeated errors, skill level, and solve speed."
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="text-xs">
-              Data: {source === "mongodb" ? "MongoDB" : "Local Catalog"} ({totalMatched} matched)
-            </Badge>
-            <Button variant="outline" size="sm" onClick={() => requestSuggestion()}>
-              <RefreshCw className={cn("h-3.5 w-3.5 mr-1.5", loadingSuggest && "animate-spin")} />
-              Re-evaluate Tree
-            </Button>
+    <div className="flex flex-col h-[calc(100vh-4rem)] overflow-hidden bg-[var(--bg-base)] text-[var(--text-primary)]">
+      {/* Compact Upper Toolbar */}
+      <div className="shrink-0 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen((v) => !v)}
+            className={cn(
+              "inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-medium transition cursor-pointer",
+              sidebarOpen
+                ? "border-[var(--accent-primary)]/40 bg-[var(--accent-glow)] text-[var(--accent-primary)]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+            )}
+          >
+            {sidebarOpen ? (
+              <PanelLeftClose className="h-3.5 w-3.5" />
+            ) : (
+              <PanelLeft className="h-3.5 w-3.5" />
+            )}
+            <span>Problems</span>
+            <span className="opacity-75">({totalMatched})</span>
+          </button>
+
+          {/* Prev / Next quick stepper */}
+          <div className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] overflow-hidden">
+            <button
+              type="button"
+              disabled={currentIdx <= 0}
+              onClick={handlePrev}
+              className="h-8 px-1.5 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
+              title="Previous problem"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+            <span className="px-2 text-[11px] font-mono text-[var(--text-secondary)]">
+              {currentIdx >= 0 ? `${currentIdx + 1}/${questions.length}` : `0/${questions.length}`}
+            </span>
+            <button
+              type="button"
+              disabled={currentIdx < 0 || currentIdx >= questions.length - 1}
+              onClick={handleNext}
+              className="h-8 px-1.5 hover:bg-[var(--bg-surface)] disabled:opacity-40 cursor-pointer"
+              title="Next problem"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
           </div>
+
+          <select
+            aria-label="Track"
+            value={track}
+            onChange={(e) => {
+              const next = e.target.value as DsaTrack;
+              setTrack(next);
+              setPatternFilter("all");
+              if (next === "LANGUAGE") setTopic("all");
+            }}
+            className="h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs font-medium text-[var(--text-primary)]"
+          >
+            <option value="DSA">DSA</option>
+            <option value="LANGUAGE">Language Ladder (24)</option>
+          </select>
+
+          <select
+            aria-label="Stage"
+            value={stageFilter}
+            onChange={(e) => setStageFilter(e.target.value as LearningStage)}
+            className="h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs font-medium text-[var(--text-primary)]"
+          >
+            <option value="ALL">All Stages</option>
+            <option value="BEGINNER">Beginner</option>
+            <option value="INTERMEDIATE">Intermediate</option>
+            <option value="ADVANCED">Advanced</option>
+            <option value="PROFESSIONAL">Professional</option>
+          </select>
+
+          <select
+            aria-label="Curated Sheet"
+            value={sheet}
+            disabled={track === "LANGUAGE"}
+            onChange={(e) => setSheet(e.target.value)}
+            className="h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs font-medium text-[var(--text-primary)] disabled:opacity-50"
+          >
+            <option value="ALL">All Pool</option>
+            {sheets.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+
+          <Link
+            href="/roadmap"
+            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-base)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
+            <MapIcon className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            Roadmap
+          </Link>
         </div>
 
-        {/* Mode / Track / Language / Skill Bar */}
-        <Card>
-          <CardContent className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label className="text-xs font-medium text-muted-foreground block mb-1">Track</label>
-              <select
-                value={track}
-                onChange={(e) => setTrack(e.target.value as DsaTrack)}
-                className="w-full h-9 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm text-foreground focus:border-[var(--accent-primary)] focus:outline-none"
-              >
-                <option value="DSA">DSA</option>
-                <option value="LANGUAGE">Programming Language</option>
-              </select>
-            </div>
-            <div>
-              <label className="text-xs font-medium text-muted block mb-1">Language</label>
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value as PracticeLanguage)}
-                className="w-full h-9 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm text-foreground focus:border-[var(--accent-primary)] focus:outline-none"
-              >
-                <option value="PYTHON">Python</option>
-                <option value="CPP">C++</option>
-                <option value="JAVASCRIPT">JavaScript</option>
-              </select>
-            </div>
-            <div>
-              <label className="text-xs font-medium text-muted block mb-1">Skill Level</label>
-              <select
-                value={skillLevel}
-                onChange={(e) => setSkillLevel(e.target.value as SkillLevel)}
-                className="w-full h-9 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm text-foreground focus:border-[var(--accent-primary)] focus:outline-none"
-              >
-                <option value="BEGINNER">Beginner (40/65/90m)</option>
-                <option value="INTERMEDIATE">Intermediate (25/40/60m)</option>
-                <option value="ADVANCED">Advanced (15/25/45m)</option>
-              </select>
-            </div>
-            <div>
-              <label className="text-xs font-medium text-muted block mb-1">Mode</label>
-              <select
-                value={mode}
-                onChange={(e) => setMode(e.target.value as PracticeMode)}
-                className="w-full h-9 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm text-foreground focus:border-[var(--accent-primary)] focus:outline-none"
-              >
-                <option value="PRACTICE">Practice</option>
-                <option value="REVISION">Revision</option>
-                <option value="INTERVIEW_PREP">Interview Prep</option>
-              </select>
-            </div>
-            <div>
-              <label className="text-xs font-medium text-muted block mb-1">Curated Sheet</label>
-              <select
-                value={sheet}
-                disabled={track === "LANGUAGE"}
-                onChange={(e) => setSheet(e.target.value)}
-                className="w-full h-9 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm text-foreground focus:border-[var(--accent-primary)] focus:outline-none disabled:opacity-50"
-              >
-                <option value="ALL">All Questions Pool</option>
-                {sheets.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="flex items-center gap-1.5">
+          <select
+            aria-label="Mode"
+            value={mode}
+            onChange={(e) => setMode(e.target.value as PracticeMode)}
+            className="h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs font-medium text-[var(--text-primary)]"
+          >
+            <option value="PRACTICE">Practice</option>
+            <option value="REVISION">Revision</option>
+            <option value="INTERVIEW_PREP">Interview Prep</option>
+          </select>
+          <span className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-xs font-mono">
+            <Clock className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            {formatTimer(elapsedSeconds)}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setShowHintBox((v) => !v);
+              setHintsUsed((h) => h + 1);
+            }}
+            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-xs font-medium cursor-pointer"
+          >
+            <Lightbulb className="h-3.5 w-3.5 text-[var(--status-warning)]" />
+            Hint ({hintsUsed})
+          </button>
+          <button
+            type="button"
+            onClick={() => requestMentorSuggestion({ gaveUpOrSkipped: true, openTab: true })}
+            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-[var(--accent-primary)]/40 bg-[var(--accent-glow)] text-xs font-medium text-[var(--accent-primary)] cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            I&apos;m Stuck
+          </button>
+        </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column: Sheet & Topic Explorer */}
-          <div className="lg:col-span-5 space-y-4">
-            <Card>
-              <CardHeader className="pb-3 space-y-3">
-                <CardTitle className="text-base flex items-center gap-2">
-                  <Code2 className="h-4 w-4 text-primary" />
-                  Sheet & Topic Explorer
-                </CardTitle>
-                {/* Difficulty Quick Filter Pills */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {(["ALL", "EASY", "MEDIUM", "HARD"] as const).map((lvl) => (
+      {/* Main Split Shell */}
+      <div className="flex-1 flex min-h-0 overflow-hidden">
+        {/* Collapsible Left Sidebar with Visible Scrollbar */}
+        {sidebarOpen && (
+          <aside className="w-[320px] xl:w-[350px] shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] flex flex-col min-h-0">
+            <div className="shrink-0 p-2.5 border-b border-[var(--border-subtle)] space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[var(--text-primary)]">
+                  {track === "LANGUAGE" ? "Simple → Pro Ladder" : "Ordered Question Path"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                >
+                  <PanelLeftClose className="h-3 w-3" />
+                  Hide
+                </button>
+              </div>
+
+              <div className="relative">
+                <Search className="h-3.5 w-3.5 absolute left-2.5 top-2.5 text-[var(--text-muted)]" />
+                <input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search title or pattern..."
+                  className="w-full h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-base)] pl-8 pr-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+              </div>
+
+              {/* Topic Selector + Difficulty Pills */}
+              <div className="flex gap-1.5">
+                {track === "DSA" && (
+                  <select
+                    aria-label="Topic"
+                    value={topic}
+                    onChange={(e) => {
+                      setTopic(e.target.value);
+                      setPatternFilter("all");
+                    }}
+                    className="flex-1 h-7 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2 text-xs font-medium text-[var(--text-primary)]"
+                  >
+                    <option value="all">All Topics</option>
+                    {topics.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <select
+                  aria-label="Difficulty"
+                  value={difficultyFilter}
+                  onChange={(e) => setDifficultyFilter(e.target.value)}
+                  className="h-7 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-base)] px-2 text-xs font-medium text-[var(--text-primary)]"
+                >
+                  <option value="ALL">All Diff</option>
+                  <option value="EASY">Easy</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HARD">Hard</option>
+                </select>
+              </div>
+
+              {/* Dynamic Pattern-Wise Filter Chips */}
+              {availablePatterns.length > 0 && (
+                <div className="space-y-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    Filter by Pattern ({availablePatterns.length})
+                  </p>
+                  <div className="flex gap-1 overflow-x-auto workspace-scroll pb-1">
                     <button
-                      key={lvl}
                       type="button"
-                      onClick={() => setDifficultyFilter(lvl)}
+                      onClick={() => setPatternFilter("all")}
                       className={cn(
-                        "px-2.5 py-1 rounded-full text-[11px] font-medium border transition cursor-pointer",
-                        difficultyFilter === lvl
+                        "px-2 py-0.5 rounded-full text-[11px] font-medium whitespace-nowrap border shrink-0 cursor-pointer",
+                        patternFilter === "all"
                           ? "bg-[var(--accent-primary)] text-[#fdfaf5] border-[var(--accent-primary)]"
-                          : "bg-subtle text-secondary border-border-subtle hover:border-border-strong"
+                          : "bg-[var(--bg-base)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                       )}
                     >
-                      {lvl === "ALL" ? "All Levels" : lvl}
+                      All
                     </button>
-                  ))}
-                </div>
-
-                {/* Quick Topic Filter Pills */}
-                {track === "DSA" && (
-                  <div className="flex gap-1.5 overflow-x-auto pb-1">
-                    {["all", "Arrays", "Strings", "Hashing", "Binary Search", "Stack & Queue", "Linked List", "Trees", "Graphs", "Dynamic Programming"].map((t) => (
+                    {availablePatterns.map((p) => (
                       <button
-                        key={t}
+                        key={p.name}
                         type="button"
-                        onClick={() => setTopic(t)}
+                        onClick={() =>
+                          setPatternFilter(patternFilter === p.name ? "all" : p.name)
+                        }
                         className={cn(
-                          "px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap border transition cursor-pointer shrink-0",
-                          topic.toLowerCase() === t.toLowerCase()
-                            ? "bg-[var(--accent-glow)] text-[var(--accent-primary)] border-[var(--accent-primary)]/40"
-                            : "bg-surface text-muted border-border-subtle hover:text-foreground"
+                          "px-2 py-0.5 rounded-full text-[11px] font-medium whitespace-nowrap border shrink-0 cursor-pointer",
+                          patternFilter === p.name
+                            ? "bg-[var(--accent-primary)] text-[#fdfaf5] border-[var(--accent-primary)]"
+                            : "bg-[var(--bg-base)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                         )}
                       >
-                        {t === "all" ? "All Topics" : t}
+                        {p.name} ({p.count})
                       </button>
                     ))}
                   </div>
-                )}
-
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <Search className="h-3.5 w-3.5 absolute left-2.5 top-2.5 text-muted-foreground" />
-                    <input
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search question or pattern..."
-                      className="w-full h-8 rounded-lg border border-border-subtle bg-surface pl-8 pr-2.5 text-xs text-foreground placeholder:text-muted focus:border-[var(--accent-primary)] focus:outline-none"
-                    />
-                  </div>
-                  {track === "DSA" && (
-                    <select
-                      value={topic}
-                      onChange={(e) => setTopic(e.target.value)}
-                      className="h-8 rounded-lg border border-border-subtle bg-surface px-2 text-xs text-foreground focus:border-[var(--accent-primary)] focus:outline-none"
-                    >
-                      <option value="all">All Topics</option>
-                      {topics.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                  )}
                 </div>
-              </CardHeader>
-              <CardContent className="p-0 max-h-[540px] overflow-y-auto divide-y divide-border-subtle">
-                {loadingList ? (
-                  <div className="p-4 space-y-2">
-                    <Skeleton className="h-12 w-full" />
-                    <Skeleton className="h-12 w-full" />
-                    <Skeleton className="h-12 w-full" />
-                  </div>
-                ) : questions.length === 0 ? (
-                  <p className="p-6 text-sm text-muted-foreground text-center">
-                    No matching questions found. Try switching sheet to &ldquo;All Questions Pool&rdquo;.
-                  </p>
-                ) : (
-                  questions.map((q) => {
-                    const isSelected = selectedQuestion?.slug === q.slug;
-                    const isSolved = solvedSlugs.includes(q.slug);
-                    return (
-                      <button
-                        key={q.slug}
-                        type="button"
-                        onClick={() => setSelectedQuestion(q)}
-                        className={cn(
-                          "w-full text-left px-4 py-3 hover:bg-subtle transition flex items-start justify-between gap-2",
-                          isSelected && "bg-[var(--accent-glow)] border-l-2 border-l-[var(--accent-primary)]"
-                        )}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            {isSolved && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />}
-                            <p className="text-sm font-medium truncate">{q.title}</p>
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-0.5 truncate">
-                            {q.topic} · {q.pattern}
-                          </p>
-                        </div>
-                        <span
-                          className={cn(
-                            "text-[10px] font-semibold px-2 py-0.5 rounded shrink-0",
-                            DIFFICULTY_STYLES[q.difficulty]
-                          )}
-                        >
-                          {q.difficulty}
-                        </span>
-                      </button>
-                    );
-                  })
-                )}
-              </CardContent>
-            </Card>
-          </div>
+              )}
+            </div>
 
-          {/* Right Column: Decision Tree Suggestion + Live State Controls */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* AI Decision Tree Suggestion Card */}
-            <Card className="border-[var(--accent-primary)]/30">
-              <CardHeader className="pb-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle className="text-base flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-primary" />
-                    Decision Tree Suggestion Engine
-                  </CardTitle>
-                  {suggestion && (
-                    <Badge
+            {/* Guaranteed Scrollable Question List */}
+            <div className="flex-1 min-h-0 overflow-y-scroll workspace-scroll divide-y divide-[var(--border-subtle)]">
+              {loadingList ? (
+                <div className="p-3 space-y-2">
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                </div>
+              ) : questions.length === 0 ? (
+                <p className="p-6 text-xs text-[var(--text-secondary)] text-center">
+                  No questions match these filters.
+                </p>
+              ) : (
+                questions.map((q, idx) => {
+                  const isActive = selectedSlug === q.slug;
+                  const isSolved = solvedSlugs.includes(q.slug);
+                  return (
+                    <button
+                      key={q.slug}
+                      type="button"
+                      onClick={() => {
+                        setSelectedSlug(q.slug);
+                        setLeftTab("description");
+                      }}
                       className={cn(
-                        "border text-xs font-semibold",
-                        ACTION_BADGE_COLORS[suggestion.prediction.action]
+                        "w-full text-left px-3 py-2.5 transition flex items-start justify-between gap-2 cursor-pointer",
+                        isActive
+                          ? "bg-[var(--accent-glow)] border-l-2 border-l-[var(--accent-primary)]"
+                          : "hover:bg-[var(--bg-subtle)]"
                       )}
                     >
-                      {suggestion.prediction.action.replaceAll("_", " ")} (
-                      {Math.round(suggestion.prediction.confidence * 100)}%)
-                    </Badge>
-                  )}
-                </div>
-                {suggestion && (
-                  <p className="text-xs text-muted-foreground">
-                    {suggestion.prediction.modelInfo.algorithm} ·{" "}
-                    {Math.round(suggestion.prediction.modelInfo.accuracy * 100)}% test accuracy ·{" "}
-                    {suggestion.prediction.modelInfo.datasetSize} samples
-                  </p>
-                )}
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {loadingSuggest && !suggestion ? (
-                  <Skeleton className="h-32 w-full" />
-                ) : suggestion ? (
-                  <>
-                    <div className="rounded-xl bg-subtle border border-border-subtle p-3.5 space-y-2">
-                      <p className="font-semibold text-sm text-foreground">{suggestion.headline}</p>
-                      <p className="text-xs text-secondary">{suggestion.explanation}</p>
-                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                        <span className="inline-flex items-center gap-1 rounded-md bg-surface text-foreground px-2.5 py-0.5 border border-border-subtle">
-                          <Clock className="h-3 w-3 text-muted" />
-                          Expected ({skillLevel}): {suggestion.expectedMinutes}m
-                        </span>
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 border font-medium",
-                            suggestion.timeRatio >= 3
-                              ? "border-[var(--status-warning)]/40 bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
-                              : "bg-surface text-foreground border-border-subtle"
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                            {idx + 1}.
+                          </span>
+                          {isSolved && (
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)] shrink-0" />
                           )}
-                        >
-                          Time Ratio: {suggestion.timeRatio.toFixed(1)}x
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-surface text-foreground px-2.5 py-0.5 border border-border-subtle">
-                          Gate: {suggestion.masteryGateStatus}
-                        </span>
+                          <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                            {q.title}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1 pl-4">
+                          {q.isStarter && (
+                            <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[var(--accent-glow)] text-[var(--accent-primary)] border border-[var(--accent-primary)]/30">
+                              Start Here
+                            </span>
+                          )}
+                          {q.learningStage && (
+                            <span className="text-[10px] text-[var(--text-muted)]">
+                              {STAGE_LABELS[q.learningStage]}
+                            </span>
+                          )}
+                          <span className="text-[10px] text-[var(--text-secondary)] truncate">
+                            · {q.pattern}
+                          </span>
+                        </div>
+                      </div>
+                      <span
+                        className={cn(
+                          "text-[10px] font-semibold px-1.5 py-0.5 rounded border shrink-0",
+                          DIFFICULTY_PILL[q.difficulty]
+                        )}
+                      >
+                        {q.difficulty}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </aside>
+        )}
+
+        {/* Right 3-Pane LeetCode-Style Split Workspace */}
+        <main className="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5 p-2.5 min-h-0 overflow-hidden">
+          {/* Description | Notes | Reference | ML Mentor */}
+          <section className="lg:col-span-5 flex flex-col min-h-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
+            <div className="shrink-0 flex items-center border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 overflow-x-auto">
+              {(
+                [
+                  { id: "description", label: "Description", icon: FileText },
+                  { id: "notes", label: "Notes", icon: BookOpen },
+                  { id: "reference", label: "Reference", icon: Code2 },
+                  { id: "mentor", label: "ML Mentor", icon: Sparkles },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon;
+                const active = leftTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setLeftTab(tab.id);
+                      if (tab.id === "mentor" && !mentorData && detail) {
+                        requestMentorSuggestion({ openTab: true });
+                      }
+                    }}
+                    className={cn(
+                      "px-3 py-2.5 text-xs font-medium inline-flex items-center gap-1.5 border-b-2 transition whitespace-nowrap cursor-pointer",
+                      active
+                        ? "border-[var(--accent-primary)] text-[var(--accent-primary)] bg-[var(--bg-surface)]"
+                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex-1 min-h-0 overflow-y-auto workspace-scroll p-4 sm:p-5 space-y-4 text-sm">
+              {loadingDetail || !detail ? (
+                <div className="space-y-3">
+                  <Skeleton className="h-7 w-2/3" />
+                  <Skeleton className="h-24 w-full" />
+                  <Skeleton className="h-28 w-full" />
+                </div>
+              ) : leftTab === "description" ? (
+                <>
+                  <div className="space-y-2">
+                    <h1 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] leading-snug">
+                      {detail.question.title}
+                    </h1>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={cn(
+                          "text-[11px] font-semibold px-2.5 py-0.5 rounded-full border",
+                          DIFFICULTY_PILL[detail.question.difficulty]
+                        )}
+                      >
+                        {detail.question.difficulty}
+                      </span>
+                      {detail.question.learningStage && (
+                        <Badge variant="primary">
+                          {STAGE_LABELS[detail.question.learningStage]}
+                        </Badge>
+                      )}
+                      <Badge>{detail.question.topic}</Badge>
+                      {(detail.question.patterns ?? [detail.question.pattern]).slice(0, 3).map((p) => (
+                        <Badge key={p}>{p}</Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  {showHintBox && (
+                    <div className="rounded-xl border border-[var(--status-warning)]/35 bg-[var(--status-warning-bg)] p-3 text-xs space-y-1">
+                      <p className="font-semibold text-[var(--status-warning)] flex items-center gap-1.5">
+                        <Lightbulb className="h-3.5 w-3.5" />
+                        Hint
+                      </p>
+                      <p className="text-[var(--text-secondary)]">
+                        {mentorData?.targetedHint ??
+                          `Use the ${detail.question.pattern} pattern for ${detail.question.topic} and trace a tiny example on paper first.`}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="text-[var(--text-primary)] leading-relaxed text-[13.5px]">
+                    <MarkdownRenderer content={detail.problem.description} />
+                  </div>
+
+                  <div className="space-y-3 pt-1">
+                    {detail.problem.examples.map((ex, i) => (
+                      <div key={i} className="space-y-1">
+                        <p className="text-xs font-bold text-[var(--text-primary)]">
+                          Example {i + 1}:
+                        </p>
+                        <div className="border-l-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] rounded-r-lg px-3 py-2 text-xs font-mono space-y-1 text-[var(--text-primary)]">
+                          <p>
+                            <span className="font-semibold">Input:</span> {ex.input}
+                          </p>
+                          <p>
+                            <span className="font-semibold">Output:</span> {ex.output}
+                          </p>
+                          {ex.explanation && (
+                            <p className="font-sans text-[var(--text-secondary)] pt-0.5">
+                              <span className="font-semibold text-[var(--text-primary)]">
+                                Explanation:
+                              </span>{" "}
+                              {ex.explanation}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="space-y-1.5 pt-1">
+                    <p className="text-xs font-bold text-[var(--text-primary)]">Constraints:</p>
+                    <ul className="list-disc pl-5 space-y-1 text-xs text-[var(--text-secondary)] font-mono">
+                      {detail.problem.constraints.map((c, i) => (
+                        <li key={i}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {detail.question.companyTags?.length > 0 && (
+                    <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
+                      <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
+                        Frequently Asked By
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {detail.question.companyTags.slice(0, 8).map((c) => (
+                          <span
+                            key={c}
+                            className="px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[11px] text-[var(--text-secondary)] capitalize"
+                          >
+                            {c}
+                          </span>
+                        ))}
                       </div>
                     </div>
-
-                    {/* Recommended Next Question */}
-                    {suggestion.recommendedQuestion && (
-                      <div className="rounded-xl border border-border-subtle bg-elevated p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                          <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-                            Recommended Next Question
-                          </p>
-                          <p className="text-sm font-semibold mt-0.5">
-                            {suggestion.recommendedQuestion.title}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {suggestion.recommendedQuestion.topic} ·{" "}
-                            {suggestion.recommendedQuestion.pattern} ·{" "}
-                            {suggestion.recommendedQuestion.difficulty}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          {suggestion.languageNote && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setShowNoteModal((v) => !v)}
-                            >
-                              <BookOpen className="h-3.5 w-3.5 mr-1" />
-                              {language} Notes
-                            </Button>
-                          )}
-                          <Link href={`/dsa-practice/${suggestion.recommendedQuestion.slug}`}>
-                            <Button size="sm">
-                              Solve Here
-                              <Code2 className="h-3.5 w-3.5 ml-1" />
-                            </Button>
-                          </Link>
-                        </div>
+                  )}
+                </>
+              ) : leftTab === "notes" ? (
+                <div className="space-y-3">
+                  {activeNote ? (
+                    <>
+                      <h2 className="text-base font-bold text-[var(--text-primary)]">
+                        {activeNote.title}
+                      </h2>
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                        {activeNote.summary}
+                      </p>
+                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 text-xs text-[var(--text-primary)]">
+                        <MarkdownRenderer content={activeNote.markdown} />
                       </div>
-                    )}
-
-                    {/* Language-aware Note Panel */}
-                    {showNoteModal && suggestion.languageNote && (
-                      <div className="rounded-lg border border-[var(--border-strong)] bg-subtle p-3 space-y-1">
-                        <p className="text-xs font-semibold text-foreground">
-                          {suggestion.languageNote.title}
-                        </p>
-                        <p className="text-xs whitespace-pre-line text-secondary">
-                          {suggestion.languageNote.summary}
+                    </>
+                  ) : (
+                    <p className="text-xs text-[var(--text-secondary)]">No notes found.</p>
+                  )}
+                </div>
+              ) : leftTab === "reference" ? (
+                refSolution ? (
+                  <pre className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-xs font-mono overflow-x-auto text-[var(--text-primary)] leading-relaxed">
+                    {refSolution}
+                  </pre>
+                ) : (
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    No local {language} reference file stored for this problem yet.
+                  </p>
+                )
+              ) : (
+                <div className="space-y-3">
+                  {loadingMentor ? (
+                    <Skeleton className="h-24 w-full" />
+                  ) : mentorData ? (
+                    <>
+                      <div className="rounded-xl border border-[var(--accent-primary)]/35 bg-[var(--accent-glow)] p-3.5 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-sm font-bold text-[var(--text-primary)]">
+                            {mentorData.headline}
+                          </p>
+                          <Badge variant="primary">
+                            {mentorData.prediction.action.replaceAll("_", " ")} (
+                            {Math.round(mentorData.prediction.confidence * 100)}%)
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          {mentorData.explanation}
                         </p>
                       </div>
-                    )}
 
-                    {/* Dynamic Remedial Detour Pack */}
-                    {suggestion.remedialDetourPack.length > 0 && (
-                      <div className="rounded-lg border border-[var(--status-warning)]/30 bg-[var(--status-warning-bg)] p-3 space-y-2">
-                        <p className="text-xs font-semibold text-[var(--status-warning)] flex items-center gap-1.5">
-                          <AlertTriangle className="h-3.5 w-3.5" />
-                          Dynamic Remedial Detour Pack (Added Above Stuck Question)
-                        </p>
+                      {mentorData.recommendedQuestion && (
+                        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-[10px] font-semibold uppercase text-[var(--text-muted)]">
+                              Next In Same Pattern
+                            </p>
+                            <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                              {mentorData.recommendedQuestion.title}
+                            </p>
+                          </div>
+                          <Button
+                            size="sm"
+                            onClick={() => {
+                              setSelectedSlug(mentorData.recommendedQuestion!.slug);
+                              setLeftTab("description");
+                            }}
+                          >
+                            Load
+                          </Button>
+                        </div>
+                      )}
+
+                      {mentorData.remedialDetourPack.length > 0 && (
                         <div className="space-y-1.5">
-                          {suggestion.remedialDetourPack.map((item, idx) => (
+                          <p className="text-xs font-semibold text-[var(--status-warning)] flex items-center gap-1.5">
+                            <AlertTriangle className="h-3.5 w-3.5" />
+                            Remedial Detour Pack
+                          </p>
+                          {mentorData.remedialDetourPack.map((item, idx) => (
                             <div
-                              key={`${item.kind}-${item.refSlug}-${idx}`}
-                              className="flex items-start justify-between gap-2 rounded bg-background/80 p-2 border text-xs"
+                              key={`${item.kind}-${idx}`}
+                              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-base)] p-2.5 flex items-start justify-between gap-2 text-xs"
                             >
                               <div className="flex items-start gap-2">
-                                {item.kind === "QUESTION" && (
-                                  <Code2 className="h-3.5 w-3.5 mt-0.5 text-emerald-500 shrink-0" />
-                                )}
-                                {item.kind === "NOTE" && (
-                                  <BookOpen className="h-3.5 w-3.5 mt-0.5 text-blue-500 shrink-0" />
-                                )}
-                                {item.kind === "HINT" && (
-                                  <Lightbulb className="h-3.5 w-3.5 mt-0.5 text-amber-500 shrink-0" />
-                                )}
-                                {item.kind === "COURSE" && (
-                                  <GraduationCap className="h-3.5 w-3.5 mt-0.5 text-purple-500 shrink-0" />
+                                {item.kind === "COURSE" ? (
+                                  <GraduationCap className="h-3.5 w-3.5 mt-0.5 text-[var(--accent-primary)] shrink-0" />
+                                ) : item.kind === "NOTE" ? (
+                                  <BookOpen className="h-3.5 w-3.5 mt-0.5 text-[var(--status-info)] shrink-0" />
+                                ) : item.kind === "HINT" ? (
+                                  <Lightbulb className="h-3.5 w-3.5 mt-0.5 text-[var(--status-warning)] shrink-0" />
+                                ) : (
+                                  <Code2 className="h-3.5 w-3.5 mt-0.5 text-[var(--status-success)] shrink-0" />
                                 )}
                                 <div>
-                                  <p className="font-medium">
-                                    [{item.kind}] {item.title}
-                                  </p>
-                                  <p className="text-muted-foreground">{item.reason}</p>
+                                  <p className="font-medium text-[var(--text-primary)]">{item.title}</p>
+                                  <p className="text-[var(--text-secondary)]">{item.reason}</p>
                                 </div>
                               </div>
-                              {item.url && item.kind === "COURSE" && (
-                                <Link href={item.url} className="text-primary underline shrink-0">
-                                  Open
-                                </Link>
-                              )}
                               {item.kind === "QUESTION" && (
-                                <Link
-                                  href={`/dsa-practice/${item.refSlug}`}
-                                  className="text-[var(--accent-primary)] underline shrink-0"
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedSlug(item.refSlug);
+                                    setLeftTab("description");
+                                  }}
+                                  className="text-[var(--accent-primary)] font-semibold underline shrink-0 cursor-pointer"
                                 >
-                                  Try Here
+                                  Open
+                                </button>
+                              )}
+                              {item.kind === "COURSE" && item.url && (
+                                <Link href={item.url} className="text-[var(--accent-primary)] font-semibold underline shrink-0">
+                                  View
                                 </Link>
                               )}
                             </div>
                           ))}
                         </div>
-                      </div>
-                    )}
-
-                    {/* Explainable Decision Path */}
-                    <div className="space-y-1.5">
-                      <p className="text-xs font-semibold flex items-center gap-1.5 text-muted">
-                        <GitBranch className="h-3.5 w-3.5" />
-                        Why? (Exact Decision Tree Path)
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {suggestion.prediction.decisionPath.map((step, i) => (
-                          <span
-                            key={i}
-                            className="text-[11px] rounded-md bg-subtle text-foreground border border-border-subtle px-2 py-0.5 font-mono"
-                          >
-                            {step}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Feedback Actions */}
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      <Button size="sm" onClick={() => handleFeedback(true, true)}>
-                        <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" />
-                        Mark Current Solved
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setGaveUpOrSkipped(true);
-                          setConsecutiveFailures((c) => Math.max(2, c + 1));
-                          requestSuggestion({ gaveUpOrSkipped: true });
-                        }}
-                      >
-                        I&apos;m Stuck (Insert Detour)
-                      </Button>
-                    </div>
-                  </>
-                ) : null}
-              </CardContent>
-            </Card>
-
-            {/* Clean Study Focus Card for the Selected Problem */}
-            {selectedQuestion && (
-              <Card>
-                <CardHeader className="pb-3">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="space-y-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                        Currently Studying
-                      </p>
-                      <CardTitle className="text-lg">
-                        {selectedQuestion.title}
-                      </CardTitle>
-                      <p className="text-xs text-muted">
-                        {selectedQuestion.topic} · {selectedQuestion.pattern}
-                        {selectedQuestion.acceptanceRate
-                          ? ` · ${selectedQuestion.acceptanceRate}% acceptance`
-                          : ""}
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "text-xs font-semibold px-2.5 py-1 rounded-full shrink-0",
-                        DIFFICULTY_STYLES[selectedQuestion.difficulty]
                       )}
-                    >
-                      {selectedQuestion.difficulty}
-                    </span>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {selectedQuestion.companyTags?.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-xs text-muted mr-1">Asked by:</span>
-                      {selectedQuestion.companyTags.slice(0, 6).map((c) => (
-                        <Badge key={c} variant="default" className="capitalize text-[11px]">
-                          {c}
-                        </Badge>
-                      ))}
+
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1">
+                          <GitBranch className="h-3 w-3" />
+                          Decision Tree Path
+                        </p>
+                        <div className="flex flex-wrap gap-1">
+                          {mentorData.prediction.decisionPath.map((step, i) => (
+                            <span
+                              key={i}
+                              className="text-[11px] rounded bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[var(--text-primary)]"
+                            >
+                              {step}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-center py-6 space-y-2">
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        Run/Submit code or click below to see your personalized Decision Tree next step.
+                      </p>
+                      <Button size="sm" onClick={() => requestMentorSuggestion({ openTab: true })}>
+                        Get Mentor Suggestion
+                      </Button>
                     </div>
                   )}
+                </div>
+              )}
+            </div>
+          </section>
 
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <Link href={`/dsa-practice/${selectedQuestion.slug}`}>
-                      <Button size="sm">
-                        Open Workspace
-                        <Code2 className="h-3.5 w-3.5 ml-1" />
-                      </Button>
-                    </Link>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleFeedback(true, true)}
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" />
-                      Mark Solved
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => {
-                        setGaveUpOrSkipped(true);
-                        setConsecutiveFailures((c) => Math.max(2, c + 1));
-                        setHintsUsedOnCurrent((h) => h + 1);
-                        requestSuggestion({ gaveUpOrSkipped: true });
-                      }}
-                    >
-                      <Lightbulb className="h-3.5 w-3.5 mr-1.5" />
-                      Need Help / Stuck
-                    </Button>
+          {/* Code Editor (top) + Testcase / Test Result (bottom) */}
+          <section className="lg:col-span-7 flex flex-col gap-2.5 min-h-0">
+            <div className="flex-[1.35] min-h-0 flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
+              <div className="shrink-0 flex items-center justify-between gap-2 px-3 py-1.5 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <Code2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
+                    Code
+                  </span>
+                  <select
+                    aria-label="Language"
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value as PracticeLanguage)}
+                    className="h-7 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 text-xs font-medium text-[var(--text-primary)]"
+                  >
+                    <option value="PYTHON">Python 3</option>
+                    <option value="CPP">C++ 17</option>
+                    <option value="JAVASCRIPT">JavaScript</option>
+                  </select>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    title="Reset starter code"
+                    onClick={() => {
+                      if (!detail) return;
+                      const starter =
+                        language === "PYTHON"
+                          ? detail.problem.starterCode.python
+                          : language === "CPP"
+                            ? detail.problem.starterCode.cpp
+                            : detail.problem.starterCode.javascript;
+                      setCodeByLang((prev) => ({ ...prev, [language]: starter }));
+                    }}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={Boolean(running) || !detail}
+                    onClick={() => handleEvaluate("RUN")}
+                  >
+                    {running === "RUN" ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <Play className="h-3.5 w-3.5 mr-1" />}
+                    Run
+                  </Button>
+                  <Button
+                    size="sm"
+                    disabled={Boolean(running) || !detail}
+                    onClick={() => handleEvaluate("SUBMIT")}
+                  >
+                    {running === "SUBMIT" ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <Send className="h-3.5 w-3.5 mr-1" />}
+                    Submit
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex-1 min-h-0">
+                <MonacoEditor
+                  height="100%"
+                  language={monacoLang}
+                  theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
+                  value={codeByLang[language]}
+                  onChange={(val) =>
+                    setCodeByLang((prev) => ({ ...prev, [language]: val ?? "" }))
+                  }
+                  options={{
+                    fontSize: 13.5,
+                    minimap: { enabled: false },
+                    scrollBeyondLastLine: false,
+                    automaticLayout: true,
+                    padding: { top: 10, bottom: 10 },
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="flex-1 min-h-[180px] flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
+              <div className="shrink-0 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 px-2">
+                <div className="flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => setBottomTab("testcase")}
+                    className={cn(
+                      "px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer",
+                      bottomTab === "testcase"
+                        ? "border-[var(--accent-primary)] text-[var(--accent-primary)] bg-[var(--bg-surface)]"
+                        : "border-transparent text-[var(--text-secondary)]"
+                    )}
+                  >
+                    Testcase
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBottomTab("result")}
+                    className={cn(
+                      "px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer",
+                      bottomTab === "result"
+                        ? "border-[var(--accent-primary)] text-[var(--accent-primary)] bg-[var(--bg-surface)]"
+                        : "border-transparent text-[var(--text-secondary)]"
+                    )}
+                  >
+                    Test Result
+                  </button>
+                </div>
+                {result && (
+                  <div className="flex items-center gap-1.5 pr-1">
+                    <Badge variant={result.verdict === "ACCEPTED" ? "success" : "error"}>
+                      {result.verdict} ({result.passedTests}/{result.totalTests})
+                    </Badge>
+                    {result.telemetry.detectedErrorType !== "NONE" && (
+                      <Badge variant="warning">{result.telemetry.detectedErrorType}</Badge>
+                    )}
                   </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
-        </div>
-      </PageContainer>
-    </MotionPage>
+                )}
+              </div>
+
+              <div className="flex-1 min-h-0 overflow-y-auto workspace-scroll p-3 text-xs space-y-2.5">
+                {bottomTab === "testcase" ? (
+                  sampleCases.length > 0 ? (
+                    <>
+                      <div className="flex flex-wrap gap-1.5">
+                        {sampleCases.map((_, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActiveCaseIdx(idx)}
+                            className={cn(
+                              "px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer",
+                              activeCaseIdx === idx
+                                ? "bg-[var(--bg-subtle)] border-[var(--border-strong)] text-[var(--text-primary)]"
+                                : "border-transparent text-[var(--text-secondary)]"
+                            )}
+                          >
+                            Case {idx + 1}
+                          </button>
+                        ))}
+                      </div>
+                      {activeCase && (
+                        <div className="space-y-2 font-mono">
+                          <div>
+                            <p className="font-sans text-[11px] text-[var(--text-muted)] mb-0.5">Input =</p>
+                            <div className="rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-3 py-1.5">
+                              {activeCase.input}
+                            </div>
+                          </div>
+                          <div>
+                            <p className="font-sans text-[11px] text-[var(--text-muted)] mb-0.5">Expected Output =</p>
+                            <div className="rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-3 py-1.5">
+                              {activeCase.expectedOutput}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <p className="text-[var(--text-secondary)]">Select a problem to view test cases.</p>
+                  )
+                ) : running ? (
+                  <div className="flex items-center justify-center h-full gap-2 text-[var(--text-secondary)]">
+                    <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-primary)]" />
+                    Evaluating code & updating ML mentor...
+                  </div>
+                ) : !result ? (
+                  <p className="text-[var(--text-secondary)] text-center py-6">You must run your code first.</p>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[var(--text-secondary)]">{result.feedbackSummary}</p>
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                        {result.telemetry.actualTimeMinutes}m / {result.telemetry.expectedMinutes}m ({result.telemetry.timeRatio.toFixed(1)}x)
+                      </span>
+                    </div>
+                    {result.stderr && (
+                      <pre className="rounded-lg border border-[var(--status-error)]/30 bg-[var(--status-error-bg)] p-2 text-[var(--status-error)] font-mono overflow-x-auto">
+                        {result.stderr}
+                      </pre>
+                    )}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {result.testResults.map((t, i) => (
+                        <div
+                          key={i}
+                          className={cn(
+                            "rounded-lg border p-2 font-mono",
+                            t.passed
+                              ? "border-[var(--status-success)]/30 bg-[var(--status-success-bg)]"
+                              : "border-[var(--status-error)]/30 bg-[var(--status-error-bg)]"
+                          )}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold">{t.isHidden ? `Hidden #${i + 1}` : `Case ${i + 1}`}</span>
+                            {t.passed ? <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" /> : <XCircle className="h-3.5 w-3.5 text-[var(--status-error)]" />}
+                          </div>
+                          {!t.isHidden && (
+                            <p className="text-[11px]">Exp: {t.expectedOutput} · Got: {t.actualOutput}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    {result.suggestion.recommendedQuestion && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--accent-primary)]/30 bg-[var(--accent-glow)] px-3 py-1.5">
+                        <span className="font-medium">ML Next: {result.suggestion.headline}</span>
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            setSelectedSlug(result.suggestion.recommendedQuestion!.slug);
+                            setLeftTab("description");
+                          }}
+                        >
+                          Load: {result.suggestion.recommendedQuestion.title}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default function DsaPracticePage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-sm text-[var(--text-secondary)]">Loading practice workspace...</div>}>
+      <DsaPracticeInner />
+    </React.Suspense>
   );
 }

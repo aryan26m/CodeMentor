@@ -4,14 +4,17 @@ import {
   predictSuggestionAction,
   type SuggestionPrediction,
 } from "@/new-ml/suggestion-tree/predict-suggestion";
-import type {
-  DsaTrackType,
-  ErrorType,
-  PracticeLanguage,
-  PracticeMode,
-  SkillLevel,
-  SuggestionAction,
-  SuggestionFeatures,
+import {
+  STAGE_MAP,
+  encodePatternToCode,
+  type DsaTrackType,
+  type ErrorType,
+  type LearningStage,
+  type PracticeLanguage,
+  type PracticeMode,
+  type SkillLevel,
+  type SuggestionAction,
+  type SuggestionFeatures,
 } from "@/new-ml/suggestion-tree/types";
 import {
   computeTimeRatio,
@@ -27,9 +30,14 @@ export interface CatalogQuestion {
   track: DsaTrackType;
   supportedLanguages: PracticeLanguage[];
   difficulty: DifficultyLevel;
+  learningStage?: LearningStage;
+  orderRank?: number;
+  isStarter?: boolean;
   topic: string;
   pattern: string;
+  patterns?: string[];
   acceptanceRate?: number;
+  companyFrequency?: number;
   sheetTags: string[];
   sheetOrder?: Record<string, number>;
   companyTags: string[];
@@ -111,6 +119,8 @@ export interface BuildSuggestionInput {
   track: DsaTrackType;
   language: PracticeLanguage;
   topic: string;
+  pattern?: string;
+  learningStage?: LearningStage;
   sheetTag?: string;
   currentQuestionSlug?: string;
   currentDifficulty?: DifficultyLevel;
@@ -176,6 +186,9 @@ export function buildSuggestion(input: BuildSuggestionInput): SuggestionEngineRe
     hintsUsedOnCurrent: input.hintsUsedOnCurrent,
     daysSinceLastSolved: input.daysSinceLastSolved,
     solvedWithHeavyHints: input.solvedWithHeavyHints ? 1 : 0,
+    patternCode: encodePatternToCode(input.pattern),
+    stageIndex: STAGE_MAP[input.learningStage ?? (input.skillLevel === "BEGINNER" ? "BEGINNER" : input.skillLevel === "ADVANCED" ? "ADVANCED" : "INTERMEDIATE")],
+    patternMasteryScore: input.topicMasteryScore,
   };
 
   const prediction = predictSuggestionAction(features);
@@ -216,25 +229,30 @@ export function buildSuggestion(input: BuildSuggestionInput): SuggestionEngineRe
     ranked = [...activePool].sort((a, b) => {
       const sheetBoostA = input.sheetTag && a.sheetTags.includes(input.sheetTag) ? 1 : 0;
       const sheetBoostB = input.sheetTag && b.sheetTags.includes(input.sheetTag) ? 1 : 0;
+      const rankA = a.orderRank ?? 9999;
+      const rankB = b.orderRank ?? 9999;
+      const samePatA = input.pattern && (a.pattern === input.pattern || a.patterns?.includes(input.pattern)) ? 1 : 0;
+      const samePatB = input.pattern && (b.pattern === input.pattern || b.patterns?.includes(input.pattern)) ? 1 : 0;
 
       if (prediction.action === "SOLVE_EASIER_FOUNDATION") {
-        return difficultyRank(a.difficulty) - difficultyRank(b.difficulty) || sheetBoostB - sheetBoostA;
+        const begA = a.learningStage === "BEGINNER" ? 1 : 0;
+        const begB = b.learningStage === "BEGINNER" ? 1 : 0;
+        return begB - begA || difficultyRank(a.difficulty) - difficultyRank(b.difficulty) || rankA - rankB;
       }
       if (prediction.action === "STEP_UP_CHALLENGE") {
         return (
           sheetBoostB - sheetBoostA ||
-          difficultyRank(b.difficulty) - difficultyRank(a.difficulty)
+          difficultyRank(b.difficulty) - difficultyRank(a.difficulty) ||
+          rankA - rankB
         );
       }
       if (prediction.action === "PRACTICE_OPTIMIZATION_VARIANT") {
         const optA = a.errorFocusTags.includes("TLE_COMPLEXITY") ? 1 : 0;
         const optB = b.errorFocusTags.includes("TLE_COMPLEXITY") ? 1 : 0;
-        return optB - optA || sheetBoostB - sheetBoostA;
+        return optB - optA || samePatB - samePatA || rankA - rankB;
       }
-      // SOLVE_SIMILAR_PATTERN / READ_CONCEPT_NOTES
-      const diffGapA = Math.abs(difficultyRank(a.difficulty) - difficultyRank(currentDiff));
-      const diffGapB = Math.abs(difficultyRank(b.difficulty) - difficultyRank(currentDiff));
-      return diffGapA - diffGapB || sheetBoostB - sheetBoostA;
+      // SOLVE_SIMILAR_PATTERN / READ_CONCEPT_NOTES -> prefer same pattern, then Beginner-to-Pro orderRank
+      return samePatB - samePatA || rankA - rankB || sheetBoostB - sheetBoostA;
     });
   }
 

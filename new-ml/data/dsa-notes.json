@@ -3,37 +3,37 @@
     "slug": "note-arrays",
     "title": "Arrays — Concept & Pattern Guide",
     "topic": "Arrays",
-    "pattern": "HashMap",
+    "pattern": "Two Pointers",
     "language": "ALL",
-    "summary": "Use frequency maps or prefix sums to reduce O(n^2) array scans down to O(n).",
-    "markdown": "## Arrays Core Concept\n\nUse frequency maps or prefix sums to reduce O(n^2) array scans down to O(n).\n\n### Language Quick Tips\n- **Python:** Use `dict` / `collections.Counter` / `enumerate(nums)` and watch out for negative indexing mistakes.\n- **C++:** Use `unordered_map<int, int>` and check `mp.find(x) != mp.end()` before reading values to avoid accidental inserts.\n- **JavaScript:** Prefer `new Map()` over plain objects for integer keys and watch out for `.sort()` sorting lexicographically by default.\n"
+    "summary": "Start with single-pass loops, then learn Hash Table lookups, Two Pointers, Prefix Sums, and Sliding Window to drop O(n^2) to O(n).",
+    "markdown": "## Arrays Core Concept\n\nStart with single-pass loops, then learn Hash Table lookups, Two Pointers, Prefix Sums, and Sliding Window to drop O(n^2) to O(n).\n\n### Language Tips\n- **Python:** Use `enumerate(nums)`, slicing carefully, and `dict` for O(1) lookups.\n- **C++:** Use `vector<int>` with bounds checks and `unordered_map` for frequency counting.\n- **JavaScript:** Prefer `new Map()` over plain objects for integer keys and pass numeric comparators to `.sort()`.\n"
   },
   {
     "slug": "note-arrays-python",
-    "title": "Arrays in Python — Syntax & Pitfalls",
+    "title": "Arrays in Python",
     "topic": "Arrays",
-    "pattern": "HashMap",
+    "pattern": "Two Pointers",
     "language": "PYTHON",
-    "summary": "Use `dict` / `collections.Counter` / `enumerate(nums)` and watch out for negative indexing mistakes.",
-    "markdown": "## Arrays (Python)\n\nUse frequency maps or prefix sums to reduce O(n^2) array scans down to O(n).\n\n### Python Tip\nUse `dict` / `collections.Counter` / `enumerate(nums)` and watch out for negative indexing mistakes.\n"
+    "summary": "Use `enumerate(nums)`, slicing carefully, and `dict` for O(1) lookups.",
+    "markdown": "## Arrays (Python)\n\nStart with single-pass loops, then learn Hash Table lookups, Two Pointers, Prefix Sums, and Sliding Window to drop O(n^2) to O(n).\n\n### Tip\nUse `enumerate(nums)`, slicing carefully, and `dict` for O(1) lookups.\n"
   },
   {
     "slug": "note-arrays-cpp",
-    "title": "Arrays in C++ — Syntax & Pitfalls",
+    "title": "Arrays in C++",
     "topic": "Arrays",
-    "pattern": "HashMap",
+    "pattern": "Two Pointers",
     "language": "CPP",
-    "summary": "Use `unordered_map<int, int>` and check `mp.find(x) != mp.end()` before reading values to avoid accidental inserts.",
-    "markdown": "## Arrays (C++)\n\nUse frequency maps or prefix sums to reduce O(n^2) array scans down to O(n).\n\n### C++ Tip\nUse `unordered_map<int, int>` and check `mp.find(x) != mp.end()` before reading values to avoid accidental inserts.\n"
+    "summary": "Use `vector<int>` with bounds checks and `unordered_map` for frequency counting.",
+    "markdown": "## Arrays (C++)\n\nStart with single-pass loops, then learn Hash Table lookups, Two Pointers, Prefix Sums, and Sliding Window to drop O(n^2) to O(n).\n\n### Tip\nUse `vector<int>` with bounds checks and `unordered_map` for frequency counting.\n"
   },
   {
     "slug": "note-arrays-js",
-    "title": "Arrays in JavaScript — Syntax & Pitfalls",
+    "title": "Arrays in JavaScript",
     "topic": "Arrays",
-    "pattern": "HashMap",
+    "pattern": "Two Pointers",
     "language": "JAVASCRIPT",
-    "summary": "Prefer `new Map()` over plain objects for integer keys and watch out for `.sort()` sorting lexicographically by default.",
-    "markdown": "## Arrays (JavaScript)\n\nUse frequency maps or prefix sums to reduce O(n^2) array scans down to O(n).\n\n### JavaScript Tip\nPrefer `new Map()` over plain objects for integer keys and watch out for `.sort()` sorting lexicographically by default.\n"
+    "summary": "Prefer `new Map()` over plain objects for integer keys and pass numeric comparators to `.sort()`.",
+    "markdown": "## Arrays (JavaScript)\n\nStart with single-pass loops, then learn Hash Table lookups, Two Pointers, Prefix Sums, and Sliding Window to drop O(n^2) to O(n).\n\n### Tip\nPrefer `new Map()` over plain objects for integer keys and pass numeric comparators to `.sort()`.\n"
   },
   {
     "slug": "note-strings",
@@ -41,215 +41,71 @@
     "topic": "Strings",
     "pattern": "Sliding Window",
     "language": "ALL",
-    "summary": "Maintain a left/right pointer window and expand/shrink to avoid rebuilding substrings.",
-    "markdown": "## Strings Core Concept\n\nMaintain a left/right pointer window and expand/shrink to avoid rebuilding substrings.\n\n### Language Quick Tips\n- **Python:** Strings are immutable in Python — build with a `list` and `''.join(...)` instead of `s += ch` inside loops.\n- **C++:** Use `std::string` indexing safely and prefer `size_t` / `int` bounds checks before comparing.\n- **JavaScript:** Use array join or pointer indices; avoid repeated `slice()` inside hot loops.\n"
+    "summary": "Most string problems combine frequency counting, Two Pointers, or Sliding Window.",
+    "markdown": "## Strings Core Concept\n\nMost string problems combine frequency counting, Two Pointers, or Sliding Window.\n\n### Language Tips\n- **Python:** Build strings via `''.join(list)` instead of `+=` inside loops.\n- **C++:** Use `std::string` and check index bounds before accessing `s[i]`.\n- **JavaScript:** Avoid repeated string concatenation or `.slice()` in tight loops.\n"
   },
   {
     "slug": "note-strings-python",
-    "title": "Strings in Python — Syntax & Pitfalls",
+    "title": "Strings in Python",
     "topic": "Strings",
     "pattern": "Sliding Window",
     "language": "PYTHON",
-    "summary": "Strings are immutable in Python — build with a `list` and `''.join(...)` instead of `s += ch` inside loops.",
-    "markdown": "## Strings (Python)\n\nMaintain a left/right pointer window and expand/shrink to avoid rebuilding substrings.\n\n### Python Tip\nStrings are immutable in Python — build with a `list` and `''.join(...)` instead of `s += ch` inside loops.\n"
+    "summary": "Build strings via `''.join(list)` instead of `+=` inside loops.",
+    "markdown": "## Strings (Python)\n\nMost string problems combine frequency counting, Two Pointers, or Sliding Window.\n\n### Tip\nBuild strings via `''.join(list)` instead of `+=` inside loops.\n"
   },
   {
     "slug": "note-strings-cpp",
-    "title": "Strings in C++ — Syntax & Pitfalls",
+    "title": "Strings in C++",
     "topic": "Strings",
     "pattern": "Sliding Window",
     "language": "CPP",
-    "summary": "Use `std::string` indexing safely and prefer `size_t` / `int` bounds checks before comparing.",
-    "markdown": "## Strings (C++)\n\nMaintain a left/right pointer window and expand/shrink to avoid rebuilding substrings.\n\n### C++ Tip\nUse `std::string` indexing safely and prefer `size_t` / `int` bounds checks before comparing.\n"
+    "summary": "Use `std::string` and check index bounds before accessing `s[i]`.",
+    "markdown": "## Strings (C++)\n\nMost string problems combine frequency counting, Two Pointers, or Sliding Window.\n\n### Tip\nUse `std::string` and check index bounds before accessing `s[i]`.\n"
   },
   {
     "slug": "note-strings-js",
-    "title": "Strings in JavaScript — Syntax & Pitfalls",
+    "title": "Strings in JavaScript",
     "topic": "Strings",
     "pattern": "Sliding Window",
     "language": "JAVASCRIPT",
-    "summary": "Use array join or pointer indices; avoid repeated `slice()` inside hot loops.",
-    "markdown": "## Strings (JavaScript)\n\nMaintain a left/right pointer window and expand/shrink to avoid rebuilding substrings.\n\n### JavaScript Tip\nUse array join or pointer indices; avoid repeated `slice()` inside hot loops.\n"
+    "summary": "Avoid repeated string concatenation or `.slice()` in tight loops.",
+    "markdown": "## Strings (JavaScript)\n\nMost string problems combine frequency counting, Two Pointers, or Sliding Window.\n\n### Tip\nAvoid repeated string concatenation or `.slice()` in tight loops.\n"
   },
   {
-    "slug": "note-dynamic-programming",
-    "title": "Dynamic Programming — Concept & Pattern Guide",
-    "topic": "Dynamic Programming",
-    "pattern": "Dynamic Programming",
+    "slug": "note-hashing",
+    "title": "Hashing — Concept & Pattern Guide",
+    "topic": "Hashing",
+    "pattern": "Hash Table",
     "language": "ALL",
-    "summary": "Define the state clearly, write the recurrence relation, then memoize before tabulating.",
-    "markdown": "## Dynamic Programming Core Concept\n\nDefine the state clearly, write the recurrence relation, then memoize before tabulating.\n\n### Language Quick Tips\n- **Python:** Use `@lru_cache(None)` or a 2D list `[[0]*m for _ in range(n)]` (never `[[0]*m]*n` which shares row references!).\n- **C++:** Initialize `vector<vector<int>> dp(n, vector<int>(m, -1))` and guard against integer overflow using `long long`.\n- **JavaScript:** Use `Array.from({ length: n }, () => Array(m).fill(-1))` so rows are independent.\n"
+    "summary": "Trade O(n) space for O(1) average lookup to avoid nested loops.",
+    "markdown": "## Hashing Core Concept\n\nTrade O(n) space for O(1) average lookup to avoid nested loops.\n\n### Language Tips\n- **Python:** Use `set()` and `collections.Counter` instead of `x in list`.\n- **C++:** Use `unordered_set` / `unordered_map` and check `.count(x)` before indexing.\n- **JavaScript:** Prefer `Set` and `Map` over repeated `Array.includes()`.\n"
   },
   {
-    "slug": "note-dynamic-programming-python",
-    "title": "Dynamic Programming in Python — Syntax & Pitfalls",
-    "topic": "Dynamic Programming",
-    "pattern": "Dynamic Programming",
+    "slug": "note-hashing-python",
+    "title": "Hashing in Python",
+    "topic": "Hashing",
+    "pattern": "Hash Table",
     "language": "PYTHON",
-    "summary": "Use `@lru_cache(None)` or a 2D list `[[0]*m for _ in range(n)]` (never `[[0]*m]*n` which shares row references!).",
-    "markdown": "## Dynamic Programming (Python)\n\nDefine the state clearly, write the recurrence relation, then memoize before tabulating.\n\n### Python Tip\nUse `@lru_cache(None)` or a 2D list `[[0]*m for _ in range(n)]` (never `[[0]*m]*n` which shares row references!).\n"
+    "summary": "Use `set()` and `collections.Counter` instead of `x in list`.",
+    "markdown": "## Hashing (Python)\n\nTrade O(n) space for O(1) average lookup to avoid nested loops.\n\n### Tip\nUse `set()` and `collections.Counter` instead of `x in list`.\n"
   },
   {
-    "slug": "note-dynamic-programming-cpp",
-    "title": "Dynamic Programming in C++ — Syntax & Pitfalls",
-    "topic": "Dynamic Programming",
-    "pattern": "Dynamic Programming",
+    "slug": "note-hashing-cpp",
+    "title": "Hashing in C++",
+    "topic": "Hashing",
+    "pattern": "Hash Table",
     "language": "CPP",
-    "summary": "Initialize `vector<vector<int>> dp(n, vector<int>(m, -1))` and guard against integer overflow using `long long`.",
-    "markdown": "## Dynamic Programming (C++)\n\nDefine the state clearly, write the recurrence relation, then memoize before tabulating.\n\n### C++ Tip\nInitialize `vector<vector<int>> dp(n, vector<int>(m, -1))` and guard against integer overflow using `long long`.\n"
+    "summary": "Use `unordered_set` / `unordered_map` and check `.count(x)` before indexing.",
+    "markdown": "## Hashing (C++)\n\nTrade O(n) space for O(1) average lookup to avoid nested loops.\n\n### Tip\nUse `unordered_set` / `unordered_map` and check `.count(x)` before indexing.\n"
   },
   {
-    "slug": "note-dynamic-programming-js",
-    "title": "Dynamic Programming in JavaScript — Syntax & Pitfalls",
-    "topic": "Dynamic Programming",
-    "pattern": "Dynamic Programming",
+    "slug": "note-hashing-js",
+    "title": "Hashing in JavaScript",
+    "topic": "Hashing",
+    "pattern": "Hash Table",
     "language": "JAVASCRIPT",
-    "summary": "Use `Array.from({ length: n }, () => Array(m).fill(-1))` so rows are independent.",
-    "markdown": "## Dynamic Programming (JavaScript)\n\nDefine the state clearly, write the recurrence relation, then memoize before tabulating.\n\n### JavaScript Tip\nUse `Array.from({ length: n }, () => Array(m).fill(-1))` so rows are independent.\n"
-  },
-  {
-    "slug": "note-linked-list",
-    "title": "Linked List — Concept & Pattern Guide",
-    "topic": "Linked List",
-    "pattern": "Linked List Pointers",
-    "language": "ALL",
-    "summary": "Use dummy head nodes and fast/slow pointers to eliminate edge-case null crashes.",
-    "markdown": "## Linked List Core Concept\n\nUse dummy head nodes and fast/slow pointers to eliminate edge-case null crashes.\n\n### Language Quick Tips\n- **Python:** Always check `while fast and fast.next:` before accessing `fast.next.next`.\n- **C++:** Guard every `->next` dereference with `if (node != nullptr)` to prevent segmentation faults.\n- **JavaScript:** Check `curr !== null && curr.next !== null` before swapping references.\n"
-  },
-  {
-    "slug": "note-linked-list-python",
-    "title": "Linked List in Python — Syntax & Pitfalls",
-    "topic": "Linked List",
-    "pattern": "Linked List Pointers",
-    "language": "PYTHON",
-    "summary": "Always check `while fast and fast.next:` before accessing `fast.next.next`.",
-    "markdown": "## Linked List (Python)\n\nUse dummy head nodes and fast/slow pointers to eliminate edge-case null crashes.\n\n### Python Tip\nAlways check `while fast and fast.next:` before accessing `fast.next.next`.\n"
-  },
-  {
-    "slug": "note-linked-list-cpp",
-    "title": "Linked List in C++ — Syntax & Pitfalls",
-    "topic": "Linked List",
-    "pattern": "Linked List Pointers",
-    "language": "CPP",
-    "summary": "Guard every `->next` dereference with `if (node != nullptr)` to prevent segmentation faults.",
-    "markdown": "## Linked List (C++)\n\nUse dummy head nodes and fast/slow pointers to eliminate edge-case null crashes.\n\n### C++ Tip\nGuard every `->next` dereference with `if (node != nullptr)` to prevent segmentation faults.\n"
-  },
-  {
-    "slug": "note-linked-list-js",
-    "title": "Linked List in JavaScript — Syntax & Pitfalls",
-    "topic": "Linked List",
-    "pattern": "Linked List Pointers",
-    "language": "JAVASCRIPT",
-    "summary": "Check `curr !== null && curr.next !== null` before swapping references.",
-    "markdown": "## Linked List (JavaScript)\n\nUse dummy head nodes and fast/slow pointers to eliminate edge-case null crashes.\n\n### JavaScript Tip\nCheck `curr !== null && curr.next !== null` before swapping references.\n"
-  },
-  {
-    "slug": "note-trees",
-    "title": "Trees — Concept & Pattern Guide",
-    "topic": "Trees",
-    "pattern": "DFS / BFS",
-    "language": "ALL",
-    "summary": "Choose recursive DFS for path/height problems and queue-based BFS for level-order traversals.",
-    "markdown": "## Trees Core Concept\n\nChoose recursive DFS for path/height problems and queue-based BFS for level-order traversals.\n\n### Language Quick Tips\n- **Python:** Use `collections.deque` for O(1) `popleft()` in BFS instead of `list.pop(0)`.\n- **C++:** Use `std::queue<TreeNode*>` for BFS and pass accumulators by reference in DFS.\n- **JavaScript:** Avoid `array.shift()` in very large BFS queues; track a `head` pointer index.\n"
-  },
-  {
-    "slug": "note-trees-python",
-    "title": "Trees in Python — Syntax & Pitfalls",
-    "topic": "Trees",
-    "pattern": "DFS / BFS",
-    "language": "PYTHON",
-    "summary": "Use `collections.deque` for O(1) `popleft()` in BFS instead of `list.pop(0)`.",
-    "markdown": "## Trees (Python)\n\nChoose recursive DFS for path/height problems and queue-based BFS for level-order traversals.\n\n### Python Tip\nUse `collections.deque` for O(1) `popleft()` in BFS instead of `list.pop(0)`.\n"
-  },
-  {
-    "slug": "note-trees-cpp",
-    "title": "Trees in C++ — Syntax & Pitfalls",
-    "topic": "Trees",
-    "pattern": "DFS / BFS",
-    "language": "CPP",
-    "summary": "Use `std::queue<TreeNode*>` for BFS and pass accumulators by reference in DFS.",
-    "markdown": "## Trees (C++)\n\nChoose recursive DFS for path/height problems and queue-based BFS for level-order traversals.\n\n### C++ Tip\nUse `std::queue<TreeNode*>` for BFS and pass accumulators by reference in DFS.\n"
-  },
-  {
-    "slug": "note-trees-js",
-    "title": "Trees in JavaScript — Syntax & Pitfalls",
-    "topic": "Trees",
-    "pattern": "DFS / BFS",
-    "language": "JAVASCRIPT",
-    "summary": "Avoid `array.shift()` in very large BFS queues; track a `head` pointer index.",
-    "markdown": "## Trees (JavaScript)\n\nChoose recursive DFS for path/height problems and queue-based BFS for level-order traversals.\n\n### JavaScript Tip\nAvoid `array.shift()` in very large BFS queues; track a `head` pointer index.\n"
-  },
-  {
-    "slug": "note-graphs",
-    "title": "Graphs — Concept & Pattern Guide",
-    "topic": "Graphs",
-    "pattern": "DFS / BFS",
-    "language": "ALL",
-    "summary": "Always maintain a `visited` set/array before pushing neighbors to avoid infinite loops and TLE.",
-    "markdown": "## Graphs Core Concept\n\nAlways maintain a `visited` set/array before pushing neighbors to avoid infinite loops and TLE.\n\n### Language Quick Tips\n- **Python:** Store adjacency lists with `defaultdict(list)` and mark visited when enqueuing.\n- **C++:** Use `vector<vector<int>> adj(n)` and `vector<bool> vis(n, false)`.\n- **JavaScript:** Use `new Set()` for visited tracking and `Map` for adjacency lists.\n"
-  },
-  {
-    "slug": "note-graphs-python",
-    "title": "Graphs in Python — Syntax & Pitfalls",
-    "topic": "Graphs",
-    "pattern": "DFS / BFS",
-    "language": "PYTHON",
-    "summary": "Store adjacency lists with `defaultdict(list)` and mark visited when enqueuing.",
-    "markdown": "## Graphs (Python)\n\nAlways maintain a `visited` set/array before pushing neighbors to avoid infinite loops and TLE.\n\n### Python Tip\nStore adjacency lists with `defaultdict(list)` and mark visited when enqueuing.\n"
-  },
-  {
-    "slug": "note-graphs-cpp",
-    "title": "Graphs in C++ — Syntax & Pitfalls",
-    "topic": "Graphs",
-    "pattern": "DFS / BFS",
-    "language": "CPP",
-    "summary": "Use `vector<vector<int>> adj(n)` and `vector<bool> vis(n, false)`.",
-    "markdown": "## Graphs (C++)\n\nAlways maintain a `visited` set/array before pushing neighbors to avoid infinite loops and TLE.\n\n### C++ Tip\nUse `vector<vector<int>> adj(n)` and `vector<bool> vis(n, false)`.\n"
-  },
-  {
-    "slug": "note-graphs-js",
-    "title": "Graphs in JavaScript — Syntax & Pitfalls",
-    "topic": "Graphs",
-    "pattern": "DFS / BFS",
-    "language": "JAVASCRIPT",
-    "summary": "Use `new Set()` for visited tracking and `Map` for adjacency lists.",
-    "markdown": "## Graphs (JavaScript)\n\nAlways maintain a `visited` set/array before pushing neighbors to avoid infinite loops and TLE.\n\n### JavaScript Tip\nUse `new Set()` for visited tracking and `Map` for adjacency lists.\n"
-  },
-  {
-    "slug": "note-stack-queue",
-    "title": "Stack & Queue — Concept & Pattern Guide",
-    "topic": "Stack & Queue",
-    "pattern": "Monotonic Stack",
-    "language": "ALL",
-    "summary": "Monotonic stacks solve next-greater/smaller element problems in linear O(n) time.",
-    "markdown": "## Stack & Queue Core Concept\n\nMonotonic stacks solve next-greater/smaller element problems in linear O(n) time.\n\n### Language Quick Tips\n- **Python:** Always check `if stack:` before `stack[-1]` or `stack.pop()`.\n- **C++:** Always check `if (!st.empty())` before `st.top()`.\n- **JavaScript:** Check `stack.length > 0` before indexing `stack[stack.length - 1]`.\n"
-  },
-  {
-    "slug": "note-stack-queue-python",
-    "title": "Stack & Queue in Python — Syntax & Pitfalls",
-    "topic": "Stack & Queue",
-    "pattern": "Monotonic Stack",
-    "language": "PYTHON",
-    "summary": "Always check `if stack:` before `stack[-1]` or `stack.pop()`.",
-    "markdown": "## Stack & Queue (Python)\n\nMonotonic stacks solve next-greater/smaller element problems in linear O(n) time.\n\n### Python Tip\nAlways check `if stack:` before `stack[-1]` or `stack.pop()`.\n"
-  },
-  {
-    "slug": "note-stack-queue-cpp",
-    "title": "Stack & Queue in C++ — Syntax & Pitfalls",
-    "topic": "Stack & Queue",
-    "pattern": "Monotonic Stack",
-    "language": "CPP",
-    "summary": "Always check `if (!st.empty())` before `st.top()`.",
-    "markdown": "## Stack & Queue (C++)\n\nMonotonic stacks solve next-greater/smaller element problems in linear O(n) time.\n\n### C++ Tip\nAlways check `if (!st.empty())` before `st.top()`.\n"
-  },
-  {
-    "slug": "note-stack-queue-js",
-    "title": "Stack & Queue in JavaScript — Syntax & Pitfalls",
-    "topic": "Stack & Queue",
-    "pattern": "Monotonic Stack",
-    "language": "JAVASCRIPT",
-    "summary": "Check `stack.length > 0` before indexing `stack[stack.length - 1]`.",
-    "markdown": "## Stack & Queue (JavaScript)\n\nMonotonic stacks solve next-greater/smaller element problems in linear O(n) time.\n\n### JavaScript Tip\nCheck `stack.length > 0` before indexing `stack[stack.length - 1]`.\n"
+    "summary": "Prefer `Set` and `Map` over repeated `Array.includes()`.",
+    "markdown": "## Hashing (JavaScript)\n\nTrade O(n) space for O(1) average lookup to avoid nested loops.\n\n### Tip\nPrefer `Set` and `Map` over repeated `Array.includes()`.\n"
   },
   {
     "slug": "note-binary-search",
@@ -257,107 +113,215 @@
     "topic": "Binary Search",
     "pattern": "Binary Search",
     "language": "ALL",
-    "summary": "Write `mid = low + (high - low) // 2` and verify loop termination invariants (`low <= high` vs `low < high`).",
-    "markdown": "## Binary Search Core Concept\n\nWrite `mid = low + (high - low) // 2` and verify loop termination invariants (`low <= high` vs `low < high`).\n\n### Language Quick Tips\n- **Python:** Python also provides `bisect_left` and `bisect_right` in the standard library.\n- **C++:** Avoid `(low + high) / 2` overflow — use `low + (high - low) / 2`.\n- **JavaScript:** Always wrap division with `Math.floor((low + high) / 2)`.\n"
+    "summary": "Halve the search space each iteration with `mid = low + (high - low) // 2`.",
+    "markdown": "## Binary Search Core Concept\n\nHalve the search space each iteration with `mid = low + (high - low) // 2`.\n\n### Language Tips\n- **Python:** Use `bisect_left` / `bisect_right` when appropriate.\n- **C++:** Never write `(low + high) / 2` to avoid signed int overflow.\n- **JavaScript:** Always wrap with `Math.floor((low + high) / 2)`.\n"
   },
   {
     "slug": "note-binary-search-python",
-    "title": "Binary Search in Python — Syntax & Pitfalls",
+    "title": "Binary Search in Python",
     "topic": "Binary Search",
     "pattern": "Binary Search",
     "language": "PYTHON",
-    "summary": "Python also provides `bisect_left` and `bisect_right` in the standard library.",
-    "markdown": "## Binary Search (Python)\n\nWrite `mid = low + (high - low) // 2` and verify loop termination invariants (`low <= high` vs `low < high`).\n\n### Python Tip\nPython also provides `bisect_left` and `bisect_right` in the standard library.\n"
+    "summary": "Use `bisect_left` / `bisect_right` when appropriate.",
+    "markdown": "## Binary Search (Python)\n\nHalve the search space each iteration with `mid = low + (high - low) // 2`.\n\n### Tip\nUse `bisect_left` / `bisect_right` when appropriate.\n"
   },
   {
     "slug": "note-binary-search-cpp",
-    "title": "Binary Search in C++ — Syntax & Pitfalls",
+    "title": "Binary Search in C++",
     "topic": "Binary Search",
     "pattern": "Binary Search",
     "language": "CPP",
-    "summary": "Avoid `(low + high) / 2` overflow — use `low + (high - low) / 2`.",
-    "markdown": "## Binary Search (C++)\n\nWrite `mid = low + (high - low) // 2` and verify loop termination invariants (`low <= high` vs `low < high`).\n\n### C++ Tip\nAvoid `(low + high) / 2` overflow — use `low + (high - low) / 2`.\n"
+    "summary": "Never write `(low + high) / 2` to avoid signed int overflow.",
+    "markdown": "## Binary Search (C++)\n\nHalve the search space each iteration with `mid = low + (high - low) // 2`.\n\n### Tip\nNever write `(low + high) / 2` to avoid signed int overflow.\n"
   },
   {
     "slug": "note-binary-search-js",
-    "title": "Binary Search in JavaScript — Syntax & Pitfalls",
+    "title": "Binary Search in JavaScript",
     "topic": "Binary Search",
     "pattern": "Binary Search",
     "language": "JAVASCRIPT",
-    "summary": "Always wrap division with `Math.floor((low + high) / 2)`.",
-    "markdown": "## Binary Search (JavaScript)\n\nWrite `mid = low + (high - low) // 2` and verify loop termination invariants (`low <= high` vs `low < high`).\n\n### JavaScript Tip\nAlways wrap division with `Math.floor((low + high) / 2)`.\n"
+    "summary": "Always wrap with `Math.floor((low + high) / 2)`.",
+    "markdown": "## Binary Search (JavaScript)\n\nHalve the search space each iteration with `mid = low + (high - low) // 2`.\n\n### Tip\nAlways wrap with `Math.floor((low + high) / 2)`.\n"
   },
   {
-    "slug": "note-recursion-backtracking",
-    "title": "Recursion & Backtracking — Concept & Pattern Guide",
-    "topic": "Recursion & Backtracking",
-    "pattern": "DFS / BFS",
+    "slug": "note-linked-list",
+    "title": "Linked List — Concept & Pattern Guide",
+    "topic": "Linked List",
+    "pattern": "Fast & Slow Pointers",
     "language": "ALL",
-    "summary": "Remember the 3-step template: choose -> explore -> undo (backtrack).",
-    "markdown": "## Recursion & Backtracking Core Concept\n\nRemember the 3-step template: choose -> explore -> undo (backtrack).\n\n### Language Quick Tips\n- **Python:** Copy mutable state (`path[:]`) when appending a snapshot to `result`.\n- **C++:** Use `push_back` before recursing and `pop_back` right after returning.\n- **JavaScript:** Use `[...path]` when saving a valid combination to results.\n"
+    "summary": "Dummy heads and fast/slow pointers eliminate most null-pointer edge cases.",
+    "markdown": "## Linked List Core Concept\n\nDummy heads and fast/slow pointers eliminate most null-pointer edge cases.\n\n### Language Tips\n- **Python:** Check `while fast and fast.next:` before `fast.next.next`.\n- **C++:** Always guard `node != nullptr` before dereferencing `->next`.\n- **JavaScript:** Verify `curr !== null && curr.next !== null` before rewiring.\n"
   },
   {
-    "slug": "note-recursion-backtracking-python",
-    "title": "Recursion & Backtracking in Python — Syntax & Pitfalls",
-    "topic": "Recursion & Backtracking",
-    "pattern": "DFS / BFS",
+    "slug": "note-linked-list-python",
+    "title": "Linked List in Python",
+    "topic": "Linked List",
+    "pattern": "Fast & Slow Pointers",
     "language": "PYTHON",
-    "summary": "Copy mutable state (`path[:]`) when appending a snapshot to `result`.",
-    "markdown": "## Recursion & Backtracking (Python)\n\nRemember the 3-step template: choose -> explore -> undo (backtrack).\n\n### Python Tip\nCopy mutable state (`path[:]`) when appending a snapshot to `result`.\n"
+    "summary": "Check `while fast and fast.next:` before `fast.next.next`.",
+    "markdown": "## Linked List (Python)\n\nDummy heads and fast/slow pointers eliminate most null-pointer edge cases.\n\n### Tip\nCheck `while fast and fast.next:` before `fast.next.next`.\n"
   },
   {
-    "slug": "note-recursion-backtracking-cpp",
-    "title": "Recursion & Backtracking in C++ — Syntax & Pitfalls",
-    "topic": "Recursion & Backtracking",
-    "pattern": "DFS / BFS",
+    "slug": "note-linked-list-cpp",
+    "title": "Linked List in C++",
+    "topic": "Linked List",
+    "pattern": "Fast & Slow Pointers",
     "language": "CPP",
-    "summary": "Use `push_back` before recursing and `pop_back` right after returning.",
-    "markdown": "## Recursion & Backtracking (C++)\n\nRemember the 3-step template: choose -> explore -> undo (backtrack).\n\n### C++ Tip\nUse `push_back` before recursing and `pop_back` right after returning.\n"
+    "summary": "Always guard `node != nullptr` before dereferencing `->next`.",
+    "markdown": "## Linked List (C++)\n\nDummy heads and fast/slow pointers eliminate most null-pointer edge cases.\n\n### Tip\nAlways guard `node != nullptr` before dereferencing `->next`.\n"
   },
   {
-    "slug": "note-recursion-backtracking-js",
-    "title": "Recursion & Backtracking in JavaScript — Syntax & Pitfalls",
-    "topic": "Recursion & Backtracking",
-    "pattern": "DFS / BFS",
+    "slug": "note-linked-list-js",
+    "title": "Linked List in JavaScript",
+    "topic": "Linked List",
+    "pattern": "Fast & Slow Pointers",
     "language": "JAVASCRIPT",
-    "summary": "Use `[...path]` when saving a valid combination to results.",
-    "markdown": "## Recursion & Backtracking (JavaScript)\n\nRemember the 3-step template: choose -> explore -> undo (backtrack).\n\n### JavaScript Tip\nUse `[...path]` when saving a valid combination to results.\n"
+    "summary": "Verify `curr !== null && curr.next !== null` before rewiring.",
+    "markdown": "## Linked List (JavaScript)\n\nDummy heads and fast/slow pointers eliminate most null-pointer edge cases.\n\n### Tip\nVerify `curr !== null && curr.next !== null` before rewiring.\n"
   },
   {
-    "slug": "note-two-pointers-sliding-window",
-    "title": "Two Pointers & Sliding Window — Concept & Pattern Guide",
-    "topic": "Two Pointers & Sliding Window",
-    "pattern": "Two Pointers",
+    "slug": "note-stack-queue",
+    "title": "Stack & Queue — Concept & Pattern Guide",
+    "topic": "Stack & Queue",
+    "pattern": "Monotonic Stack",
     "language": "ALL",
-    "summary": "Shrink or expand pointers only when the window invariant is violated.",
-    "markdown": "## Two Pointers & Sliding Window Core Concept\n\nShrink or expand pointers only when the window invariant is violated.\n\n### Language Quick Tips\n- **Python:** Keep loop bounds clean and update the best answer after restoring the invariant.\n- **C++:** Keep `left` and `right` moving monotonically so total complexity stays O(n).\n- **JavaScript:** Use `while` inside `for (let right = 0; ...)` to adjust `left`.\n"
+    "summary": "Stacks handle matching brackets and next-greater-element problems in O(n).",
+    "markdown": "## Stack & Queue Core Concept\n\nStacks handle matching brackets and next-greater-element problems in O(n).\n\n### Language Tips\n- **Python:** Check `if stack:` before `stack[-1]` or `stack.pop()`.\n- **C++:** Check `if (!st.empty())` before `st.top()`.\n- **JavaScript:** Check `stack.length > 0` before popping.\n"
   },
   {
-    "slug": "note-two-pointers-sliding-window-python",
-    "title": "Two Pointers & Sliding Window in Python — Syntax & Pitfalls",
-    "topic": "Two Pointers & Sliding Window",
-    "pattern": "Two Pointers",
+    "slug": "note-stack-queue-python",
+    "title": "Stack & Queue in Python",
+    "topic": "Stack & Queue",
+    "pattern": "Monotonic Stack",
     "language": "PYTHON",
-    "summary": "Keep loop bounds clean and update the best answer after restoring the invariant.",
-    "markdown": "## Two Pointers & Sliding Window (Python)\n\nShrink or expand pointers only when the window invariant is violated.\n\n### Python Tip\nKeep loop bounds clean and update the best answer after restoring the invariant.\n"
+    "summary": "Check `if stack:` before `stack[-1]` or `stack.pop()`.",
+    "markdown": "## Stack & Queue (Python)\n\nStacks handle matching brackets and next-greater-element problems in O(n).\n\n### Tip\nCheck `if stack:` before `stack[-1]` or `stack.pop()`.\n"
   },
   {
-    "slug": "note-two-pointers-sliding-window-cpp",
-    "title": "Two Pointers & Sliding Window in C++ — Syntax & Pitfalls",
-    "topic": "Two Pointers & Sliding Window",
-    "pattern": "Two Pointers",
+    "slug": "note-stack-queue-cpp",
+    "title": "Stack & Queue in C++",
+    "topic": "Stack & Queue",
+    "pattern": "Monotonic Stack",
     "language": "CPP",
-    "summary": "Keep `left` and `right` moving monotonically so total complexity stays O(n).",
-    "markdown": "## Two Pointers & Sliding Window (C++)\n\nShrink or expand pointers only when the window invariant is violated.\n\n### C++ Tip\nKeep `left` and `right` moving monotonically so total complexity stays O(n).\n"
+    "summary": "Check `if (!st.empty())` before `st.top()`.",
+    "markdown": "## Stack & Queue (C++)\n\nStacks handle matching brackets and next-greater-element problems in O(n).\n\n### Tip\nCheck `if (!st.empty())` before `st.top()`.\n"
   },
   {
-    "slug": "note-two-pointers-sliding-window-js",
-    "title": "Two Pointers & Sliding Window in JavaScript — Syntax & Pitfalls",
-    "topic": "Two Pointers & Sliding Window",
-    "pattern": "Two Pointers",
+    "slug": "note-stack-queue-js",
+    "title": "Stack & Queue in JavaScript",
+    "topic": "Stack & Queue",
+    "pattern": "Monotonic Stack",
     "language": "JAVASCRIPT",
-    "summary": "Use `while` inside `for (let right = 0; ...)` to adjust `left`.",
-    "markdown": "## Two Pointers & Sliding Window (JavaScript)\n\nShrink or expand pointers only when the window invariant is violated.\n\n### JavaScript Tip\nUse `while` inside `for (let right = 0; ...)` to adjust `left`.\n"
+    "summary": "Check `stack.length > 0` before popping.",
+    "markdown": "## Stack & Queue (JavaScript)\n\nStacks handle matching brackets and next-greater-element problems in O(n).\n\n### Tip\nCheck `stack.length > 0` before popping.\n"
+  },
+  {
+    "slug": "note-trees",
+    "title": "Trees — Concept & Pattern Guide",
+    "topic": "Trees",
+    "pattern": "DFS",
+    "language": "ALL",
+    "summary": "Use recursive DFS for heights/paths and queue BFS for level-order traversals.",
+    "markdown": "## Trees Core Concept\n\nUse recursive DFS for heights/paths and queue BFS for level-order traversals.\n\n### Language Tips\n- **Python:** Use `collections.deque` for O(1) `popleft()` in BFS.\n- **C++:** Use `std::queue<TreeNode*>` for BFS.\n- **JavaScript:** Track a head index instead of repeated `shift()` in large BFS queues.\n"
+  },
+  {
+    "slug": "note-trees-python",
+    "title": "Trees in Python",
+    "topic": "Trees",
+    "pattern": "DFS",
+    "language": "PYTHON",
+    "summary": "Use `collections.deque` for O(1) `popleft()` in BFS.",
+    "markdown": "## Trees (Python)\n\nUse recursive DFS for heights/paths and queue BFS for level-order traversals.\n\n### Tip\nUse `collections.deque` for O(1) `popleft()` in BFS.\n"
+  },
+  {
+    "slug": "note-trees-cpp",
+    "title": "Trees in C++",
+    "topic": "Trees",
+    "pattern": "DFS",
+    "language": "CPP",
+    "summary": "Use `std::queue<TreeNode*>` for BFS.",
+    "markdown": "## Trees (C++)\n\nUse recursive DFS for heights/paths and queue BFS for level-order traversals.\n\n### Tip\nUse `std::queue<TreeNode*>` for BFS.\n"
+  },
+  {
+    "slug": "note-trees-js",
+    "title": "Trees in JavaScript",
+    "topic": "Trees",
+    "pattern": "DFS",
+    "language": "JAVASCRIPT",
+    "summary": "Track a head index instead of repeated `shift()` in large BFS queues.",
+    "markdown": "## Trees (JavaScript)\n\nUse recursive DFS for heights/paths and queue BFS for level-order traversals.\n\n### Tip\nTrack a head index instead of repeated `shift()` in large BFS queues.\n"
+  },
+  {
+    "slug": "note-graphs",
+    "title": "Graphs — Concept & Pattern Guide",
+    "topic": "Graphs",
+    "pattern": "BFS",
+    "language": "ALL",
+    "summary": "Always mark nodes visited upon enqueueing to prevent cycles and TLE.",
+    "markdown": "## Graphs Core Concept\n\nAlways mark nodes visited upon enqueueing to prevent cycles and TLE.\n\n### Language Tips\n- **Python:** Store adjacency lists with `defaultdict(list)`.\n- **C++:** Use `vector<vector<int>> adj(n)` and `vector<bool> vis(n, false)`.\n- **JavaScript:** Use `Map` for adjacency lists and `Set` for visited nodes.\n"
+  },
+  {
+    "slug": "note-graphs-python",
+    "title": "Graphs in Python",
+    "topic": "Graphs",
+    "pattern": "BFS",
+    "language": "PYTHON",
+    "summary": "Store adjacency lists with `defaultdict(list)`.",
+    "markdown": "## Graphs (Python)\n\nAlways mark nodes visited upon enqueueing to prevent cycles and TLE.\n\n### Tip\nStore adjacency lists with `defaultdict(list)`.\n"
+  },
+  {
+    "slug": "note-graphs-cpp",
+    "title": "Graphs in C++",
+    "topic": "Graphs",
+    "pattern": "BFS",
+    "language": "CPP",
+    "summary": "Use `vector<vector<int>> adj(n)` and `vector<bool> vis(n, false)`.",
+    "markdown": "## Graphs (C++)\n\nAlways mark nodes visited upon enqueueing to prevent cycles and TLE.\n\n### Tip\nUse `vector<vector<int>> adj(n)` and `vector<bool> vis(n, false)`.\n"
+  },
+  {
+    "slug": "note-graphs-js",
+    "title": "Graphs in JavaScript",
+    "topic": "Graphs",
+    "pattern": "BFS",
+    "language": "JAVASCRIPT",
+    "summary": "Use `Map` for adjacency lists and `Set` for visited nodes.",
+    "markdown": "## Graphs (JavaScript)\n\nAlways mark nodes visited upon enqueueing to prevent cycles and TLE.\n\n### Tip\nUse `Map` for adjacency lists and `Set` for visited nodes.\n"
+  },
+  {
+    "slug": "note-dynamic-programming",
+    "title": "Dynamic Programming — Concept & Pattern Guide",
+    "topic": "Dynamic Programming",
+    "pattern": "1D DP",
+    "language": "ALL",
+    "summary": "Define the state, base case, and transition recurrence; memoize first, then tabulate.",
+    "markdown": "## Dynamic Programming Core Concept\n\nDefine the state, base case, and transition recurrence; memoize first, then tabulate.\n\n### Language Tips\n- **Python:** Use `[[0]*m for _ in range(n)]` (never `[[0]*m]*n`).\n- **C++:** Use `long long` when counts/sums can overflow 32-bit `int`.\n- **JavaScript:** Use `Array.from({ length: n }, () => Array(m).fill(-1))`.\n"
+  },
+  {
+    "slug": "note-dynamic-programming-python",
+    "title": "Dynamic Programming in Python",
+    "topic": "Dynamic Programming",
+    "pattern": "1D DP",
+    "language": "PYTHON",
+    "summary": "Use `[[0]*m for _ in range(n)]` (never `[[0]*m]*n`).",
+    "markdown": "## Dynamic Programming (Python)\n\nDefine the state, base case, and transition recurrence; memoize first, then tabulate.\n\n### Tip\nUse `[[0]*m for _ in range(n)]` (never `[[0]*m]*n`).\n"
+  },
+  {
+    "slug": "note-dynamic-programming-cpp",
+    "title": "Dynamic Programming in C++",
+    "topic": "Dynamic Programming",
+    "pattern": "1D DP",
+    "language": "CPP",
+    "summary": "Use `long long` when counts/sums can overflow 32-bit `int`.",
+    "markdown": "## Dynamic Programming (C++)\n\nDefine the state, base case, and transition recurrence; memoize first, then tabulate.\n\n### Tip\nUse `long long` when counts/sums can overflow 32-bit `int`.\n"
+  },
+  {
+    "slug": "note-dynamic-programming-js",
+    "title": "Dynamic Programming in JavaScript",
+    "topic": "Dynamic Programming",
+    "pattern": "1D DP",
+    "language": "JAVASCRIPT",
+    "summary": "Use `Array.from({ length: n }, () => Array(m).fill(-1))`.",
+    "markdown": "## Dynamic Programming (JavaScript)\n\nDefine the state, base case, and transition recurrence; memoize first, then tabulate.\n\n### Tip\nUse `Array.from({ length: n }, () => Array(m).fill(-1))`.\n"
   },
   {
     "slug": "note-greedy",
@@ -365,178 +329,250 @@
     "topic": "Greedy",
     "pattern": "Intervals & Sorting",
     "language": "ALL",
-    "summary": "Sort by end time or ratio first, then prove the local choice never blocks a better global answer.",
-    "markdown": "## Greedy Core Concept\n\nSort by end time or ratio first, then prove the local choice never blocks a better global answer.\n\n### Language Quick Tips\n- **Python:** Use `intervals.sort(key=lambda x: x[1])` for clean custom sorting.\n- **C++:** Use a lambda comparator in `sort(v.begin(), v.end(), ...)` and keep it strictly weak-ordering (`<`, never `<=`).\n- **JavaScript:** Always provide a numeric comparator: `arr.sort((a, b) => a[1] - b[1])`.\n"
+    "summary": "Sort by end time or key first, then pick the locally optimal non-conflicting choice.",
+    "markdown": "## Greedy Core Concept\n\nSort by end time or key first, then pick the locally optimal non-conflicting choice.\n\n### Language Tips\n- **Python:** Sort with `key=lambda x: x[1]`.\n- **C++:** Comparators in `std::sort` must use strict `<`, never `<=`.\n- **JavaScript:** Always pass `(a, b) => a[1] - b[1]` to `.sort()`.\n"
   },
   {
     "slug": "note-greedy-python",
-    "title": "Greedy in Python — Syntax & Pitfalls",
+    "title": "Greedy in Python",
     "topic": "Greedy",
     "pattern": "Intervals & Sorting",
     "language": "PYTHON",
-    "summary": "Use `intervals.sort(key=lambda x: x[1])` for clean custom sorting.",
-    "markdown": "## Greedy (Python)\n\nSort by end time or ratio first, then prove the local choice never blocks a better global answer.\n\n### Python Tip\nUse `intervals.sort(key=lambda x: x[1])` for clean custom sorting.\n"
+    "summary": "Sort with `key=lambda x: x[1]`.",
+    "markdown": "## Greedy (Python)\n\nSort by end time or key first, then pick the locally optimal non-conflicting choice.\n\n### Tip\nSort with `key=lambda x: x[1]`.\n"
   },
   {
     "slug": "note-greedy-cpp",
-    "title": "Greedy in C++ — Syntax & Pitfalls",
+    "title": "Greedy in C++",
     "topic": "Greedy",
     "pattern": "Intervals & Sorting",
     "language": "CPP",
-    "summary": "Use a lambda comparator in `sort(v.begin(), v.end(), ...)` and keep it strictly weak-ordering (`<`, never `<=`).",
-    "markdown": "## Greedy (C++)\n\nSort by end time or ratio first, then prove the local choice never blocks a better global answer.\n\n### C++ Tip\nUse a lambda comparator in `sort(v.begin(), v.end(), ...)` and keep it strictly weak-ordering (`<`, never `<=`).\n"
+    "summary": "Comparators in `std::sort` must use strict `<`, never `<=`.",
+    "markdown": "## Greedy (C++)\n\nSort by end time or key first, then pick the locally optimal non-conflicting choice.\n\n### Tip\nComparators in `std::sort` must use strict `<`, never `<=`.\n"
   },
   {
     "slug": "note-greedy-js",
-    "title": "Greedy in JavaScript — Syntax & Pitfalls",
+    "title": "Greedy in JavaScript",
     "topic": "Greedy",
     "pattern": "Intervals & Sorting",
     "language": "JAVASCRIPT",
-    "summary": "Always provide a numeric comparator: `arr.sort((a, b) => a[1] - b[1])`.",
-    "markdown": "## Greedy (JavaScript)\n\nSort by end time or ratio first, then prove the local choice never blocks a better global answer.\n\n### JavaScript Tip\nAlways provide a numeric comparator: `arr.sort((a, b) => a[1] - b[1])`.\n"
+    "summary": "Always pass `(a, b) => a[1] - b[1]` to `.sort()`.",
+    "markdown": "## Greedy (JavaScript)\n\nSort by end time or key first, then pick the locally optimal non-conflicting choice.\n\n### Tip\nAlways pass `(a, b) => a[1] - b[1]` to `.sort()`.\n"
   },
   {
     "slug": "note-heaps",
     "title": "Heaps — Concept & Pattern Guide",
     "topic": "Heaps",
-    "pattern": "Intervals & Sorting",
+    "pattern": "Heap",
     "language": "ALL",
-    "summary": "Use a min-heap or max-heap for top-K and streaming median problems in O(n log k).",
-    "markdown": "## Heaps Core Concept\n\nUse a min-heap or max-heap for top-K and streaming median problems in O(n log k).\n\n### Language Quick Tips\n- **Python:** Python `heapq` is a min-heap; push `-val` to simulate a max-heap.\n- **C++:** C++ `priority_queue<int>` is a max-heap; use `greater<int>` for a min-heap.\n- **JavaScript:** Implement a small binary heap helper or sort when constraints are tiny.\n"
+    "summary": "Heaps solve Top-K and streaming problems in O(n log k).",
+    "markdown": "## Heaps Core Concept\n\nHeaps solve Top-K and streaming problems in O(n log k).\n\n### Language Tips\n- **Python:** `heapq` is a min-heap; push `-x` for max-heap behavior.\n- **C++:** `priority_queue<int>` is a max-heap by default.\n- **JavaScript:** Use a binary heap helper for large N.\n"
   },
   {
     "slug": "note-heaps-python",
-    "title": "Heaps in Python — Syntax & Pitfalls",
+    "title": "Heaps in Python",
     "topic": "Heaps",
-    "pattern": "Intervals & Sorting",
+    "pattern": "Heap",
     "language": "PYTHON",
-    "summary": "Python `heapq` is a min-heap; push `-val` to simulate a max-heap.",
-    "markdown": "## Heaps (Python)\n\nUse a min-heap or max-heap for top-K and streaming median problems in O(n log k).\n\n### Python Tip\nPython `heapq` is a min-heap; push `-val` to simulate a max-heap.\n"
+    "summary": "`heapq` is a min-heap; push `-x` for max-heap behavior.",
+    "markdown": "## Heaps (Python)\n\nHeaps solve Top-K and streaming problems in O(n log k).\n\n### Tip\n`heapq` is a min-heap; push `-x` for max-heap behavior.\n"
   },
   {
     "slug": "note-heaps-cpp",
-    "title": "Heaps in C++ — Syntax & Pitfalls",
+    "title": "Heaps in C++",
     "topic": "Heaps",
-    "pattern": "Intervals & Sorting",
+    "pattern": "Heap",
     "language": "CPP",
-    "summary": "C++ `priority_queue<int>` is a max-heap; use `greater<int>` for a min-heap.",
-    "markdown": "## Heaps (C++)\n\nUse a min-heap or max-heap for top-K and streaming median problems in O(n log k).\n\n### C++ Tip\nC++ `priority_queue<int>` is a max-heap; use `greater<int>` for a min-heap.\n"
+    "summary": "`priority_queue<int>` is a max-heap by default.",
+    "markdown": "## Heaps (C++)\n\nHeaps solve Top-K and streaming problems in O(n log k).\n\n### Tip\n`priority_queue<int>` is a max-heap by default.\n"
   },
   {
     "slug": "note-heaps-js",
-    "title": "Heaps in JavaScript — Syntax & Pitfalls",
+    "title": "Heaps in JavaScript",
     "topic": "Heaps",
-    "pattern": "Intervals & Sorting",
+    "pattern": "Heap",
     "language": "JAVASCRIPT",
-    "summary": "Implement a small binary heap helper or sort when constraints are tiny.",
-    "markdown": "## Heaps (JavaScript)\n\nUse a min-heap or max-heap for top-K and streaming median problems in O(n log k).\n\n### JavaScript Tip\nImplement a small binary heap helper or sort when constraints are tiny.\n"
+    "summary": "Use a binary heap helper for large N.",
+    "markdown": "## Heaps (JavaScript)\n\nHeaps solve Top-K and streaming problems in O(n log k).\n\n### Tip\nUse a binary heap helper for large N.\n"
+  },
+  {
+    "slug": "note-recursion-backtracking",
+    "title": "Recursion & Backtracking — Concept & Pattern Guide",
+    "topic": "Recursion & Backtracking",
+    "pattern": "Backtracking",
+    "language": "ALL",
+    "summary": "Follow the template: choose → explore → undo.",
+    "markdown": "## Recursion & Backtracking Core Concept\n\nFollow the template: choose → explore → undo.\n\n### Language Tips\n- **Python:** Append a copy `path[:]` to results.\n- **C++:** `push_back` before recursing, `pop_back` after.\n- **JavaScript:** Save `[...path]` snapshots to results.\n"
+  },
+  {
+    "slug": "note-recursion-backtracking-python",
+    "title": "Recursion & Backtracking in Python",
+    "topic": "Recursion & Backtracking",
+    "pattern": "Backtracking",
+    "language": "PYTHON",
+    "summary": "Append a copy `path[:]` to results.",
+    "markdown": "## Recursion & Backtracking (Python)\n\nFollow the template: choose → explore → undo.\n\n### Tip\nAppend a copy `path[:]` to results.\n"
+  },
+  {
+    "slug": "note-recursion-backtracking-cpp",
+    "title": "Recursion & Backtracking in C++",
+    "topic": "Recursion & Backtracking",
+    "pattern": "Backtracking",
+    "language": "CPP",
+    "summary": "`push_back` before recursing, `pop_back` after.",
+    "markdown": "## Recursion & Backtracking (C++)\n\nFollow the template: choose → explore → undo.\n\n### Tip\n`push_back` before recursing, `pop_back` after.\n"
+  },
+  {
+    "slug": "note-recursion-backtracking-js",
+    "title": "Recursion & Backtracking in JavaScript",
+    "topic": "Recursion & Backtracking",
+    "pattern": "Backtracking",
+    "language": "JAVASCRIPT",
+    "summary": "Save `[...path]` snapshots to results.",
+    "markdown": "## Recursion & Backtracking (JavaScript)\n\nFollow the template: choose → explore → undo.\n\n### Tip\nSave `[...path]` snapshots to results.\n"
   },
   {
     "slug": "note-math-bit-manipulation",
     "title": "Math & Bit Manipulation — Concept & Pattern Guide",
     "topic": "Math & Bit Manipulation",
-    "pattern": "Math & Bit Manipulation Core",
+    "pattern": "Bit Manipulation",
     "language": "ALL",
     "summary": "XOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.",
-    "markdown": "## Math & Bit Manipulation Core Concept\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### Language Quick Tips\n- **Python:** Python integers have arbitrary precision, so mask with `0xFFFFFFFF` if simulating 32-bit signed ints.\n- **C++:** Use `1LL << k` instead of `1 << k` to prevent signed shift overflow.\n- **JavaScript:** Bitwise operators coerce numbers to 32-bit signed integers in JS.\n"
+    "markdown": "## Math & Bit Manipulation Core Concept\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### Language Tips\n- **Python:** Mask with `0xFFFFFFFF` for 32-bit unsigned behavior.\n- **C++:** Use `1LL << k` to avoid 32-bit shift overflow.\n- **JavaScript:** JS bitwise operators coerce to 32-bit signed integers.\n"
   },
   {
     "slug": "note-math-bit-manipulation-python",
-    "title": "Math & Bit Manipulation in Python — Syntax & Pitfalls",
+    "title": "Math & Bit Manipulation in Python",
     "topic": "Math & Bit Manipulation",
-    "pattern": "Math & Bit Manipulation Core",
+    "pattern": "Bit Manipulation",
     "language": "PYTHON",
-    "summary": "Python integers have arbitrary precision, so mask with `0xFFFFFFFF` if simulating 32-bit signed ints.",
-    "markdown": "## Math & Bit Manipulation (Python)\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### Python Tip\nPython integers have arbitrary precision, so mask with `0xFFFFFFFF` if simulating 32-bit signed ints.\n"
+    "summary": "Mask with `0xFFFFFFFF` for 32-bit unsigned behavior.",
+    "markdown": "## Math & Bit Manipulation (Python)\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### Tip\nMask with `0xFFFFFFFF` for 32-bit unsigned behavior.\n"
   },
   {
     "slug": "note-math-bit-manipulation-cpp",
-    "title": "Math & Bit Manipulation in C++ — Syntax & Pitfalls",
+    "title": "Math & Bit Manipulation in C++",
     "topic": "Math & Bit Manipulation",
-    "pattern": "Math & Bit Manipulation Core",
+    "pattern": "Bit Manipulation",
     "language": "CPP",
-    "summary": "Use `1LL << k` instead of `1 << k` to prevent signed shift overflow.",
-    "markdown": "## Math & Bit Manipulation (C++)\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### C++ Tip\nUse `1LL << k` instead of `1 << k` to prevent signed shift overflow.\n"
+    "summary": "Use `1LL << k` to avoid 32-bit shift overflow.",
+    "markdown": "## Math & Bit Manipulation (C++)\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### Tip\nUse `1LL << k` to avoid 32-bit shift overflow.\n"
   },
   {
     "slug": "note-math-bit-manipulation-js",
-    "title": "Math & Bit Manipulation in JavaScript — Syntax & Pitfalls",
+    "title": "Math & Bit Manipulation in JavaScript",
     "topic": "Math & Bit Manipulation",
-    "pattern": "Math & Bit Manipulation Core",
+    "pattern": "Bit Manipulation",
     "language": "JAVASCRIPT",
-    "summary": "Bitwise operators coerce numbers to 32-bit signed integers in JS.",
-    "markdown": "## Math & Bit Manipulation (JavaScript)\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### JavaScript Tip\nBitwise operators coerce numbers to 32-bit signed integers in JS.\n"
-  },
-  {
-    "slug": "note-hashing",
-    "title": "Hashing — Concept & Pattern Guide",
-    "topic": "Hashing",
-    "pattern": "HashMap",
-    "language": "ALL",
-    "summary": "Trade O(n) extra space for O(1) average lookup to beat brute-force nested loops.",
-    "markdown": "## Hashing Core Concept\n\nTrade O(n) extra space for O(1) average lookup to beat brute-force nested loops.\n\n### Language Quick Tips\n- **Python:** Use `set()` for membership checks instead of `x in list` which is O(n).\n- **C++:** Prefer `unordered_set` / `unordered_map` when order is not required.\n- **JavaScript:** Prefer `Set` / `Map` over repeated `Array.includes()` inside loops.\n"
-  },
-  {
-    "slug": "note-hashing-python",
-    "title": "Hashing in Python — Syntax & Pitfalls",
-    "topic": "Hashing",
-    "pattern": "HashMap",
-    "language": "PYTHON",
-    "summary": "Use `set()` for membership checks instead of `x in list` which is O(n).",
-    "markdown": "## Hashing (Python)\n\nTrade O(n) extra space for O(1) average lookup to beat brute-force nested loops.\n\n### Python Tip\nUse `set()` for membership checks instead of `x in list` which is O(n).\n"
-  },
-  {
-    "slug": "note-hashing-cpp",
-    "title": "Hashing in C++ — Syntax & Pitfalls",
-    "topic": "Hashing",
-    "pattern": "HashMap",
-    "language": "CPP",
-    "summary": "Prefer `unordered_set` / `unordered_map` when order is not required.",
-    "markdown": "## Hashing (C++)\n\nTrade O(n) extra space for O(1) average lookup to beat brute-force nested loops.\n\n### C++ Tip\nPrefer `unordered_set` / `unordered_map` when order is not required.\n"
-  },
-  {
-    "slug": "note-hashing-js",
-    "title": "Hashing in JavaScript — Syntax & Pitfalls",
-    "topic": "Hashing",
-    "pattern": "HashMap",
-    "language": "JAVASCRIPT",
-    "summary": "Prefer `Set` / `Map` over repeated `Array.includes()` inside loops.",
-    "markdown": "## Hashing (JavaScript)\n\nTrade O(n) extra space for O(1) average lookup to beat brute-force nested loops.\n\n### JavaScript Tip\nPrefer `Set` / `Map` over repeated `Array.includes()` inside loops.\n"
+    "summary": "JS bitwise operators coerce to 32-bit signed integers.",
+    "markdown": "## Math & Bit Manipulation (JavaScript)\n\nXOR cancels duplicates (`a ^ a == 0`), and `n & (n - 1)` clears the lowest set bit.\n\n### Tip\nJS bitwise operators coerce to 32-bit signed integers.\n"
   },
   {
     "slug": "note-trie",
     "title": "Trie — Concept & Pattern Guide",
     "topic": "Trie",
-    "pattern": "Trie Core",
+    "pattern": "Trie",
     "language": "ALL",
-    "summary": "Store shared string prefixes in a tree for fast O(L) prefix search and autocomplete.",
-    "markdown": "## Trie Core Concept\n\nStore shared string prefixes in a tree for fast O(L) prefix search and autocomplete.\n\n### Language Quick Tips\n- **Python:** A clean Trie node can use a `dict` of children and an `is_end` boolean.\n- **C++:** Use a fixed array `Node* children[26]` for lowercase English words.\n- **JavaScript:** Use `Map` or plain objects with an `isEnd` flag on each node.\n"
+    "summary": "Share string prefixes in a tree for O(L) prefix search.",
+    "markdown": "## Trie Core Concept\n\nShare string prefixes in a tree for O(L) prefix search.\n\n### Language Tips\n- **Python:** Use a `dict` of children and `is_end` boolean.\n- **C++:** Use `Node* children[26]` for lowercase letters.\n- **JavaScript:** Use a `Map` on each Trie node.\n"
   },
   {
     "slug": "note-trie-python",
-    "title": "Trie in Python — Syntax & Pitfalls",
+    "title": "Trie in Python",
     "topic": "Trie",
-    "pattern": "Trie Core",
+    "pattern": "Trie",
     "language": "PYTHON",
-    "summary": "A clean Trie node can use a `dict` of children and an `is_end` boolean.",
-    "markdown": "## Trie (Python)\n\nStore shared string prefixes in a tree for fast O(L) prefix search and autocomplete.\n\n### Python Tip\nA clean Trie node can use a `dict` of children and an `is_end` boolean.\n"
+    "summary": "Use a `dict` of children and `is_end` boolean.",
+    "markdown": "## Trie (Python)\n\nShare string prefixes in a tree for O(L) prefix search.\n\n### Tip\nUse a `dict` of children and `is_end` boolean.\n"
   },
   {
     "slug": "note-trie-cpp",
-    "title": "Trie in C++ — Syntax & Pitfalls",
+    "title": "Trie in C++",
     "topic": "Trie",
-    "pattern": "Trie Core",
+    "pattern": "Trie",
     "language": "CPP",
-    "summary": "Use a fixed array `Node* children[26]` for lowercase English words.",
-    "markdown": "## Trie (C++)\n\nStore shared string prefixes in a tree for fast O(L) prefix search and autocomplete.\n\n### C++ Tip\nUse a fixed array `Node* children[26]` for lowercase English words.\n"
+    "summary": "Use `Node* children[26]` for lowercase letters.",
+    "markdown": "## Trie (C++)\n\nShare string prefixes in a tree for O(L) prefix search.\n\n### Tip\nUse `Node* children[26]` for lowercase letters.\n"
   },
   {
     "slug": "note-trie-js",
-    "title": "Trie in JavaScript — Syntax & Pitfalls",
+    "title": "Trie in JavaScript",
     "topic": "Trie",
-    "pattern": "Trie Core",
+    "pattern": "Trie",
     "language": "JAVASCRIPT",
-    "summary": "Use `Map` or plain objects with an `isEnd` flag on each node.",
-    "markdown": "## Trie (JavaScript)\n\nStore shared string prefixes in a tree for fast O(L) prefix search and autocomplete.\n\n### JavaScript Tip\nUse `Map` or plain objects with an `isEnd` flag on each node.\n"
+    "summary": "Use a `Map` on each Trie node.",
+    "markdown": "## Trie (JavaScript)\n\nShare string prefixes in a tree for O(L) prefix search.\n\n### Tip\nUse a `Map` on each Trie node.\n"
+  },
+  {
+    "slug": "note-two-pointers-sliding-window",
+    "title": "Two Pointers & Sliding Window — Concept & Pattern Guide",
+    "topic": "Two Pointers & Sliding Window",
+    "pattern": "Sliding Window",
+    "language": "ALL",
+    "summary": "Keep pointers moving monotonically for O(n) window scans.",
+    "markdown": "## Two Pointers & Sliding Window Core Concept\n\nKeep pointers moving monotonically for O(n) window scans.\n\n### Language Tips\n- **Python:** Shrink the left pointer in a `while` loop when invalid.\n- **C++:** Maintain running counters outside the loop.\n- **JavaScript:** Update the answer only when the window is valid.\n"
+  },
+  {
+    "slug": "note-two-pointers-sliding-window-python",
+    "title": "Two Pointers & Sliding Window in Python",
+    "topic": "Two Pointers & Sliding Window",
+    "pattern": "Sliding Window",
+    "language": "PYTHON",
+    "summary": "Shrink the left pointer in a `while` loop when invalid.",
+    "markdown": "## Two Pointers & Sliding Window (Python)\n\nKeep pointers moving monotonically for O(n) window scans.\n\n### Tip\nShrink the left pointer in a `while` loop when invalid.\n"
+  },
+  {
+    "slug": "note-two-pointers-sliding-window-cpp",
+    "title": "Two Pointers & Sliding Window in C++",
+    "topic": "Two Pointers & Sliding Window",
+    "pattern": "Sliding Window",
+    "language": "CPP",
+    "summary": "Maintain running counters outside the loop.",
+    "markdown": "## Two Pointers & Sliding Window (C++)\n\nKeep pointers moving monotonically for O(n) window scans.\n\n### Tip\nMaintain running counters outside the loop.\n"
+  },
+  {
+    "slug": "note-two-pointers-sliding-window-js",
+    "title": "Two Pointers & Sliding Window in JavaScript",
+    "topic": "Two Pointers & Sliding Window",
+    "pattern": "Sliding Window",
+    "language": "JAVASCRIPT",
+    "summary": "Update the answer only when the window is valid.",
+    "markdown": "## Two Pointers & Sliding Window (JavaScript)\n\nKeep pointers moving monotonically for O(n) window scans.\n\n### Tip\nUpdate the answer only when the window is valid.\n"
+  },
+  {
+    "slug": "note-competitive-programming",
+    "title": "Competitive Programming — Complete Guide",
+    "topic": "Competitive Programming",
+    "pattern": "Number Theory",
+    "language": "ALL",
+    "summary": "Master Fast I/O, constraint-to-complexity rules, Number Theory, Bit Manipulation, Range Queries, Graphs, and contest pacing.",
+    "markdown": "## Competitive Programming Guide\n\n- **N ≤ 10⁶:** Need O(n) or O(n log n)\n- **N ≤ 10⁴:** O(n²) usually passes\n- **N ≤ 20:** Backtracking / Bitmask DP\n- Always watch for 32-bit integer overflow (`long long` in C++).\n"
+  },
+  {
+    "slug": "note-competitive-programming-cpp",
+    "title": "Competitive Programming in C++ (Fast I/O & STL)",
+    "topic": "Competitive Programming",
+    "pattern": "Number Theory",
+    "language": "CPP",
+    "summary": "Use ios::sync_with_stdio(false); cin.tie(nullptr); and '\\n' instead of std::endl.",
+    "markdown": "## C++ CP Template Tips\n\n- Use `ios::sync_with_stdio(false); cin.tie(nullptr);`\n- Use `using ll = long long;`\n- Prefer `unordered_map` with custom hash on Codeforces to prevent hash collisions.\n"
+  },
+  {
+    "slug": "note-competitive-programming-python",
+    "title": "Competitive Programming in Python",
+    "topic": "Competitive Programming",
+    "pattern": "Number Theory",
+    "language": "PYTHON",
+    "summary": "Use sys.stdin.buffer.read() for fast input and sys.setrecursionlimit for deep DFS.",
+    "markdown": "## Python CP Tips\n\n- Read bulk input using `sys.stdin.read().split()`.\n- Output once using `'\\n'.join(out)`.\n- Avoid heavy nested loops; leverage `bisect`, `heapq`, and `collections`.\n"
+  },
+  {
+    "slug": "note-competitive-programming-js",
+    "title": "Competitive Programming in JavaScript",
+    "topic": "Competitive Programming",
+    "pattern": "Number Theory",
+    "language": "JAVASCRIPT",
+    "summary": "Use BigInt for >2^53 numbers and always provide a numeric comparator to Array.sort().",
+    "markdown": "## JavaScript CP Tips\n\n- Always use `arr.sort((a, b) => a - b)`.\n- Use `BigInt` when exact large integer arithmetic is required.\n"
   }
 ]

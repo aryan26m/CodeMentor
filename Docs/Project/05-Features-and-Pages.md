@@ -26,7 +26,7 @@
 | `/certificates` | View and issue course completion certificates (`PRO` / `INSTITUTION`) with PDF export (`jspdf`). |
 | `/profile` | Manage account details and preferred programming language. |
 
-The learner dashboard also displays an experimental struggle-risk estimate from `ml/struggle-predictor.ts`. It runs in-process, uses a logistic-regression artifact trained on generated synthetic data, and is not the engine behind `/recommendations`; its metrics should not be interpreted as validated real-learner performance.
+The adaptive practice workflow (`/dsa-practice` and `/dsa-practice/[slug]`) is powered by the explainable CART Decision Tree Suggestion Engine in `new-ml/suggestion-tree/` (`npm run train:tree`), combined with automated error classification (`lib/error-classifier.ts`) and curated DSA sheets.
 
 ### Admin Pages (require `role === "ADMIN"`)
 | Route | Purpose |

@@ -13,6 +13,8 @@ const SuggestSchema = z.object({
   track: z.enum(["DSA", "LANGUAGE"]).default("DSA"),
   language: z.enum(["PYTHON", "CPP", "JAVASCRIPT"]).default("PYTHON"),
   topic: z.string().min(1).default("Arrays"),
+  pattern: z.string().optional(),
+  learningStage: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED", "PROFESSIONAL"]).optional(),
   sheetTag: z.string().optional(),
   currentQuestionSlug: z.string().optional(),
   currentDifficulty: z.enum(["EASY", "MEDIUM", "HARD"]).optional(),
